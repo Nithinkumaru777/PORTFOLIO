@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  /* 5-token palette: two surfaces, one neutral, two single-purpose accents */
+  --color-ink: #050608;     /* obsidian page base */
+  --color-carbon: #0f1219;  /* raised surface, slight slate-indigo bias */
+  --color-mercury: #c9cfd8; /* liquid silver: secondary text, hairlines, chrome */
+  --color-volt: #8b7cff;    /* electric violet: selection / active state only */
+  --color-signal: #5be2ee;  /* electric cyan: live data / telemetry only */
+  --color-flare: #ff4fd8;   /* hot magenta: third orb / spectrum stop */
+}
+
+/* Runtime themes: override the same tokens, every volt/signal/flare utility follows */
+[data-theme="aurora"] {
+  --color-volt: #7cffb2;
+  --color-signal: #4fd8ff;
+  --color-flare: #b57bff;
+}
+[data-theme="cyberpunk"] {
+  --color-volt: #ff2bd6;
+  --color-signal: #00f0ff;
+  --color-flare: #fcee0a;
+}
+[data-theme="sunset"] {
+  --color-volt: #ff5e62;
+  --color-signal: #ffbe0b;
+  --color-flare: #9b5de5;
+}
+
+/* Iridescent spectrum text, drifts through all three theme accents */
+.text-spectrum {
+  background: linear-gradient(100deg, var(--color-volt), var(--color-signal), var(--color-flare), var(--color-volt));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: spectrum-drift 8s linear infinite;
+}
+@keyframes spectrum-drift {
+  to { background-position: 300% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-spectrum { animation: none; }
+}
+
+/* Terminal/Matrix Mode phosphor: one multiply layer tints DOM + WebGL green (white→green, black stays black).
+   Scanlines/vignette live in TerminalOverlay; this only adds tint, glow & flicker. */
+html.matrix-mode body {
+  text-shadow: 0 0 6px rgb(61 255 138 / 0.55);
+}
+html.matrix-mode body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: #3dff8a;
+  mix-blend-mode: multiply;
+  animation: crt-flicker 0.15s steps(2) infinite;
+}
+@keyframes crt-flicker {
+  50% { opacity: 0.94; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.matrix-mode body::after { animation: none; }
+}
+
+/* Ensure font families apply properly */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: #232835;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9cfd8;
+}
+
+/* Glass Panels */
+.synapse-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.synapse-glass-card {
+  background: radial-gradient(130% 130% at 50% 10%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.8), 0 0 50px -10px color-mix(in oklab, var(--color-volt) 20%, transparent);
+}
+
+/* Mercury chrome text: polished-metal falloff for accent words in headlines */
+.text-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #c9cfd8 45%, #6b7280 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

@@ -1,0 +1,356 @@
+- generic [ref=e4]:
+  - banner:
+    - navigation [ref=e6]:
+      - link "✦" [ref=e7] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=e9]:
+        - link "Home" [ref=e10] [cursor=pointer]:
+          - /url: "#hero"
+        - link "About" [ref=e11] [cursor=pointer]:
+          - /url: "#beyond"
+        - link "Work" [ref=e12] [cursor=pointer]:
+          - /url: "#selected-work"
+        - link "GitHub" [ref=e13] [cursor=pointer]:
+          - /url: "#github-hud"
+      - generic [ref=e14]:
+        - button "Mute Audio" [ref=e15] [cursor=pointer]
+        - link "Hire me" [ref=e20] [cursor=pointer]:
+          - /url: https://github.com/Nithinkumaru777
+  - main [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]:
+        - generic [ref=e24]:
+          - heading "Full-stack code, rendered in 3D" [level=1] [ref=e25]
+          - paragraph [ref=e26]: I'm Nithin Kumar U, a full-stack engineer building WebGL interfaces, Chrome MV3 extensions and FastAPI backends. Every project here is open source.
+          - generic [ref=e27]:
+            - link "See my work" [ref=e28] [cursor=pointer]:
+              - /url: "#selected-work"
+            - button "View GitHub" [ref=e29] [cursor=pointer]
+          - generic [ref=e33]: 9 open-source repos • Python, TypeScript, Three.js
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - generic [ref=e43]:
+                - generic [ref=e44]: ✦
+                - generic [ref=e45]: Now shipping
+              - generic [ref=e46]: LIVE
+            - generic [ref=e52]:
+              - textbox [ref=e53]: git push origin main
+              - button "Run query" [ref=e54] [cursor=pointer]
+            - generic [ref=e63]:
+              - generic [ref=e64]: Pipeline
+              - generic [ref=e65]: Build passed • pushed to GitHub
+          - paragraph [ref=e69]: From GLSL shaders to MV3 service workers to FastAPI endpoints, I own the stack front to back.
+      - generic [ref=e70]: ✦
+    - generic [ref=e71]:
+      - heading "Beyond" [level=2] [ref=e73]
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - paragraph [ref=e77]: "I'm Nithin Kumar U, a full-stack engineer who likes the hard layers: Three.js scenes with real PBR lighting, Chrome MV3 extensions that survive service-worker restarts, and FastAPI backends that stay fast under load."
+          - paragraph [ref=e78]: Everything I build is open source on GitHub. Read the code, fork it, break it. The repos below are the proof.
+        - heading "every limit" [level=2] [ref=e80]
+    - generic [ref=e81]:
+      - generic: Open source • Full stack • WebGL • FastAPI • Open source • Full stack • WebGL • FastAPI •
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - generic [ref=e84]: SELECTED WORK
+          - heading "Production Repositories" [level=2] [ref=e85]
+        - generic [ref=e86]:
+          - generic [ref=e87]: 01 / 09
+          - button "Previous project" [ref=e88] [cursor=pointer]
+          - button "Next project" [ref=e91] [cursor=pointer]
+      - generic [ref=e95]:
+        - generic [ref=e96] [cursor=pointer]:
+          - generic [ref=e97]:
+            - generic [ref=e98]: 01 / Three.js / WebGL
+            - generic [ref=e99]: "2026"
+          - generic [ref=e100]:
+            - heading "Repurpose AI" [level=3] [ref=e101]
+            - paragraph [ref=e102]: 3D WebGL AI Content Synthesizer
+            - paragraph [ref=e103]: Futuristic AI content repurposing SPA featuring an interactive 3D WebGL shader hero. Intelligently transforms long-form transcripts into viral multi-platform social media posts and visuals.
+            - generic [ref=e104]:
+              - generic [ref=e105]: "#Three.js"
+              - generic [ref=e106]: "#WebGL"
+              - generic [ref=e107]: "#TailwindCSS"
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]: GitHub
+              - generic [ref=e114]: "3"
+            - generic [ref=e118]: Launch Repo ↗
+        - generic [ref=e124] [cursor=pointer]:
+          - generic [ref=e125]:
+            - generic [ref=e126]: 02 / Python / Electron
+            - generic [ref=e127]: "2026"
+          - generic [ref=e128]:
+            - heading "Nexus Optimize v2.0" [level=3] [ref=e129]
+            - paragraph [ref=e130]: System Accelerator & Mod Engine
+            - paragraph [ref=e131]: Next-generation game optimizer and mod orchestration suite engineered with high-throughput Python FastAPI backend and an interactive Electron UI with real-time hardware telemetry.
+            - generic [ref=e132]:
+              - generic [ref=e133]: "#Python"
+              - generic [ref=e134]: "#FastAPI"
+              - generic [ref=e135]: "#Electron"
+          - generic [ref=e136]:
+            - generic [ref=e137]:
+              - generic [ref=e138]: GitHub
+              - generic [ref=e142]: "5"
+            - generic [ref=e146]: View
+        - generic [ref=e152] [cursor=pointer]:
+          - generic [ref=e153]:
+            - generic [ref=e154]: 03 / Python
+            - generic [ref=e155]: "2026"
+          - generic [ref=e156]:
+            - heading "GitPulse Desktop" [level=3] [ref=e157]
+            - paragraph [ref=e158]: Automated GitHub Pulse & Activity Monitor
+            - paragraph [ref=e159]: Native desktop companion application and automated GitHub activity orchestrator. Features local state caching, background task daemon, and real-time visualization of developer contribution graphs.
+            - generic [ref=e160]:
+              - generic [ref=e161]: "#Python"
+              - generic [ref=e162]: "#GitHub API"
+              - generic [ref=e163]: "#PyQt"
+          - generic [ref=e164]:
+            - generic [ref=e165]:
+              - generic [ref=e166]: GitHub
+              - generic [ref=e170]: "2"
+            - generic [ref=e174]: View
+        - generic [ref=e180] [cursor=pointer]:
+          - generic [ref=e181]:
+            - generic [ref=e182]: 08 / HTML5 / CSS3
+            - generic [ref=e183]: "2026"
+          - generic [ref=e184]:
+            - heading "Arun Enterprises" [level=3] [ref=e185]
+            - paragraph [ref=e186]: Corporate Industrial Digital Platform
+            - paragraph [ref=e187]: High-conversion enterprise digital identity and product catalog for Arun Enterprises, optimized for peak Core Web Vitals, accessible semantic structure, and international indexing.
+            - generic [ref=e188]:
+              - generic [ref=e189]: "#Enterprise Web"
+              - generic [ref=e190]: "#Responsive Design"
+              - generic [ref=e191]: "#Performance"
+          - generic [ref=e192]:
+            - generic [ref=e193]: GitHub
+            - generic [ref=e198]: View
+        - generic [ref=e204] [cursor=pointer]:
+          - generic [ref=e205]:
+            - generic [ref=e206]: 09 / Python
+            - generic [ref=e207]: "2026"
+          - generic [ref=e208]:
+            - heading "Jarvis Autonomous Assistant" [level=3] [ref=e209]
+            - paragraph [ref=e210]: Local Voice & Systems Automation Daemon
+            - paragraph [ref=e211]: Context-aware AI system companion capable of executing OS actions, parsing speech streams, orchestrating desktop workflows, and interfacing with LLM inference endpoints.
+            - generic [ref=e212]:
+              - generic [ref=e213]: "#Speech Recognition"
+              - generic [ref=e214]: "#System Automation"
+              - generic [ref=e215]: "#NLP"
+          - generic [ref=e216]:
+            - generic [ref=e217]:
+              - generic [ref=e218]: GitHub
+              - generic [ref=e222]: "2"
+            - generic [ref=e226]: View
+      - generic [ref=e232]:
+        - generic [ref=e233]:
+          - button "Jump to project 1" [ref=e234] [cursor=pointer]
+          - button "Jump to project 2" [ref=e235] [cursor=pointer]
+          - button "Jump to project 3" [ref=e236] [cursor=pointer]
+          - button "Jump to project 4" [ref=e237] [cursor=pointer]
+          - button "Jump to project 5" [ref=e238] [cursor=pointer]
+          - button "Jump to project 6" [ref=e239] [cursor=pointer]
+          - button "Jump to project 7" [ref=e240] [cursor=pointer]
+          - button "Jump to project 8" [ref=e241] [cursor=pointer]
+          - button "Jump to project 9" [ref=e242] [cursor=pointer]
+        - generic [ref=e243]: SCROLL, CLICK OR USE ARROWS • AUTO-ROTATES EVERY 3S
+    - generic [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - img "Nithin Kumar U" [ref=e249]
+          - generic [ref=e253]:
+            - generic [ref=e254]:
+              - heading "Nithin Kumar U" [level=3] [ref=e255]
+              - generic [ref=e256]: "@Nithinkumaru777"
+            - paragraph [ref=e257]: Full-Stack Engineer • WebGL & 3D • Chrome MV3 • FastAPI
+        - generic [ref=e258]:
+          - button "Copy Profile Link" [ref=e259] [cursor=pointer]
+          - button "Open Profile" [ref=e264] [cursor=pointer]
+      - generic [ref=e272]:
+        - generic [ref=e273]:
+          - generic [ref=e274]: Interactive GitHub Commit Pulse Matrix
+          - generic [ref=e278]:
+            - generic [ref=e279]: Less
+            - generic [ref=e284]: More
+        - generic [ref=e286]:
+          - 'generic "Day 1: Active commits & merges" [ref=e287] [cursor=pointer]'
+          - 'generic "Day 2: Active commits & merges" [ref=e288] [cursor=pointer]'
+          - 'generic "Day 3: Active commits & merges" [ref=e289] [cursor=pointer]'
+          - 'generic "Day 4: Active commits & merges" [ref=e290] [cursor=pointer]'
+          - 'generic "Day 5: Active commits & merges" [ref=e291] [cursor=pointer]'
+          - 'generic "Day 6: Active commits & merges" [ref=e292] [cursor=pointer]'
+          - 'generic "Day 7: Active commits & merges" [ref=e293] [cursor=pointer]'
+          - 'generic "Day 8: Active commits & merges" [ref=e294] [cursor=pointer]'
+          - 'generic "Day 9: Active commits & merges" [ref=e295] [cursor=pointer]'
+          - 'generic "Day 10: Active commits & merges" [ref=e296] [cursor=pointer]'
+          - 'generic "Day 11: Active commits & merges" [ref=e297] [cursor=pointer]'
+          - 'generic "Day 12: Active commits & merges" [ref=e298] [cursor=pointer]'
+          - 'generic "Day 13: Active commits & merges" [ref=e299] [cursor=pointer]'
+          - 'generic "Day 14: Active commits & merges" [ref=e300] [cursor=pointer]'
+          - 'generic "Day 15: Active commits & merges" [ref=e301] [cursor=pointer]'
+          - 'generic "Day 16: Active commits & merges" [ref=e302] [cursor=pointer]'
+          - 'generic "Day 17: Active commits & merges" [ref=e303] [cursor=pointer]'
+          - 'generic "Day 18: Active commits & merges" [ref=e304] [cursor=pointer]'
+          - 'generic "Day 19: Active commits & merges" [ref=e305] [cursor=pointer]'
+          - 'generic "Day 20: Active commits & merges" [ref=e306] [cursor=pointer]'
+          - 'generic "Day 21: Active commits & merges" [ref=e307] [cursor=pointer]'
+          - 'generic "Day 22: Active commits & merges" [ref=e308] [cursor=pointer]'
+          - 'generic "Day 23: Active commits & merges" [ref=e309] [cursor=pointer]'
+          - 'generic "Day 24: Active commits & merges" [ref=e310] [cursor=pointer]'
+          - 'generic "Day 25: Active commits & merges" [ref=e311] [cursor=pointer]'
+          - 'generic "Day 26: Active commits & merges" [ref=e312] [cursor=pointer]'
+          - 'generic "Day 27: Active commits & merges" [ref=e313] [cursor=pointer]'
+          - 'generic "Day 28: Active commits & merges" [ref=e314] [cursor=pointer]'
+          - 'generic "Day 29: Active commits & merges" [ref=e315] [cursor=pointer]'
+          - 'generic "Day 30: Active commits & merges" [ref=e316] [cursor=pointer]'
+          - 'generic "Day 31: Active commits & merges" [ref=e317] [cursor=pointer]'
+          - 'generic "Day 32: Active commits & merges" [ref=e318] [cursor=pointer]'
+          - 'generic "Day 33: Active commits & merges" [ref=e319] [cursor=pointer]'
+          - 'generic "Day 34: Active commits & merges" [ref=e320] [cursor=pointer]'
+          - 'generic "Day 35: Active commits & merges" [ref=e321] [cursor=pointer]'
+          - 'generic "Day 36: Active commits & merges" [ref=e322] [cursor=pointer]'
+          - 'generic "Day 37: Active commits & merges" [ref=e323] [cursor=pointer]'
+          - 'generic "Day 38: Active commits & merges" [ref=e324] [cursor=pointer]'
+          - 'generic "Day 39: Active commits & merges" [ref=e325] [cursor=pointer]'
+          - 'generic "Day 40: Active commits & merges" [ref=e326] [cursor=pointer]'
+          - 'generic "Day 41: Active commits & merges" [ref=e327] [cursor=pointer]'
+          - 'generic "Day 42: Active commits & merges" [ref=e328] [cursor=pointer]'
+          - 'generic "Day 43: Active commits & merges" [ref=e329] [cursor=pointer]'
+          - 'generic "Day 44: Active commits & merges" [ref=e330] [cursor=pointer]'
+          - 'generic "Day 45: Active commits & merges" [ref=e331] [cursor=pointer]'
+          - 'generic "Day 46: Active commits & merges" [ref=e332] [cursor=pointer]'
+          - 'generic "Day 47: Active commits & merges" [ref=e333] [cursor=pointer]'
+          - 'generic "Day 48: Active commits & merges" [ref=e334] [cursor=pointer]'
+          - 'generic "Day 49: Active commits & merges" [ref=e335] [cursor=pointer]'
+          - 'generic "Day 50: Active commits & merges" [ref=e336] [cursor=pointer]'
+          - 'generic "Day 51: Active commits & merges" [ref=e337] [cursor=pointer]'
+          - 'generic "Day 52: Active commits & merges" [ref=e338] [cursor=pointer]'
+          - 'generic "Day 53: Active commits & merges" [ref=e339] [cursor=pointer]'
+          - 'generic "Day 54: Active commits & merges" [ref=e340] [cursor=pointer]'
+          - 'generic "Day 55: Active commits & merges" [ref=e341] [cursor=pointer]'
+          - 'generic "Day 56: Active commits & merges" [ref=e342] [cursor=pointer]'
+          - 'generic "Day 57: Active commits & merges" [ref=e343] [cursor=pointer]'
+          - 'generic "Day 58: Active commits & merges" [ref=e344] [cursor=pointer]'
+          - 'generic "Day 59: Active commits & merges" [ref=e345] [cursor=pointer]'
+          - 'generic "Day 60: Active commits & merges" [ref=e346] [cursor=pointer]'
+          - 'generic "Day 61: Active commits & merges" [ref=e347] [cursor=pointer]'
+          - 'generic "Day 62: Active commits & merges" [ref=e348] [cursor=pointer]'
+          - 'generic "Day 63: Active commits & merges" [ref=e349] [cursor=pointer]'
+          - 'generic "Day 64: Active commits & merges" [ref=e350] [cursor=pointer]'
+          - 'generic "Day 65: Active commits & merges" [ref=e351] [cursor=pointer]'
+          - 'generic "Day 66: Active commits & merges" [ref=e352] [cursor=pointer]'
+          - 'generic "Day 67: Active commits & merges" [ref=e353] [cursor=pointer]'
+          - 'generic "Day 68: Active commits & merges" [ref=e354] [cursor=pointer]'
+          - 'generic "Day 69: Active commits & merges" [ref=e355] [cursor=pointer]'
+          - 'generic "Day 70: Active commits & merges" [ref=e356] [cursor=pointer]'
+          - 'generic "Day 71: Active commits & merges" [ref=e357] [cursor=pointer]'
+          - 'generic "Day 72: Active commits & merges" [ref=e358] [cursor=pointer]'
+          - 'generic "Day 73: Active commits & merges" [ref=e359] [cursor=pointer]'
+          - 'generic "Day 74: Active commits & merges" [ref=e360] [cursor=pointer]'
+          - 'generic "Day 75: Active commits & merges" [ref=e361] [cursor=pointer]'
+          - 'generic "Day 76: Active commits & merges" [ref=e362] [cursor=pointer]'
+          - 'generic "Day 77: Active commits & merges" [ref=e363] [cursor=pointer]'
+          - 'generic "Day 78: Active commits & merges" [ref=e364] [cursor=pointer]'
+          - 'generic "Day 79: Active commits & merges" [ref=e365] [cursor=pointer]'
+          - 'generic "Day 80: Active commits & merges" [ref=e366] [cursor=pointer]'
+          - 'generic "Day 81: Active commits & merges" [ref=e367] [cursor=pointer]'
+          - 'generic "Day 82: Active commits & merges" [ref=e368] [cursor=pointer]'
+          - 'generic "Day 83: Active commits & merges" [ref=e369] [cursor=pointer]'
+          - 'generic "Day 84: Active commits & merges" [ref=e370] [cursor=pointer]'
+          - 'generic "Day 85: Active commits & merges" [ref=e371] [cursor=pointer]'
+          - 'generic "Day 86: Active commits & merges" [ref=e372] [cursor=pointer]'
+          - 'generic "Day 87: Active commits & merges" [ref=e373] [cursor=pointer]'
+          - 'generic "Day 88: Active commits & merges" [ref=e374] [cursor=pointer]'
+          - 'generic "Day 89: Active commits & merges" [ref=e375] [cursor=pointer]'
+          - 'generic "Day 90: Active commits & merges" [ref=e376] [cursor=pointer]'
+          - 'generic "Day 91: Active commits & merges" [ref=e377] [cursor=pointer]'
+          - 'generic "Day 92: Active commits & merges" [ref=e378] [cursor=pointer]'
+          - 'generic "Day 93: Active commits & merges" [ref=e379] [cursor=pointer]'
+          - 'generic "Day 94: Active commits & merges" [ref=e380] [cursor=pointer]'
+          - 'generic "Day 95: Active commits & merges" [ref=e381] [cursor=pointer]'
+          - 'generic "Day 96: Active commits & merges" [ref=e382] [cursor=pointer]'
+          - 'generic "Day 97: Active commits & merges" [ref=e383] [cursor=pointer]'
+          - 'generic "Day 98: Active commits & merges" [ref=e384] [cursor=pointer]'
+          - 'generic "Day 99: Active commits & merges" [ref=e385] [cursor=pointer]'
+          - 'generic "Day 100: Active commits & merges" [ref=e386] [cursor=pointer]'
+          - 'generic "Day 101: Active commits & merges" [ref=e387] [cursor=pointer]'
+          - 'generic "Day 102: Active commits & merges" [ref=e388] [cursor=pointer]'
+          - 'generic "Day 103: Active commits & merges" [ref=e389] [cursor=pointer]'
+          - 'generic "Day 104: Active commits & merges" [ref=e390] [cursor=pointer]'
+          - 'generic "Day 105: Active commits & merges" [ref=e391] [cursor=pointer]'
+          - 'generic "Day 106: Active commits & merges" [ref=e392] [cursor=pointer]'
+          - 'generic "Day 107: Active commits & merges" [ref=e393] [cursor=pointer]'
+          - 'generic "Day 108: Active commits & merges" [ref=e394] [cursor=pointer]'
+          - 'generic "Day 109: Active commits & merges" [ref=e395] [cursor=pointer]'
+          - 'generic "Day 110: Active commits & merges" [ref=e396] [cursor=pointer]'
+          - 'generic "Day 111: Active commits & merges" [ref=e397] [cursor=pointer]'
+          - 'generic "Day 112: Active commits & merges" [ref=e398] [cursor=pointer]'
+          - 'generic "Day 113: Active commits & merges" [ref=e399] [cursor=pointer]'
+          - 'generic "Day 114: Active commits & merges" [ref=e400] [cursor=pointer]'
+          - 'generic "Day 115: Active commits & merges" [ref=e401] [cursor=pointer]'
+          - 'generic "Day 116: Active commits & merges" [ref=e402] [cursor=pointer]'
+          - 'generic "Day 117: Active commits & merges" [ref=e403] [cursor=pointer]'
+          - 'generic "Day 118: Active commits & merges" [ref=e404] [cursor=pointer]'
+          - 'generic "Day 119: Active commits & merges" [ref=e405] [cursor=pointer]'
+          - 'generic "Day 120: Active commits & merges" [ref=e406] [cursor=pointer]'
+          - 'generic "Day 121: Active commits & merges" [ref=e407] [cursor=pointer]'
+          - 'generic "Day 122: Active commits & merges" [ref=e408] [cursor=pointer]'
+          - 'generic "Day 123: Active commits & merges" [ref=e409] [cursor=pointer]'
+          - 'generic "Day 124: Active commits & merges" [ref=e410] [cursor=pointer]'
+          - 'generic "Day 125: Active commits & merges" [ref=e411] [cursor=pointer]'
+          - 'generic "Day 126: Active commits & merges" [ref=e412] [cursor=pointer]'
+          - 'generic "Day 127: Active commits & merges" [ref=e413] [cursor=pointer]'
+          - 'generic "Day 128: Active commits & merges" [ref=e414] [cursor=pointer]'
+          - 'generic "Day 129: Active commits & merges" [ref=e415] [cursor=pointer]'
+          - 'generic "Day 130: Active commits & merges" [ref=e416] [cursor=pointer]'
+          - 'generic "Day 131: Active commits & merges" [ref=e417] [cursor=pointer]'
+          - 'generic "Day 132: Active commits & merges" [ref=e418] [cursor=pointer]'
+          - 'generic "Day 133: Active commits & merges" [ref=e419] [cursor=pointer]'
+          - 'generic "Day 134: Active commits & merges" [ref=e420] [cursor=pointer]'
+          - 'generic "Day 135: Active commits & merges" [ref=e421] [cursor=pointer]'
+          - 'generic "Day 136: Active commits & merges" [ref=e422] [cursor=pointer]'
+          - 'generic "Day 137: Active commits & merges" [ref=e423] [cursor=pointer]'
+          - 'generic "Day 138: Active commits & merges" [ref=e424] [cursor=pointer]'
+          - 'generic "Day 139: Active commits & merges" [ref=e425] [cursor=pointer]'
+          - 'generic "Day 140: Active commits & merges" [ref=e426] [cursor=pointer]'
+      - generic [ref=e427]:
+        - generic [ref=e428]:
+          - text: 9+
+          - generic [ref=e429]: Repositories
+        - generic [ref=e430]:
+          - text: 100%
+          - generic [ref=e431]: Open Source
+        - generic [ref=e432]:
+          - text: Continuous
+          - generic [ref=e433]: Activity Pulse
+        - generic [ref=e434]:
+          - text: FastAPI & MV3
+          - generic [ref=e435]: Primary Engines
+  - contentinfo [ref=e436]:
+    - generic [ref=e438]:
+      - heading "Every limit dissolves." [level=2] [ref=e439]
+      - paragraph [ref=e440]: Open to full-stack and creative-engineering roles. If it needs WebGL, a browser extension or a Python backend, let's talk.
+      - generic [ref=e441]:
+        - link "Say hello on GitHub" [ref=e442] [cursor=pointer]:
+          - /url: https://github.com/Nithinkumaru777
+        - button "Scroll to Top" [ref=e446] [cursor=pointer]
+    - generic [ref=e450]:
+      - generic [ref=e451]:
+        - generic [ref=e452]:
+          - generic [ref=e453]:
+            - generic [ref=e454]: ✦
+            - generic [ref=e455]: Nithin Kumar U
+          - paragraph [ref=e456]: Full-stack engineer • WebGL • Chrome MV3 • FastAPI
+        - generic [ref=e457]:
+          - link "Home" [ref=e458] [cursor=pointer]:
+            - /url: "#hero"
+          - link "About" [ref=e459] [cursor=pointer]:
+            - /url: "#beyond"
+          - link "Work" [ref=e460] [cursor=pointer]:
+            - /url: "#selected-work"
+          - link "@Nithinkumaru777" [ref=e461] [cursor=pointer]:
+            - /url: https://github.com/Nithinkumaru777
+      - generic [ref=e465]:
+        - paragraph [ref=e466]: © 2026 Nithin Kumar U. All rights reserved.
+        - paragraph [ref=e467]: Built with React, Three.js & Motion
