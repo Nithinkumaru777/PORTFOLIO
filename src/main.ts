@@ -18,12 +18,13 @@ import { initCaseStudy } from './sections/case-study';
 import { initByteBuddy } from './shell/byte-buddy';
 import { runtime } from './lib/runtime';
 
-async function openPlayOverlay() {
+async function openPlayOverlay(param: 'oneshot' | 'play' = 'oneshot') {
+  if (document.querySelector('.play-overlay')) return;
   const { mountByteGame } = await import('./game/mount');
-  if (!new URLSearchParams(location.search).has('play')) {
+  const qs = new URLSearchParams(location.search);
+  if (!qs.has('play') && !qs.has('oneshot')) {
     const url = new URL(location.href);
-    url.searchParams.set('play', '');
-    history.pushState(null, '', url.pathname + '?play');
+    history.pushState(null, '', `${url.pathname}?${param}`);
   }
   mountByteGame({ overlay: true });
 }
@@ -43,8 +44,16 @@ if (!initSoloMode()) {
         mountByteGame({ container: stage, overlay: false });
       });
     }
+  } else if (page === 'universe') {
+    const uniRoot = document.getElementById('universe-root');
+    if (uniRoot) {
+      import('./space/universe').then(({ mountUniverse }) => {
+        mountUniverse(uniRoot);
+      });
+    }
   } else if (page === 'home') {
     initHero();
+    initShowcaseStage();
     initWork();
     initServicesIcons();
     initProcess();
@@ -56,22 +65,82 @@ if (!initSoloMode()) {
     initFooter();
     initByteBuddy();
 
-    // ?play opens BYTE: ONE SHOT full screen over the home page (lazy-loaded)
-    if (new URLSearchParams(location.search).has('play')) {
-      void openPlayOverlay();
+    // ?oneshot or ?play opens BYTE: ONE SHOT full screen over the home page (lazy-loaded)
+    const qs = new URLSearchParams(location.search);
+    if (qs.has('oneshot') || qs.has('play')) {
+      void openPlayOverlay(qs.has('oneshot') ? 'oneshot' : 'play');
     }
 
     document.querySelectorAll<HTMLElement>('[data-open-play]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
-        void openPlayOverlay();
+        void openPlayOverlay('oneshot');
       });
+    });
+
+    // "or browse the portfolio →" smoothly scrolls to Selected Work
+    document.querySelector<HTMLElement>('[data-browse-portfolio]')?.addEventListener('click', () => {
+      document.getElementById('work')?.scrollIntoView({ behavior: runtime.reduced ? 'auto' : 'smooth' });
     });
   } else if (page === 'case-study') {
     initCaseStudy();
     initFooter();
   } else {
     initFooter();
+  }
+}
+
+/** Lazy-mounts the interactive 3D showcase canvas on the split hero when visible. */
+function initShowcaseStage() {
+  const canvas = document.querySelector<HTMLCanvasElement>('.sc-canvas');
+  if (!canvas) return;
+  const nowTitle = document.querySelector<HTMLElement>('[data-sc="title"]');
+  const nowSub = document.querySelector<HTMLElement>('[data-sc="sub"]');
+  const nowLink = document.querySelector<HTMLAnchorElement>('[data-sc="link"]');
+  const switcherBtns = [...document.querySelectorAll<HTMLButtonElement>('.sc-switch-btn')];
+  const tourBtn = document.querySelector<HTMLButtonElement>('.sc-tour-btn');
+  const skipBtn = document.querySelector<HTMLButtonElement>('.sc-skip-btn');
+
+  let mounted = false;
+  const mount = () => {
+    if (mounted) return;
+    mounted = true;
+    import('./space/showcase')
+      .then(({ mountShowcase3D }) => {
+        const ctrl = mountShowcase3D({
+          canvas,
+          onSceneChange: (sc, idx) => {
+            if (nowTitle) nowTitle.textContent = sc.label;
+            if (nowSub) nowSub.textContent = sc.subtitle;
+            if (nowLink) nowLink.href = `./universe/${sc.universeHash}`;
+            switcherBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+          },
+        });
+
+        switcherBtns.forEach((b, i) => {
+          b.addEventListener('click', () => ctrl.setScene(i));
+        });
+
+        let tourOn = true;
+        tourBtn?.addEventListener('click', () => {
+          tourOn = !tourOn;
+          ctrl.setAutoTour(tourOn);
+          tourBtn.setAttribute('aria-pressed', String(tourOn));
+          tourBtn.textContent = tourOn ? 'Auto tour: ON' : 'Auto tour: OFF';
+        });
+
+        skipBtn?.addEventListener('click', () => {
+          document.getElementById('work')?.scrollIntoView({ behavior: runtime.reduced ? 'auto' : 'smooth' });
+        });
+      })
+      .catch(() => {});
+  };
+
+  // Defer WebGL init slightly so LCP stays instant
+  if ('requestIdleCallback' in window) {
+    (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(mount, { timeout: 600 });
+  } else {
+    setTimeout(mount, 120);
   }
 }
 

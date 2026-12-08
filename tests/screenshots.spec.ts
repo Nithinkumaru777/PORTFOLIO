@@ -8,6 +8,8 @@ mkdirSync(OUT, { recursive: true });
 
 const PAGES = [
   { name: 'home', path: '/' },
+  { name: 'universe', path: '/universe/' },
+  { name: 'progression', path: '/progression/' },
   { name: 'play', path: '/play/' },
   { name: 'now', path: '/now/' },
   { name: '404', path: '/404.html' },

@@ -6,7 +6,7 @@
   <title>Motion Index — Case study · Nithin Kumar U</title>
   <meta name="description" content="My personal animation library: 254 framework-free web animations across 16 categories, each with live controls, reduced-motion fallbacks and its exact running source code.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#0d0e14">
   <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/work/motion-index/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="../../video/motion-index.jpg" fetchpriority="high">
@@ -22,11 +22,11 @@
   
   <script>
     try {
-      var t = localStorage.getItem('nk:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
-    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>
@@ -133,13 +133,13 @@
     <div class="fkn-row">
       <p>© 2026 Nithin Kumar U, Bengaluru</p>
       <nav aria-label="Footer">
+        <a href="../../universe/">Universe</a>
+        <a href="../../progression/">Progression</a>
         <a href="../../#work">Work</a>
         <a href="../../#fun">For fun</a>
         <a href="../../play/">Play</a>
-        <a href="../../#lab">Motion Lab</a>
         <a href="../../now/">Now</a>
         <a href="../../#contact">Contact</a>
-        <a href="https://nithinkumaru777.github.io/motion-index/" target="_blank" rel="noopener noreferrer">Motion Index</a>
         <a href="https://github.com/Nithinkumaru777" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>

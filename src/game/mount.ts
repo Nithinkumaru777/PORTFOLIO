@@ -73,6 +73,16 @@ export function mountByteGame(opts: { container?: HTMLElement; overlay?: boolean
       <span><kbd>Esc</kbd> Pause</span>
       <span><kbd>M</kbd> Mute</span>
     </div>
+    ${
+      isOverlay
+        ? `<div class="play-eject-dock">
+            <button type="button" class="cartridge-eject" data-act="exit" aria-label="Eject BYTE: ONE SHOT cartridge and return to portfolio">
+              <img src="${rel('video/byte-one-shot.jpg')}" alt="" width="76" height="43" />
+              <span class="eject-pill">Eject</span>
+            </button>
+          </div>`
+        : ''
+    }
   `;
 
   const canvas = host.querySelector<HTMLCanvasElement>('.play-canvas')!;
@@ -135,16 +145,18 @@ export function mountByteGame(opts: { container?: HTMLElement; overlay?: boolean
     if (isOverlay) {
       host.remove();
       document.documentElement.style.overflow = '';
-      if (new URLSearchParams(location.search).has('play')) {
+      const params = new URLSearchParams(location.search);
+      if (params.has('play') || params.has('oneshot')) {
         const url = new URL(location.href);
         url.searchParams.delete('play');
+        url.searchParams.delete('oneshot');
         history.replaceState(null, '', url.pathname + url.search + url.hash);
       }
     }
     opts.onClose?.();
   };
 
-  host.querySelector('[data-act="exit"]')?.addEventListener('click', close);
+  host.querySelectorAll('[data-act="exit"]').forEach((el) => el.addEventListener('click', close));
   canvas.focus();
 
   return { game, close };

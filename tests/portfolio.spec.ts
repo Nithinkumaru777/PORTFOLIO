@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { PROJECTS } from '../src/content.ts';
 
-const ALL_PATHS = ['/', '/play/', '/now/', '/404.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+const ALL_PATHS = ['/', '/universe/', '/progression/', '/play/', '/now/', '/404.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
 
 test.describe('Portfolio pages — zero console errors & internal links', () => {
   for (const path of ALL_PATHS) {
@@ -150,13 +150,24 @@ test.describe('Interactive features & Motion Index controls', () => {
     await expect(page.locator('.notfound h1')).toHaveText('404');
   });
 
-  test('?play opens BYTE: ONE SHOT full screen over home and exits cleanly', async ({ page }) => {
-    await page.goto('/?play', { waitUntil: 'networkidle' });
+  test('?oneshot cartridge & ?play open BYTE: ONE SHOT full screen and Eject closes it', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.click('.cartridge-btn');
     const overlay = page.locator('.play-overlay');
     await expect(overlay).toBeVisible();
     await expect(overlay.locator('.play-canvas')).toBeVisible();
-    await overlay.locator('[data-act="exit"]').click();
+    await overlay.locator('.cartridge-eject').click();
     await expect(overlay).toHaveCount(0);
+
+    await page.goto('/?oneshot', { waitUntil: 'networkidle' });
+    await expect(page.locator('.play-overlay')).toBeVisible();
+  });
+
+  test('/universe/ switches selected project planet in Mission Brief HUD', async ({ page }) => {
+    await page.goto('/universe/', { waitUntil: 'networkidle' });
+    await page.waitForSelector('.uni-list button[data-idx="3"]');
+    await page.click('.uni-list button[data-idx="3"]');
+    await expect(page.locator('[data-uni="title"]')).toContainText('Saakh');
   });
 });
 

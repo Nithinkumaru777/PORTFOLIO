@@ -57,7 +57,7 @@ function headHtml({ title, description, canonical, base, page, ogImage = 'img/og
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="${esc(SITE.author)}">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#0d0e14">
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="icon" href="${FAVICON}">
   ${preloadImg ? `<link rel="preload" as="image" href="${esc(preloadImg)}" fetchpriority="high">` : ''}
@@ -73,11 +73,11 @@ function headHtml({ title, description, canonical, base, page, ogImage = 'img/og
   ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
   <script>
     try {
-      var t = localStorage.getItem('nk:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
-    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>`;
@@ -97,13 +97,13 @@ function footerHtml(base) {
     <div class="fkn-row">
       <p>© 2026 ${esc(SITE.author)}, Bengaluru</p>
       <nav aria-label="Footer">
+        <a href="${base}universe/">Universe</a>
+        <a href="${base}progression/">Progression</a>
         <a href="${base}#work">Work</a>
         <a href="${base}#fun">For fun</a>
         <a href="${base}play/">Play</a>
-        <a href="${base}#lab">Motion Lab</a>
         <a href="${base}now/">Now</a>
         <a href="${base}#contact">Contact</a>
-        <a href="${esc(SITE.motionIndexUrl)}" target="_blank" rel="noopener noreferrer">Motion Index</a>
         <a href="${esc(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -267,51 +267,80 @@ function buildHomeHtml() {
   <mi-topbar></mi-topbar>
 
   <main id="main" tabindex="-1">
-    <!-- 1. Hero -->
-    <header class="hero">
-      <div class="hero-main">
-        <p class="hero-kicker mono">
-          <b>${esc(SITE.edition)}</b>
-          <span>Bengaluru</span>
-          <span class="hero-ist" aria-label="Current Bengaluru time">--:--:-- IST</span>
-          <button type="button" class="src-btn" data-view-source="hero">View source</button>
-        </p>
+    <!-- 1. Split-Screen 3D Mission Showcase Hero -->
+    <header class="hero sc-hero">
+      <div class="sc-frame">
+        <div class="sc-stage">
+          <canvas class="sc-canvas" aria-label="Interactive 3D portfolio preview"></canvas>
+          <div class="sc-hud-top">
+            <div class="sc-switcher" role="group" aria-label="3D preview scenes">
+              <button type="button" class="sc-switch-btn is-active"><span class="mono">01</span><span>Orbital</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">02</span><span>Lattice</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">03</span><span>CabMitra</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">04</span><span>CipherGuard</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">05</span><span>Byte Core</span></button>
+            </div>
+            <div class="sc-hud-controls">
+              <button type="button" class="sc-tour-btn mono" aria-pressed="true">Auto tour: ON</button>
+              <button type="button" class="sc-skip-btn mono">Skip preview</button>
+            </div>
+          </div>
+          <div class="sc-hud-bottom">
+            <div>
+              <p class="mono sc-now-kicker">Now showing · <span data-sc="title">Orbital Portfolio</span></p>
+              <p class="sc-now-sub" data-sc="sub">9 real builds orbiting in 3D space</p>
+            </div>
+            <a class="sc-now-link mono" data-sc="link" href="./universe/#cabmitra">Inspect in Universe →</a>
+          </div>
+        </div>
 
-        <div>
-          <h1 class="hns-name" aria-label="${esc(HERO.name)}" data-uses="ANIM-240">${splitHeroChars(HERO.name)}</h1>
-
-          <p class="rws" data-uses="ANIM-015">
-            <span>${esc(HERO.prefix)}</span>
-            <span class="rws-slot" aria-hidden="true"><span class="rws-list">${rotatingList}</span></span>
-            <span class="sr">${esc(HERO.rotatingWords.join(', '))}</span>
-            <span>${esc(HERO.suffix)}</span>
+        <div class="sc-pitch">
+          <p class="hero-kicker mono">
+            <b>${esc(SITE.edition)}</b>
+            <span>Bengaluru, IN</span>
+            <span class="hero-ist" aria-label="Current Bengaluru time">--:--:-- IST</span>
+            <button type="button" class="src-btn" data-view-source="hero">View source</button>
           </p>
 
-          <p class="hero-sub">${esc(HERO.sub)}</p>
+          <div class="sc-pitch-body">
+            <p class="mono sc-eyebrow">MY WORK AS A 3D UNIVERSE</p>
+            <h1 class="hns-name" aria-label="${esc(HERO.name)}" data-uses="ANIM-240">${splitHeroChars(HERO.name)}</h1>
 
-          <div class="hero-cta">
-            <a class="cta mag-btn" href="${esc(HERO.primaryCta.href)}" data-uses="ANIM-047"><span class="mag-label">${esc(HERO.primaryCta.label)}</span></a>
-            <a class="cta-ghost mag-btn" href="${esc(HERO.secondaryCta.href)}" data-uses="ANIM-047"><span class="mag-label">${esc(HERO.secondaryCta.label)}</span></a>
-            <span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work</span></span>
+            <p class="rws" data-uses="ANIM-015">
+              <span>${esc(HERO.prefix)}</span>
+              <span class="rws-slot" aria-hidden="true"><span class="rws-list">${rotatingList}</span></span>
+              <span class="sr">${esc(HERO.rotatingWords.join(', '))}</span>
+              <span>${esc(HERO.suffix)}</span>
+            </p>
+
+            <p class="hero-sub">Fly Byte’s probe between planets and moons: every client build, AI tool, mobile app and skill in one interactive space—or scroll straight into the portfolio.</p>
+
+            <div class="hero-cta">
+              <a class="cta mag-btn" href="./universe/" data-uses="ANIM-047"><span class="mag-label">Enter the Universe</span></a>
+              <button type="button" class="cta-ghost mag-btn" data-browse-portfolio data-uses="ANIM-047"><span class="mag-label">Or browse the portfolio →</span></button>
+            </div>
+
+            <div class="sc-status-row">
+              <span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work</span></span>
+              <a class="mono sc-prog-link" href="./progression/">Tech Progression →</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <aside class="hero-side dot-paper" aria-label="Portfolio summary">
-        <div class="hero-side-top">
-          <p class="mono" style="color:var(--ink-3)">Specimen sheet · Portfolio</p>
-          <div class="hero-side-stat">
-            <div class="num">${String(PROJECTS.length).padStart(2, '0')}</div>
-            <p>Selected builds across client products, internal tools, security research and commercial motion.</p>
-          </div>
-        </div>
-        <dl class="hero-specs">
-          <div><dt class="mono">Base</dt><dd>Bengaluru, IN</dd></div>
-          <div><dt class="mono">Catalogue</dt><dd>254 animations</dd></div>
-          <div><dt class="mono">Focus</dt><dd>Web · Apps · Film</dd></div>
-          <div><dt class="mono">Status</dt><dd>Open for work</dd></div>
-        </dl>
-      </aside>
+      <!-- Floating 3D Cartridge Launcher (?oneshot) -->
+      <div class="cartridge-dock">
+        <button type="button" class="cartridge-btn" data-open-play aria-label="Play BYTE: ONE SHOT arcade game (?oneshot)">
+          <span class="cartridge-grip" aria-hidden="true"></span>
+          <span class="cartridge-art">
+            <img src="./video/byte-one-shot.jpg" alt="BYTE: ONE SHOT pixel game cartridge" width="120" height="68" loading="eager" />
+          </span>
+          <span class="cartridge-label mono">
+            <b>BYTE: ONE SHOT</b>
+            <span class="cartridge-pill">Play</span>
+          </span>
+        </button>
+      </div>
     </header>
 
     <!-- 2. Selected Work -->
@@ -676,6 +705,135 @@ function buildNowHtml() {
 </html>`;
 }
 
+function buildUniverseHtml() {
+  const base = '../';
+  return `${headHtml({
+    title: `3D Universe — ${SITE.author}`,
+    description: 'Explore Nithin Kumar U’s 9 projects as orbiting planets in an interactive Three.js 3D Universe.',
+    canonical: `${SITE.url}/universe/`,
+    base,
+    page: 'universe',
+  })}
+<body id="top" class="uni-page">
+  <a class="skip" href="#universe-root">Skip to 3D Universe</a>
+  <mi-topbar></mi-topbar>
+  <main id="universe-root" class="uni-shell" tabindex="-1">
+    <canvas class="uni-canvas" aria-label="Interactive 3D project universe"></canvas>
+
+    <aside class="uni-sidebar" aria-label="Orbiting project planets">
+      <div class="uni-side-head">
+        <p class="mono" style="color:var(--accent-ink)">09 PLANETS · ORBITAL MAP</p>
+        <div class="uni-side-btns">
+          <button type="button" class="play-btn" data-uni-act="auto" aria-pressed="true">Orbit: ON</button>
+          <button type="button" class="play-btn" data-uni-act="reset">Reset View</button>
+        </div>
+      </div>
+      <div class="uni-list"></div>
+      <p class="mono uni-controls-hint">Drag to orbit · Scroll to zoom · WASD move · Click any planet</p>
+    </aside>
+
+    <section class="uni-brief" aria-label="Selected planet mission brief">
+      <p class="mono" data-uni="meta" style="color:var(--accent-ink)">WORK-01 · Client work · 2026</p>
+      <h1 data-uni="title">CabMitra / Driver Mitra Taxi</h1>
+      <p class="uni-tagline" data-uni="tagline"></p>
+      <p class="uni-summary" data-uni="summary"></p>
+      <div class="pgv-chips" data-uni="stack"></div>
+      <div class="uni-brief-actions">
+        <a class="cta" data-uni="case" href="${base}work/cabmitra/">Open case study →</a>
+        <a class="cta-ghost" data-uni="solo" href="${base}?solo=cabmitra">Solo view</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>`;
+}
+
+function buildProgressionHtml() {
+  const base = '../';
+  const tracks = [
+    {
+      num: '01',
+      title: 'Websites & Interactive UI',
+      stack: ['TypeScript', 'Vite', 'Astro', 'GSAP', 'Lenis', 'Three.js', 'Shadow DOM'],
+      projects: ['cabmitra', 'motion-index', 'byte'],
+      note: 'Production booking sites, editorial portfolios, 254-specimen motion systems, and WebGL experiences.',
+    },
+    {
+      num: '02',
+      title: 'Dashboards & Mobile Apps',
+      stack: ['React', 'Node.js', 'MongoDB', 'Express', 'Mobile Apps', 'Admin Panels'],
+      projects: ['cabmitra', 'zygo-cabs', 'meeting-action-log'],
+      note: 'Multi-surface operations tools connecting customers, drivers, and dispatch teams.',
+    },
+    {
+      num: '03',
+      title: 'AI, Systems & Security',
+      stack: ['Python', 'AI / ML', 'IPsec / IKEv2', 'Packet Analysis', 'Windows Desktop'],
+      projects: ['saakh', 'cipherguard', 'nexus-optimize'],
+      note: 'Explainable loan-risk models, passive VPN crypto-posture auditing (SIH 2026), and Windows utilities.',
+    },
+    {
+      num: '04',
+      title: 'Commercial Motion & Games',
+      stack: ['Ad Films', 'Motion Graphics', 'Reels', 'Canvas 60 Hz', 'WebAudio'],
+      projects: ['bluebirds-holidays'],
+      note: 'Short-form commercial films for travel brands and browser pixel-art arcade games.',
+    },
+  ];
+
+  const trackCards = tracks
+    .map((tr) => {
+      const links = tr.projects
+        .map((slug) => PROJECTS.find((p) => p.slug === slug))
+        .filter(Boolean)
+        .map((p) => `<a class="link mono" href="${base}work/${esc(p.slug)}/">${esc(p.title)} →</a>`)
+        .join('');
+      return `
+      <article class="prog-card">
+        <div class="prog-head">
+          <span class="mono" style="color:var(--accent-ink)">TRACK ${esc(tr.num)}</span>
+          <span class="mono" style="color:var(--ink-3)">${tr.stack.length} technologies</span>
+        </div>
+        <h2>${esc(tr.title)}</h2>
+        <p>${esc(tr.note)}</p>
+        <div class="pgv-chips">${tr.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+        <div class="prog-links">${links}</div>
+      </article>`;
+    })
+    .join('');
+
+  return `${headHtml({
+    title: `Tech Progression — ${SITE.author}`,
+    description: 'Engineering stack and project progression across websites, dashboards, mobile apps, AI, security, and commercial motion.',
+    canonical: `${SITE.url}/progression/`,
+    base,
+    page: 'progression',
+  })}
+<body id="top">
+  <a class="skip" href="#main">Skip to Tech Progression</a>
+  <mi-topbar></mi-topbar>
+  <main id="main" tabindex="-1">
+    <section class="sec">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker mono">Tech Progression · Bengaluru, IN</p>
+            <h1 style="font:360 clamp(40px,6.8vw,88px)/0.94 var(--font-display);letter-spacing:-0.035em">Stack &amp; build progression</h1>
+            <p class="sec-desc">Four engineering and creative tracks mapped directly to shipped client systems, college builds, and hackathon entries.</p>
+          </div>
+          <div class="sec-actions">
+            <a class="cta" href="${base}universe/">Explore in 3D Universe →</a>
+          </div>
+        </div>
+        <div class="prog-grid">${trackCards}</div>
+      </div>
+    </section>
+  </main>
+  ${footerHtml(base)}
+</body>
+</html>`;
+}
+
 function buildPlayHtml() {
   const base = '../';
   return `${headHtml({
@@ -730,6 +888,8 @@ function writeOut(relPath, content) {
 // Generate all HTML pages
 writeOut('index.html', buildHomeHtml());
 PROJECTS.forEach((p, i) => writeOut(`work/${p.slug}/index.html`, buildCaseStudyHtml(p, i)));
+writeOut('universe/index.html', buildUniverseHtml());
+writeOut('progression/index.html', buildProgressionHtml());
 writeOut('now/index.html', buildNowHtml());
 writeOut('play/index.html', buildPlayHtml());
 writeOut('404.html', build404Html());
@@ -737,6 +897,8 @@ writeOut('404.html', build404Html());
 // Generate sitemap.xml & robots.txt
 const urls = [
   `${SITE.url}/`,
+  `${SITE.url}/universe/`,
+  `${SITE.url}/progression/`,
   `${SITE.url}/play/`,
   `${SITE.url}/now/`,
   ...PROJECTS.map((p) => `${SITE.url}/work/${p.slug}/`),

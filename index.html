@@ -6,7 +6,7 @@
   <title>Nithin Kumar U — Websites, dashboards, AI tools, apps &amp; ad films</title>
   <meta name="description" content="College student and freelance developer in Bengaluru. I design, engineer and ship production software, internal tools and short commercial films.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#f4efe6">
+  <meta name="theme-color" content="#0d0e14">
   <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   
@@ -22,11 +22,11 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nithin Kumar U","url":"https://nithinkumaru777.github.io/portfolio","jobTitle":"College student & freelance developer","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/Nithinkumaru777"]}</script>
   <script>
     try {
-      var t = localStorage.getItem('nk:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
-    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>
@@ -35,51 +35,80 @@
   <mi-topbar></mi-topbar>
 
   <main id="main" tabindex="-1">
-    <!-- 1. Hero -->
-    <header class="hero">
-      <div class="hero-main">
-        <p class="hero-kicker mono">
-          <b>Vol. 01</b>
-          <span>Bengaluru</span>
-          <span class="hero-ist" aria-label="Current Bengaluru time">--:--:-- IST</span>
-          <button type="button" class="src-btn" data-view-source="hero">View source</button>
-        </p>
+    <!-- 1. Split-Screen 3D Mission Showcase Hero -->
+    <header class="hero sc-hero">
+      <div class="sc-frame">
+        <div class="sc-stage">
+          <canvas class="sc-canvas" aria-label="Interactive 3D portfolio preview"></canvas>
+          <div class="sc-hud-top">
+            <div class="sc-switcher" role="group" aria-label="3D preview scenes">
+              <button type="button" class="sc-switch-btn is-active"><span class="mono">01</span><span>Orbital</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">02</span><span>Lattice</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">03</span><span>CabMitra</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">04</span><span>CipherGuard</span></button>
+              <button type="button" class="sc-switch-btn"><span class="mono">05</span><span>Byte Core</span></button>
+            </div>
+            <div class="sc-hud-controls">
+              <button type="button" class="sc-tour-btn mono" aria-pressed="true">Auto tour: ON</button>
+              <button type="button" class="sc-skip-btn mono">Skip preview</button>
+            </div>
+          </div>
+          <div class="sc-hud-bottom">
+            <div>
+              <p class="mono sc-now-kicker">Now showing · <span data-sc="title">Orbital Portfolio</span></p>
+              <p class="sc-now-sub" data-sc="sub">9 real builds orbiting in 3D space</p>
+            </div>
+            <a class="sc-now-link mono" data-sc="link" href="./universe/#cabmitra">Inspect in Universe →</a>
+          </div>
+        </div>
 
-        <div>
-          <h1 class="hns-name" aria-label="Nithin Kumar U" data-uses="ANIM-240"><span class="line" aria-hidden="true"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">t</span><span class="ch" style="--i:3">h</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">n</span></span><span class="line" aria-hidden="true"><span class="ch" style="--i:6">K</span><span class="ch" style="--i:7">u</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">a</span><span class="ch" style="--i:10">r</span><span class="ch">&nbsp;</span><span class="ch" style="--i:11">U</span></span></h1>
-
-          <p class="rws" data-uses="ANIM-015">
-            <span>I build</span>
-            <span class="rws-slot" aria-hidden="true"><span class="rws-list"><b>websites</b><b>dashboards</b><b>AI tools</b><b>apps</b><b>ad films</b><b>websites</b></span></span>
-            <span class="sr">websites, dashboards, AI tools, apps, ad films</span>
-            <span>for real businesses.</span>
+        <div class="sc-pitch">
+          <p class="hero-kicker mono">
+            <b>Vol. 01</b>
+            <span>Bengaluru, IN</span>
+            <span class="hero-ist" aria-label="Current Bengaluru time">--:--:-- IST</span>
+            <button type="button" class="src-btn" data-view-source="hero">View source</button>
           </p>
 
-          <p class="hero-sub">College student and freelance developer in Bengaluru. I design, engineer and ship production software, internal tools and short commercial films.</p>
+          <div class="sc-pitch-body">
+            <p class="mono sc-eyebrow">MY WORK AS A 3D UNIVERSE</p>
+            <h1 class="hns-name" aria-label="Nithin Kumar U" data-uses="ANIM-240"><span class="line" aria-hidden="true"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">t</span><span class="ch" style="--i:3">h</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">n</span></span><span class="line" aria-hidden="true"><span class="ch" style="--i:6">K</span><span class="ch" style="--i:7">u</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">a</span><span class="ch" style="--i:10">r</span><span class="ch">&nbsp;</span><span class="ch" style="--i:11">U</span></span></h1>
 
-          <div class="hero-cta">
-            <a class="cta mag-btn" href="#contact" data-uses="ANIM-047"><span class="mag-label">Start a project</span></a>
-            <a class="cta-ghost mag-btn" href="#work" data-uses="ANIM-047"><span class="mag-label">See the work</span></a>
-            <span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work</span></span>
+            <p class="rws" data-uses="ANIM-015">
+              <span>I build</span>
+              <span class="rws-slot" aria-hidden="true"><span class="rws-list"><b>websites</b><b>dashboards</b><b>AI tools</b><b>apps</b><b>ad films</b><b>websites</b></span></span>
+              <span class="sr">websites, dashboards, AI tools, apps, ad films</span>
+              <span>for real businesses.</span>
+            </p>
+
+            <p class="hero-sub">Fly Byte’s probe between planets and moons: every client build, AI tool, mobile app and skill in one interactive space—or scroll straight into the portfolio.</p>
+
+            <div class="hero-cta">
+              <a class="cta mag-btn" href="./universe/" data-uses="ANIM-047"><span class="mag-label">Enter the Universe</span></a>
+              <button type="button" class="cta-ghost mag-btn" data-browse-portfolio data-uses="ANIM-047"><span class="mag-label">Or browse the portfolio →</span></button>
+            </div>
+
+            <div class="sc-status-row">
+              <span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work</span></span>
+              <a class="mono sc-prog-link" href="./progression/">Tech Progression →</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <aside class="hero-side dot-paper" aria-label="Portfolio summary">
-        <div class="hero-side-top">
-          <p class="mono" style="color:var(--ink-3)">Specimen sheet · Portfolio</p>
-          <div class="hero-side-stat">
-            <div class="num">09</div>
-            <p>Selected builds across client products, internal tools, security research and commercial motion.</p>
-          </div>
-        </div>
-        <dl class="hero-specs">
-          <div><dt class="mono">Base</dt><dd>Bengaluru, IN</dd></div>
-          <div><dt class="mono">Catalogue</dt><dd>254 animations</dd></div>
-          <div><dt class="mono">Focus</dt><dd>Web · Apps · Film</dd></div>
-          <div><dt class="mono">Status</dt><dd>Open for work</dd></div>
-        </dl>
-      </aside>
+      <!-- Floating 3D Cartridge Launcher (?oneshot) -->
+      <div class="cartridge-dock">
+        <button type="button" class="cartridge-btn" data-open-play aria-label="Play BYTE: ONE SHOT arcade game (?oneshot)">
+          <span class="cartridge-grip" aria-hidden="true"></span>
+          <span class="cartridge-art">
+            <img src="./video/byte-one-shot.jpg" alt="BYTE: ONE SHOT pixel game cartridge" width="120" height="68" loading="eager" />
+          </span>
+          <span class="cartridge-label mono">
+            <b>BYTE: ONE SHOT</b>
+            <span class="cartridge-pill">Play</span>
+          </span>
+        </button>
+      </div>
     </header>
 
     <!-- 2. Selected Work -->
@@ -767,13 +796,13 @@
     <div class="fkn-row">
       <p>© 2026 Nithin Kumar U, Bengaluru</p>
       <nav aria-label="Footer">
+        <a href="./universe/">Universe</a>
+        <a href="./progression/">Progression</a>
         <a href="./#work">Work</a>
         <a href="./#fun">For fun</a>
         <a href="./play/">Play</a>
-        <a href="./#lab">Motion Lab</a>
         <a href="./now/">Now</a>
         <a href="./#contact">Contact</a>
-        <a href="https://nithinkumaru777.github.io/motion-index/" target="_blank" rel="noopener noreferrer">Motion Index</a>
         <a href="https://github.com/Nithinkumaru777" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>

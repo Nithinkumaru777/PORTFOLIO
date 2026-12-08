@@ -49,7 +49,9 @@ function buildItems(): PaletteItem[] {
     { id: 'SEC-07', title: 'Motion Lab', group: 'Section', keywords: 'specimens demos webgl animations', run: () => navTo('#lab') },
     { id: 'SEC-08', title: 'Testimonials', group: 'Section', keywords: 'quotes clients reviews', run: () => navTo('#testimonials') },
     { id: 'SEC-09', title: 'Contact', group: 'Section', keywords: 'hire message form email whatsapp', run: () => navTo('#contact') },
-    { id: 'GAME', title: 'Play BYTE: ONE SHOT', group: 'Game', keywords: 'play arcade game one shot byte brawler', run: () => { location.href = rel('play/'); } },
+    { id: 'UNI', title: '3D Universe — explore projects in 3D', group: 'Page', keywords: 'universe 3d space planets fly ship', run: () => { location.href = rel('universe/'); } },
+    { id: 'PROG', title: 'Tech Progression — stack & timeline', group: 'Page', keywords: 'progression tech stack career timeline', run: () => { location.href = rel('progression/'); } },
+    { id: 'GAME', title: 'Play BYTE: ONE SHOT (?oneshot)', group: 'Game', keywords: 'play arcade game one shot oneshot byte brawler cartridge', run: () => { location.href = rel('?oneshot'); } },
     { id: 'PAGE', title: 'Now — what I am working on', group: 'Page', keywords: 'now current month status', run: () => { location.href = rel('now/'); } },
   ];
 

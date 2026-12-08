@@ -42,6 +42,10 @@ function collectInputs(): Record<string, string> {
   if (existsSync(nowHtml)) inputs['now'] = nowHtml;
   const playHtml = resolve(root, 'play/index.html');
   if (existsSync(playHtml)) inputs['play'] = playHtml;
+  const uniHtml = resolve(root, 'universe/index.html');
+  if (existsSync(uniHtml)) inputs['universe'] = uniHtml;
+  const progHtml = resolve(root, 'progression/index.html');
+  if (existsSync(progHtml)) inputs['progression'] = progHtml;
   const notFoundHtml = resolve(root, '404.html');
   if (existsSync(notFoundHtml)) inputs['404'] = notFoundHtml;
 
