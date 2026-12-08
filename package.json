@@ -1,0 +1,40 @@
+{
+  "name": "nithin-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Nithin Kumar U — websites, dashboards, AI tools, apps and ad films for real businesses.",
+  "author": "Nithin Kumar U",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "gen:pages": "node scripts/gen-pages.mjs",
+    "gen:previews": "node scripts/make-previews.mjs",
+    "gen:og": "node scripts/make-og.mjs",
+    "test": "playwright test tests/portfolio.spec.ts",
+    "screenshots": "playwright test tests/screenshots.spec.ts && node scripts/contact-sheet.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/schibsted-grotesk": "5.3.0",
+    "gsap": "3.13.0",
+    "lenis": "1.3.27",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0",
+    "@types/node": "26.6.6",
+    "@types/three": "0.187.0",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.6.0",
+    "sharp": "0.35.5",
+    "shiki": "4.6.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

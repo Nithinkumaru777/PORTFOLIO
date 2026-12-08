@@ -1,0 +1,17 @@
+/* Three sizes of the same icon. Stroke gets lighter as the icon gets bigger. */
+.ico { display: flex; align-items: flex-end; gap: clamp(18px, 9cqw, 48px); padding: 14px 22px; color: var(--ink); border-radius: 8px; }
+.ico span { display: grid; justify-items: center; gap: 10px; }
+.ico small { font: 500 10px var(--font-mono); color: var(--ink-2); }
+.ico svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ico span:nth-child(1) svg { width: 24px; height: 24px; }
+.ico span:nth-child(2) svg { width: 48px; height: 48px; stroke-width: 1.6; }
+.ico span:nth-child(3) svg { width: 96px; height: 96px; stroke-width: 1.2; }
+
+/* ── CSS version ── Plays each time the button gets .is-on. The GSAP version is in demo.ts. */
+.ico[data-engine='css'] {
+  [class^='ic-'] { transform-box: fill-box; transform-origin: 50% 50%; }
+  &.is-on .ic-r { animation: ic-code-brackets-1 calc(500ms / var(--speed, 1)) var(--ease-spring); }
+  &.is-on .ic-l { animation: ic-code-brackets-2 calc(500ms / var(--speed, 1)) var(--ease-spring); }
+}
+@keyframes ic-code-brackets-1 { 0% { transform: translate(0px, 0px); } 50% { transform: translate(2.5px, 0px); } 100% { transform: translate(0px, 0px); } }
+@keyframes ic-code-brackets-2 { 0% { transform: translate(0px, 0px); } 50% { transform: translate(-2.5px, 0px); } 100% { transform: translate(0px, 0px); } }

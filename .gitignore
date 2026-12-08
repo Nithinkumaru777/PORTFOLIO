@@ -1,0 +1,10 @@
+node_modules
+dist
+.dev
+tests/results.json
+tests/lighthouse
+tests/screenshots/*.png
+test-results
+playwright-report
+*.log
+.DS_Store
