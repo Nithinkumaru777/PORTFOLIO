@@ -2,8 +2,8 @@
 
 Personal portfolio website for **Nithin Kumar U** (college student and freelance developer in Bengaluru, India), built directly on the design tokens, typography, motion rules and live specimens of **Motion Index**.
 
-- **Live URL (GitHub Pages):** https://nithinkumaru777.github.io/portfolio/
-- **Repository:** https://github.com/Nithinkumaru777/portfolio
+- **Live URL (GitHub Pages):** https://nithinkumaru777.github.io/PORTFOLIO/
+- **Repository:** https://github.com/Nithinkumaru777/PORTFOLIO
 
 ## How to run
 
@@ -81,6 +81,14 @@ Verified with `npm run lighthouse` (fails if any category drops below 95):
 ## Screenshot contact sheet
 
 All 48 captures (12 pages × 2 themes × 2 viewports: 1440px and 390px) are combined in [`tests/screenshots/contact-sheet.jpg`](tests/screenshots/contact-sheet.jpg).
+
+## Deploy
+
+- **GitHub Pages (Live now):** Deployed from the `gh-pages` branch to https://nithinkumaru777.github.io/PORTFOLIO/.
+- **Optional GitHub Actions auto-deploy:** A ready-to-use workflow is saved at `scripts/deploy-workflow.yml` (the local OAuth token did not include the `workflow` scope to push `.github/workflows/` directly). To switch to Actions auto-deploy on push to `main`:
+  1. Copy `scripts/deploy-workflow.yml` to `.github/workflows/deploy.yml` in the GitHub UI (or push after `gh auth refresh -s workflow`).
+  2. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- **Vercel:** `vercel.json` is configured; import `Nithinkumaru777/PORTFOLIO` in Vercel for instant deploys.
 
 ## TODOs to fill in `src/content.ts`
 
