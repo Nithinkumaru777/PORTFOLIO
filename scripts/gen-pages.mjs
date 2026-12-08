@@ -8,6 +8,7 @@ import {
   PROCESS,
   SKILLS,
   TIMELINE,
+  FUN_THINGS,
   LAB_SPECIMENS,
   TESTIMONIALS,
   NOW_PAGE,
@@ -97,6 +98,8 @@ function footerHtml(base) {
       <p>© 2026 ${esc(SITE.author)}, Bengaluru</p>
       <nav aria-label="Footer">
         <a href="${base}#work">Work</a>
+        <a href="${base}#fun">For fun</a>
+        <a href="${base}play/">Play</a>
         <a href="${base}#lab">Motion Lab</a>
         <a href="${base}now/">Now</a>
         <a href="${base}#contact">Contact</a>
@@ -188,6 +191,39 @@ function buildHomeHtml() {
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.detail)}</p>
       </li>`
+  ).join('');
+
+  const funHtml = FUN_THINGS.map(
+    (item) => `
+      <article class="fun-card${item.kind === 'game' ? ' is-game' : ''}" data-uses="ANIM-241">
+        <div class="fun-head">
+          <span class="mono" style="color:var(--accent-ink)">${esc(item.id)}</span>
+          <span class="mono" style="color:var(--ink-3)">${esc(item.meta)}</span>
+        </div>
+        <div class="fun-media">
+          <img src="./${esc(item.poster)}" alt="${esc(item.title)} preview" width="800" height="450" loading="lazy" decoding="async" />
+          ${
+            item.videoMp4
+              ? `<video muted loop playsinline preload="none" poster="./${esc(item.poster)}" aria-hidden="true" tabindex="-1">${
+                  item.videoWebm ? `<source src="./${esc(item.videoWebm)}" type="video/webm">` : ''
+                }<source src="./${esc(item.videoMp4)}" type="video/mp4"></video>`
+              : ''
+          }
+        </div>
+        <div class="fun-body">
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.tagline)}</p>
+        </div>
+        <div class="fun-foot">
+          ${
+            item.kind === 'game'
+              ? `<a class="cta fun-play-btn" href="${esc(item.href)}">${esc(item.ctaLabel)}</a>
+                 <a class="link mono" href="${esc(item.secondaryHref || './?play')}" data-open-play>${esc(item.secondaryLabel || 'Full screen (?play)')}</a>`
+              : `<a class="cta-ghost" href="${esc(item.href)}"${item.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(item.ctaLabel)}</a>
+                 ${item.secondaryHref ? `<a class="link mono" href="${esc(item.secondaryHref)}">${esc(item.secondaryLabel)}</a>` : ''}`
+          }
+        </div>
+      </article>`
   ).join('');
 
   const labHtml = LAB_SPECIMENS.map(
@@ -365,12 +401,29 @@ function buildHomeHtml() {
       </div>
     </section>
 
+    <!-- 6b. Things I make for fun -->
+    <section id="fun" class="sec">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker mono">05 · Things I make for fun</p>
+            <h2>Games, tools &amp; companions</h2>
+            <p class="sec-desc">Side builds made for the joy of craft: a playable Bengaluru night arcade brawler, a 254-specimen motion catalogue, and my GitHub robot buddy.</p>
+          </div>
+          <div class="sec-actions">
+            <a class="link mono" href="./play/">Launch BYTE: ONE SHOT →</a>
+          </div>
+        </div>
+        <div class="fun-grid">${funHtml}</div>
+      </div>
+    </section>
+
     <!-- 7. Motion Lab -->
     <section id="lab" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">05 · Motion Lab</p>
+            <p class="sec-kicker mono">06 · Motion Lab</p>
             <h2>Live specimens from Motion Index</h2>
             <p class="sec-desc">Six live Shadow-DOM specimens embedded from my 254-animation library. Each lazy-mounts near the viewport and pauses automatically off-screen.</p>
           </div>
@@ -453,9 +506,12 @@ function buildHomeHtml() {
             <h3>Prefer a quick chat?</h3>
             <p>Reach out directly on WhatsApp for project enquiries, or browse my code on GitHub.</p>
             <div class="contact-links">
+              <button type="button" class="copy-email-btn" data-email="${esc(SITE.email)}" data-uses="ANIM-061">
+                <span class="copy-email-label">${esc(SITE.email)}</span>
+                <span class="mono copy-email-hint">Copy</span>
+              </button>
               <a href="${esc(SITE.whatsappUrl)}" target="_blank" rel="noopener noreferrer"><span>Message on WhatsApp</span><span class="mono">→</span></a>
               <a href="${esc(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer"><span>GitHub · Nithinkumaru777</span><span class="mono">→</span></a>
-              <a href="mailto:${esc(SITE.email)}"><span>${esc(SITE.email)}</span><span class="mono">→</span></a>
             </div>
             <p class="mono" style="color:var(--ink-3)">${esc(SITE.availabilityNote)}</p>
           </aside>
@@ -620,6 +676,22 @@ function buildNowHtml() {
 </html>`;
 }
 
+function buildPlayHtml() {
+  const base = '../';
+  return `${headHtml({
+    title: `BYTE: ONE SHOT — Play · ${SITE.author}`,
+    description: 'Play BYTE: ONE SHOT, an original Bengaluru night pixel-art brawler/platformer starring Byte.',
+    canonical: `${SITE.url}/play/`,
+    base,
+    page: 'play',
+  })}
+<body id="top" class="play-page">
+  <a class="skip" href="#play-root">Skip to game</a>
+  <main id="play-root" class="play-shell" tabindex="-1"></main>
+</body>
+</html>`;
+}
+
 function build404Html() {
   return `${headHtml({
     title: `404 — Page not found · ${SITE.author}`,
@@ -659,11 +731,13 @@ function writeOut(relPath, content) {
 writeOut('index.html', buildHomeHtml());
 PROJECTS.forEach((p, i) => writeOut(`work/${p.slug}/index.html`, buildCaseStudyHtml(p, i)));
 writeOut('now/index.html', buildNowHtml());
+writeOut('play/index.html', buildPlayHtml());
 writeOut('404.html', build404Html());
 
 // Generate sitemap.xml & robots.txt
 const urls = [
   `${SITE.url}/`,
+  `${SITE.url}/play/`,
   `${SITE.url}/now/`,
   ...PROJECTS.map((p) => `${SITE.url}/work/${p.slug}/`),
 ];

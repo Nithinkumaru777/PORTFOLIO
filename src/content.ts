@@ -532,6 +532,69 @@ export const NOW_PAGE = {
   ],
 } as const;
 
+export interface FunItem {
+  id: string;
+  kind: 'game' | 'catalogue' | 'profile';
+  title: string;
+  tagline: string;
+  meta: string;
+  poster: string;
+  videoMp4?: string;
+  videoWebm?: string;
+  ctaLabel: string;
+  href: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  external?: boolean;
+}
+
+export const FUN_THINGS: FunItem[] = [
+  {
+    id: 'FUN-01',
+    kind: 'game',
+    title: 'BYTE: ONE SHOT',
+    tagline: 'Original 3-stage Bengaluru night pixel brawler starring my robot Byte against glitch bugs and the Deadline boss.',
+    meta: 'Browser arcade · 60 Hz canvas · WebAudio',
+    poster: 'video/byte-one-shot.jpg',
+    videoMp4: 'video/byte-one-shot.mp4',
+    videoWebm: 'video/byte-one-shot.webm',
+    ctaLabel: 'Play',
+    href: './play/',
+    secondaryLabel: 'Full screen (?play)',
+    secondaryHref: './?play',
+  },
+  {
+    id: 'FUN-02',
+    kind: 'catalogue',
+    title: 'Motion Index',
+    tagline: 'A 254-specimen interactive web animation catalogue with live speed controls, Shadow DOM stages and copy-ready code.',
+    meta: '254 specimens · 16 categories',
+    poster: 'video/motion-index.jpg',
+    videoMp4: 'video/motion-index.mp4',
+    videoWebm: 'video/motion-index.webm',
+    ctaLabel: 'Open Motion Index',
+    href: SITE.motionIndexUrl,
+    secondaryLabel: 'Read case study',
+    secondaryHref: './work/motion-index/',
+    external: true,
+  },
+  {
+    id: 'FUN-03',
+    kind: 'profile',
+    title: 'Byte — GitHub Profile',
+    tagline: 'An interactive SVG robot companion that lives on my GitHub profile README and follows you in the corner here.',
+    meta: 'SVG engine · GitHub Actions',
+    poster: 'video/byte.jpg',
+    videoMp4: 'video/byte.mp4',
+    videoWebm: 'video/byte.webm',
+    ctaLabel: 'Visit GitHub profile',
+    href: SITE.githubUrl,
+    secondaryLabel: 'Read case study',
+    secondaryHref: './work/byte/',
+    external: true,
+  },
+];
+
 export const ANIM_CREDITS = [
   { id: 'ANIM-240', where: 'Hero name split reveal' },
   { id: 'ANIM-015', where: 'Hero rotating word slot' },

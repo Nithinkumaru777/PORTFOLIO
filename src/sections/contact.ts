@@ -82,4 +82,34 @@ export function initContact() {
     form.hidden = false;
     fields[0]?.focus();
   });
+
+  // Click-to-copy email button: says "Copied" for 2 s
+  const copyBtn = document.querySelector<HTMLButtonElement>('.copy-email-btn');
+  if (copyBtn) {
+    const labelEl = copyBtn.querySelector<HTMLElement>('.copy-email-label') ?? copyBtn;
+    const original = labelEl.textContent || SITE.email;
+    let timer = 0;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || SITE.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.append(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      labelEl.textContent = 'Copied';
+      copyBtn.dataset.copied = 'true';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        labelEl.textContent = original;
+        delete copyBtn.dataset.copied;
+      }, 2000);
+    });
+  }
 }

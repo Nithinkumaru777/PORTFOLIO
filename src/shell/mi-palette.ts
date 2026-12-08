@@ -45,9 +45,11 @@ function buildItems(): PaletteItem[] {
     { id: 'SEC-03', title: 'Process', group: 'Section', keywords: 'brief design build launch support', run: () => navTo('#process') },
     { id: 'SEC-04', title: 'Skills', group: 'Section', keywords: 'marquee stack tools', run: () => navTo('#skills') },
     { id: 'SEC-05', title: 'Timeline', group: 'Section', keywords: 'history career', run: () => navTo('#timeline') },
-    { id: 'SEC-06', title: 'Motion Lab', group: 'Section', keywords: 'specimens demos webgl animations', run: () => navTo('#lab') },
-    { id: 'SEC-07', title: 'Testimonials', group: 'Section', keywords: 'quotes clients reviews', run: () => navTo('#testimonials') },
-    { id: 'SEC-08', title: 'Contact', group: 'Section', keywords: 'hire message form email whatsapp', run: () => navTo('#contact') },
+    { id: 'SEC-06', title: 'Things I make for fun', group: 'Section', keywords: 'fun game byte one shot motion index', run: () => navTo('#fun') },
+    { id: 'SEC-07', title: 'Motion Lab', group: 'Section', keywords: 'specimens demos webgl animations', run: () => navTo('#lab') },
+    { id: 'SEC-08', title: 'Testimonials', group: 'Section', keywords: 'quotes clients reviews', run: () => navTo('#testimonials') },
+    { id: 'SEC-09', title: 'Contact', group: 'Section', keywords: 'hire message form email whatsapp', run: () => navTo('#contact') },
+    { id: 'GAME', title: 'Play BYTE: ONE SHOT', group: 'Game', keywords: 'play arcade game one shot byte brawler', run: () => { location.href = rel('play/'); } },
     { id: 'PAGE', title: 'Now — what I am working on', group: 'Page', keywords: 'now current month status', run: () => { location.href = rel('now/'); } },
   ];
 

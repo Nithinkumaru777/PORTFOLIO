@@ -8,6 +8,7 @@ mkdirSync(OUT, { recursive: true });
 
 const PAGES = [
   { name: 'home', path: '/' },
+  { name: 'play', path: '/play/' },
   { name: 'now', path: '/now/' },
   { name: '404', path: '/404.html' },
   ...PROJECTS.map((p) => ({ name: `work-${p.slug}`, path: `/work/${p.slug}/` })),

@@ -17,6 +17,7 @@ class MiTopbar extends HTMLElement {
     const workHref = isHome ? '#work' : rel('#work');
     const labHref = isHome ? '#lab' : rel('#lab');
     const contactHref = isHome ? '#contact' : rel('#contact');
+    const playHref = rel('play/');
     const nowHref = rel('now/');
 
     this.setAttribute('role', 'banner');
@@ -28,6 +29,7 @@ class MiTopbar extends HTMLElement {
       <nav class="tb-nav" aria-label="Primary">
         <a href="${workHref}">Work</a>
         <a href="${labHref}">Lab</a>
+        <a href="${playHref}" ${document.documentElement.dataset.page === 'play' ? 'aria-current="page"' : ''}>Play</a>
         <a href="${nowHref}" ${document.documentElement.dataset.page === 'now' ? 'aria-current="page"' : ''}>Now</a>
         <a href="${contactHref}">Contact</a>
       </nav>

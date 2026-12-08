@@ -40,6 +40,8 @@ function collectInputs(): Record<string, string> {
   };
   const nowHtml = resolve(root, 'now/index.html');
   if (existsSync(nowHtml)) inputs['now'] = nowHtml;
+  const playHtml = resolve(root, 'play/index.html');
+  if (existsSync(playHtml)) inputs['play'] = playHtml;
   const notFoundHtml = resolve(root, '404.html');
   if (existsSync(notFoundHtml)) inputs['404'] = notFoundHtml;
 

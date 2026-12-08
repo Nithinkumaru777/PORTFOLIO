@@ -1599,3 +1599,265 @@ dialog { color: var(--ink); }
   transition: opacity var(--t-ui), translate var(--t-ui) var(--ease-out);
 }
 .nk-toast.is-on { opacity: 1; translate: -50% 0; }
+
+
+/* ───────── Things I make for fun (#fun) ───────── */
+.fun-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.fun-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  transition: border-color var(--t-hover) var(--ease-out);
+}
+.fun-card.is-game {
+  border-color: var(--accent);
+}
+.fun-card:hover {
+  border-color: var(--ink);
+}
+.fun-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.fun-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-3);
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+.fun-media img,
+.fun-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fun-card.is-game .fun-media img,
+.fun-card.is-game .fun-media video {
+  image-rendering: pixelated;
+}
+.fun-body {
+  padding: 16px 16px 12px;
+  flex: 1;
+}
+.fun-body h3 {
+  font: 450 clamp(19px, 1.8vw, 24px)/1.15 var(--font-display);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.fun-body p {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.fun-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  flex-wrap: wrap;
+}
+.fun-play-btn {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+/* ───────── Click-to-copy email button ───────── */
+.copy-email-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  text-align: left;
+  transition: border-color var(--t-hover), background var(--t-hover), transform var(--t-press);
+}
+.copy-email-btn:hover {
+  border-color: var(--ink);
+}
+.copy-email-btn:active {
+  transform: scale(0.985);
+}
+.copy-email-btn[data-copied='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.copy-email-btn[data-copied='true'] .copy-email-hint {
+  color: var(--on-accent);
+}
+
+/* ───────── BYTE: ONE SHOT Game Shell (/play/ & ?play overlay) ───────── */
+.play-page {
+  background: #14120e;
+  color: #f4efe6;
+  min-height: 100svh;
+}
+.play-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #14120e;
+  color: #f4efe6;
+  display: flex;
+  flex-direction: column;
+}
+.play-shell,
+.play-overlay {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  height: 100svh;
+  background: #14120e;
+  color: #f4efe6;
+}
+.play-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(12px, 2.4vw, 28px);
+  border-bottom: 1px solid rgb(241 235 223 / 0.16);
+  flex-wrap: wrap;
+}
+.play-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.play-brand strong {
+  font: 500 17px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.play-status {
+  display: flex;
+  gap: 14px;
+  color: #c2b9a8;
+  flex-wrap: wrap;
+}
+.play-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid rgb(241 235 223 / 0.28);
+  background: #1d1a15;
+  color: #f4efe6;
+  font: 500 11.5px/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.play-btn:hover {
+  border-color: #f04e27;
+}
+.play-btn kbd {
+  padding: 2px 4px;
+  background: #2a261f;
+  border: 1px solid rgb(241 235 223 / 0.2);
+  font-size: 10px;
+}
+.play-exit {
+  border-color: #f04e27;
+  color: #ff7350;
+}
+.play-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+.play-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid rgb(241 235 223 / 0.24);
+  background: #14120e;
+  outline: none;
+}
+.play-canvas:focus-visible {
+  outline: 2px solid #f04e27;
+  outline-offset: 4px;
+}
+.play-legend {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-top: 1px solid rgb(241 235 223 / 0.14);
+  color: #9c9382;
+}
+.play-legend kbd {
+  color: #f4efe6;
+  background: #2a261f;
+  padding: 1px 5px;
+  border: 1px solid rgb(241 235 223 / 0.2);
+}
+.play-touch {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid rgb(241 235 223 / 0.14);
+}
+.play-dpad,
+.play-pad-actions {
+  display: flex;
+  gap: 8px;
+}
+.play-touch button {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #2a261f;
+  border: 1px solid rgb(241 235 223 / 0.34);
+  color: #f4efe6;
+  font: 600 12px/1 var(--font-mono);
+  touch-action: manipulation;
+  user-select: none;
+}
+.play-touch button:active {
+  background: #f04e27;
+  color: #14120e;
+}
+
+@media (max-width: 960px) {
+  .fun-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 780px), (pointer: coarse) {
+  .play-touch {
+    display: flex;
+  }
+  .play-legend {
+    display: none;
+  }
+}

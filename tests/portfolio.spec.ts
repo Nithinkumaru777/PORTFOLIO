@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { PROJECTS } from '../src/content.ts';
 
-const ALL_PATHS = ['/', '/now/', '/404.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
+const ALL_PATHS = ['/', '/play/', '/now/', '/404.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
 
 test.describe('Portfolio pages — zero console errors & internal links', () => {
   for (const path of ALL_PATHS) {
@@ -97,6 +97,17 @@ test.describe('Interactive features & Motion Index controls', () => {
     await expect(card).toHaveClass(/is-playing/);
   });
 
+  test('click-to-copy email button says Copied for 2s', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const btn = page.locator('.copy-email-btn');
+    await btn.scrollIntoViewIfNeeded();
+    const before = await btn.locator('.copy-email-label').textContent();
+    await btn.click();
+    await expect(btn.locator('.copy-email-label')).toHaveText('Copied');
+    await page.waitForTimeout(2150);
+    await expect(btn.locator('.copy-email-label')).toHaveText(before || '');
+  });
+
   test('contact form validates errors and displays success state on mocked POST', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.route('**/formspree.io/**', (route) =>
@@ -137,5 +148,73 @@ test.describe('Interactive features & Motion Index controls', () => {
 
     await page.goto('/404.html', { waitUntil: 'networkidle' });
     await expect(page.locator('.notfound h1')).toHaveText('404');
+  });
+
+  test('?play opens BYTE: ONE SHOT full screen over home and exits cleanly', async ({ page }) => {
+    await page.goto('/?play', { waitUntil: 'networkidle' });
+    const overlay = page.locator('.play-overlay');
+    await expect(overlay).toBeVisible();
+    await expect(overlay.locator('.play-canvas')).toBeVisible();
+    await overlay.locator('[data-act="exit"]').click();
+    await expect(overlay).toHaveCount(0);
+  });
+});
+
+test.describe('BYTE: ONE SHOT game', () => {
+  test('starts with Enter, moves, hits, jumps, pauses with Esc, mutes with M, and saves high score', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/play/', { waitUntil: 'networkidle' });
+    const shell = page.locator('#play-root');
+    await expect(shell).toHaveAttribute('data-game-mode', 'title');
+    await expect(shell).toHaveAttribute('data-game-muted', 'true');
+
+    // Start with Enter (also unlocks sound)
+    await page.keyboard.press('Enter');
+    await expect(shell).toHaveAttribute('data-game-mode', 'playing');
+    await expect(shell).toHaveAttribute('data-game-muted', 'false');
+
+    // Move right
+    const startX = Number(await shell.getAttribute('data-player-x'));
+    await page.keyboard.down('KeyD');
+    await page.waitForTimeout(300);
+    await page.keyboard.up('KeyD');
+    const movedX = await page.evaluate(() => (window as unknown as { __byteGame: { getSnapshot(): { playerX: number } } }).__byteGame.getSnapshot().playerX);
+    expect(movedX).toBeGreaterThan(startX);
+
+    // Jump with P
+    await page.keyboard.press('KeyP');
+    await page.waitForTimeout(60);
+    const jumped = await page.evaluate(() => (window as unknown as { __byteGame: { getSnapshot(): { jumping: boolean; playerY: number } } }).__byteGame.getSnapshot());
+    expect(jumped.jumping || jumped.playerY < 180).toBe(true);
+
+    // Hit with O
+    await page.keyboard.press('KeyO');
+    await page.waitForTimeout(40);
+    const attacking = await page.evaluate(() => (window as unknown as { __byteGame: { getSnapshot(): { attacking: boolean } } }).__byteGame.getSnapshot().attacking);
+    expect(attacking).toBe(true);
+
+    // Pause with Esc
+    await page.keyboard.press('Escape');
+    await expect(shell).toHaveAttribute('data-game-mode', 'paused');
+    await page.keyboard.press('Escape');
+    await expect(shell).toHaveAttribute('data-game-mode', 'playing');
+
+    // Mute toggle with M
+    await page.keyboard.press('KeyM');
+    await expect(shell).toHaveAttribute('data-game-muted', 'true');
+    await page.keyboard.press('KeyM');
+    await expect(shell).toHaveAttribute('data-game-muted', 'false');
+
+    // Verify high score persistence via localStorage
+    await page.evaluate(() => {
+      const g = (window as unknown as { __byteGame: { addScore?: (n: number) => void } }).__byteGame;
+      if (typeof g.addScore === 'function') g.addScore(250);
+    });
+    const savedHi = await page.evaluate(() => localStorage.getItem('nk:byte-oneshot-hi'));
+    expect(Number(savedHi)).toBeGreaterThanOrEqual(250);
+    expect(errors).toEqual([]);
   });
 });
