@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./vendor-gsap-CQpGpBFa.js";t.registerPlugin(e,n);var r;function i(e,n){if(n.reduced)return;let i=e.querySelector(`.sc`);r=t.context(()=>{t.from(`.pds-line`,{drawSVG:`0%`,ease:`none`,scrollTrigger:{scroller:i,trigger:`.pds`,start:`top 65%`,end:`bottom 65%`,scrub:.4}})},e)}function a(){r?.revert()}export{i as mount,a as unmount};

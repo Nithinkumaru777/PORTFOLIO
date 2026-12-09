@@ -3,33 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CipherGuard — Case study · Nithin Kumar U</title>
-  <meta name="description" content="Passive network analyzer that audits IPsec VPN handshakes and flags weak cryptographic posture without disrupting tunnels.">
+  <title>CipherGuard: case study · Nithin Kumar U</title>
+  <meta name="description" content="CipherGuard audits IPsec VPN gateways without keys or logins: it reads the handshake off mirrored traffic and grades the cryptography.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#0d0e14">
-  <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/work/cipherguard/">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/work/cipherguard/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="../../video/cipherguard.jpg" fetchpriority="high">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CipherGuard — Case study · Nithin Kumar U">
-  <meta property="og:description" content="Passive network analyzer that audits IPsec VPN handshakes and flags weak cryptographic posture without disrupting tunnels.">
-  <meta property="og:url" content="https://nithinkumaru777.github.io/portfolio/work/cipherguard/">
-  <meta property="og:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta property="og:title" content="CipherGuard: case study · Nithin Kumar U">
+  <meta property="og:description" content="CipherGuard audits IPsec VPN gateways without keys or logins: it reads the handshake off mirrored traffic and grades the cryptography.">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/work/cipherguard/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/cipherguard.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CipherGuard — Case study · Nithin Kumar U">
-  <meta name="twitter:description" content="Passive network analyzer that audits IPsec VPN handshakes and flags weak cryptographic posture without disrupting tunnels.">
-  <meta name="twitter:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta name="twitter:title" content="CipherGuard: case study · Nithin Kumar U">
+  <meta name="twitter:description" content="CipherGuard audits IPsec VPN gateways without keys or logins: it reads the handshake off mirrored traffic and grades the cryptography.">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/cipherguard.jpg">
   
   <script>
     try {
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
-  <script type="module" crossorigin src="../../assets/boot-Hbuhj--N.js"></script>
-  <link rel="stylesheet" crossorigin href="../../assets/boot-BXONlj3P.css">
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="../../assets/boot-Dkjd1Lf3.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/boot-DVxI22Br.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to case study</a>
@@ -40,81 +52,61 @@
       <div class="cs-hero-inner">
         <a class="cs-back mono" href="../../#work">← All work</a>
         <div class="cs-meta mono">
-          <span class="cs-id">WORK-07</span>
-          <span>Hackathon</span>
-          <span>Security engineering &amp; analysis</span>
+          <span class="cs-id">Hackathon</span>
+          <span>Security engineering</span>
           <span>2026</span>
-          <span>SIH 2026 entry</span>
         </div>
         <h1 class="xd-title">CipherGuard</h1>
-        <p class="cs-summary">Passive network analyzer that audits IPsec VPN handshakes and flags weak cryptographic posture without disrupting tunnels.</p>
+        <p class="cs-summary">CipherGuard audits IPsec VPN gateways without keys or logins: it reads the handshake off mirrored traffic and grades the cryptography.</p>
         
-        <figure class="cs-cover xd-cover" data-uses="ANIM-134">
-          <img src="../../video/cipherguard.jpg" alt="CipherGuard cover preview" width="800" height="500" fetchpriority="high">
+        <figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:#14212b">
+          <img src="../../video/cipherguard.jpg" alt="CipherGuard cover" width="800" height="500" fetchpriority="high">
         </figure>
       </div>
     </header>
 
     <section class="sec">
       <div class="sec-inner">
-        <div class="css-story" data-uses="ANIM-242">
-          <div class="css-pin">
-            
-      <div class="css-frame is-on">
-        <img src="../../video/cipherguard.jpg" alt="CipherGuard — Problem" width="800" height="500" loading="eager" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/cipherguard.jpg" alt="CipherGuard — What I built" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/cipherguard.jpg" alt="CipherGuard — Screens &amp; stack" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/cipherguard.jpg" alt="CipherGuard — Result" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-            <div class="css-bar">
-              <span class="css-count">1 / 4</span>
-              <span class="css-caption">Passive posture visibility</span>
-            </div>
-          </div>
-          <ol class="css-steps">
-      <li class="is-on" data-caption="Passive posture visibility">
-        <span class="mono" style="color:var(--accent-ink)">01 · Passive posture visibility</span>
-        <h2>Problem</h2>
-        <p>Active scanning can disrupt production VPN tunnels, while misconfigured IPsec ciphers leave links exposed.</p>
-      </li>
-      <li class="" data-caption="Handshake parsing &amp; audit">
-        <span class="mono" style="color:var(--accent-ink)">02 · Handshake parsing &amp; audit</span>
-        <h2>What I built</h2>
-        <p>A passive IKE/IPsec posture analyzer that classifies negotiated cipher suites and flags weak cryptographic defaults.</p>
-      </li>
-      <li class="" data-caption="Audit output">
-        <span class="mono" style="color:var(--accent-ink)">03 · Audit output</span>
-        <h2>Screens &amp; stack</h2>
-        <p>Preview coming — TODO: add anonymized capture report screenshots.</p>
-      </li>
-      <li class="" data-caption="SIH 2026">
-        <span class="mono" style="color:var(--accent-ink)">04 · SIH 2026</span>
-        <h2>Result</h2>
-        <p>Submitted for Smart India Hackathon 2026. TODO: update with official results.</p>
-      </li></ol>
+        <div class="cs-story">
+          <div><h2 class="mono">The problem</h2><p>An agency with hundreds of IPsec gateways needs to know which still negotiate broken crypto. Logging into each box needs credentials and change windows, and the answer goes stale.</p></div>
+          <div><h2 class="mono">My role</h2><p>Security engineering for our SIH 2026 entry (problem statement SIH26160, NTRO): parser, posture rules and dashboard.</p></div>
+          <div><h2 class="mono">What I built</h2><ul><li>Parses IKEv1/IKEv2 proposals in the clear: cipher, PRF, integrity, DH group.</li><li>Infers the hidden ESP algorithms from packet arithmetic and labels every inference with a confidence.</li><li>Grades each tunnel and exports an audit dossier.</li></ul></div>
+          <div><h2 class="mono">Result</h2><p>Submitted to Smart India Hackathon 2026.</p></div>
         </div>
+        <div class="cs-shots">
+          <figure class="cs-shot">
+            <img src="../../shots/cipherguard-1.webp" alt="CipherGuard: Posture grade for a sample capture: what was observed vs inferred" loading="lazy" decoding="async">
+            <figcaption>Posture grade for a sample capture: what was observed vs inferred</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/cipherguard-2.webp" alt="CipherGuard: Every finding, critical to low, with its evidence" loading="lazy" decoding="async">
+            <figcaption>Every finding, critical to low, with its evidence</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/cipherguard-3.webp" alt="CipherGuard: Post-quantum exposure and remediation notes" loading="lazy" decoding="async">
+            <figcaption>Post-quantum exposure and remediation notes</figcaption>
+          </figure>
+          <figure class="cs-shot is-mobile">
+            <img src="../../shots/cipherguard-mobile.webp" alt="CipherGuard: On a phone" loading="lazy" decoding="async">
+            <figcaption>On a phone</figcaption>
+          </figure></div>
+        <p class="cs-source mono">Captured from CipherGuard's dashboard in static-demo mode: analyses pre-computed by the real pipeline on the bundled sample captures.</p>
 
         <dl class="cs-facts">
-          <div><dt class="mono">Role</dt><dd>Security engineering &amp; analysis</dd></div>
-          <div><dt class="mono">Stack</dt><dd>IPsec / IKEv2 · Packet Analysis · Cryptography · Security</dd></div>
-          <div><dt class="mono">Result</dt><dd>Built as a Smart India Hackathon 2026 entry. TODO: add hackathon outcome once finalized.</dd></div>
-          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=cipherguard">Open solo view</a></dd></div>
+          <div><dt class="mono">Role</dt><dd>Security engineering</dd></div>
+          <div><dt class="mono">Stack</dt><dd>Python · IKEv2 / IPsec · Packet analysis · ML inference · FastAPI</dd></div>
+          <div><dt class="mono">Year</dt><dd>2026</dd></div>
+          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=cipherguard">One-page view</a></dd></div>
         </dl>
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-inner">
-        <a class="cs-next" href="../../work/motion-index/">
+        <a class="cs-next" href="../../work/nexus-optimize/">
           <div>
-            <p class="mono" style="color:var(--accent-ink)">Next project · WORK-08</p>
-            <strong>Motion Index</strong>
+            <p class="mono" style="color:var(--accent-ink)">Next project · Personal</p>
+            <strong>Nexus Optimize &amp; Mod</strong>
           </div>
           <span class="mono">Open case study →</span>
         </a>
@@ -125,8 +117,7 @@
   
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
-      <p class="mono">Vol. 01 · Bengaluru, India · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
@@ -137,7 +128,7 @@
         <a href="../../universe/">Universe</a>
         <a href="../../progression/">Progression</a>
         <a href="../../#work">Work</a>
-        <a href="../../#fun">For fun</a>
+        <a href="../../#about">About</a>
         <a href="../../play/">Play</a>
         <a href="../../now/">Now</a>
         <a href="../../#contact">Contact</a>

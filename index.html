@@ -3,714 +3,448 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nithin Kumar U — Websites, dashboards, AI tools, apps &amp; ad films</title>
-  <meta name="description" content="College student and freelance developer in Bengaluru. I design, engineer and ship production software, internal tools and short commercial films.">
+  <title>Nithin Kumar U: websites, dashboards, AI tools, apps and ad films</title>
+  <meta name="description" content="I build websites, dashboards, AI tools, apps and ad films for real businesses, from Bengaluru.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#0d0e14">
-  <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nithin Kumar U — Websites, dashboards, AI tools, apps &amp; ad films">
-  <meta property="og:description" content="College student and freelance developer in Bengaluru. I design, engineer and ship production software, internal tools and short commercial films.">
-  <meta property="og:url" content="https://nithinkumaru777.github.io/portfolio/">
-  <meta property="og:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta property="og:title" content="Nithin Kumar U: websites, dashboards, AI tools, apps and ad films">
+  <meta property="og:description" content="I build websites, dashboards, AI tools, apps and ad films for real businesses, from Bengaluru.">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og-home.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nithin Kumar U — Websites, dashboards, AI tools, apps &amp; ad films">
-  <meta name="twitter:description" content="College student and freelance developer in Bengaluru. I design, engineer and ship production software, internal tools and short commercial films.">
-  <meta name="twitter:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nithin Kumar U","url":"https://nithinkumaru777.github.io/portfolio","jobTitle":"College student & freelance developer","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/Nithinkumaru777"]}</script>
+  <meta name="twitter:title" content="Nithin Kumar U: websites, dashboards, AI tools, apps and ad films">
+  <meta name="twitter:description" content="I build websites, dashboards, AI tools, apps and ad films for real businesses, from Bengaluru.">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og-home.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nithin Kumar U","url":"https://nithinkumaru777.github.io/PORTFOLIO","jobTitle":"Freelance developer and filmmaker","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"sameAs":["https://github.com/Nithinkumaru777"]}</script>
   <script>
     try {
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
-  <script type="module" crossorigin src="./assets/boot-Hbuhj--N.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/boot-BXONlj3P.css">
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="./assets/boot-Dkjd1Lf3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/boot-DVxI22Br.css">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to main content</a>
   <mi-topbar></mi-topbar>
 
   <main id="main" tabindex="-1">
-    <!-- 1. Split-Screen 3D Mission Showcase Hero -->
-    <header class="hero sc-hero">
-      <div class="sc-frame">
-        <div class="sc-stage">
-          <canvas class="sc-canvas" aria-label="Interactive 3D portfolio preview"></canvas>
-          <div class="sc-hud-top">
-            <div class="sc-switcher" role="group" aria-label="3D preview scenes">
-              <button type="button" class="sc-switch-btn is-active"><span class="mono">01</span><span>Orbital</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">02</span><span>Lattice</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">03</span><span>CabMitra</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">04</span><span>CipherGuard</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">05</span><span>Byte Core</span></button>
-            </div>
-            <div class="sc-hud-controls">
-              <button type="button" class="sc-tour-btn mono" aria-pressed="true">Auto tour: ON</button>
-              <button type="button" class="sc-skip-btn mono">Skip preview</button>
-            </div>
-          </div>
-          <div class="sc-hud-bottom">
-            <div>
-              <p class="mono sc-now-kicker">Now showing · <span data-sc="title">Orbital Portfolio</span></p>
-              <p class="sc-now-sub" data-sc="sub">9 real builds orbiting in 3D space</p>
-            </div>
-            <a class="sc-now-link mono" data-sc="link" href="./universe/#cabmitra">Inspect in Universe →</a>
-          </div>
-        </div>
-
-        <div class="sc-pitch">
+    <header class="hero">
+      <div class="hero-main">
+        <div>
           <p class="hero-kicker mono">
-            <b>Vol. 01</b>
-            <span>Bengaluru, IN</span>
+            <b>Freelance developer and filmmaker</b>
+            <span>Bengaluru, India</span>
             <span class="hero-ist" aria-label="Current Bengaluru time">--:--:-- IST</span>
-            <button type="button" class="src-btn" data-view-source="hero">View source</button>
           </p>
-
-          <div class="sc-pitch-body">
-            <p class="mono sc-eyebrow">MY WORK AS A 3D UNIVERSE</p>
-            <h1 class="hns-name" aria-label="Nithin Kumar U" data-uses="ANIM-240"><span class="line" aria-hidden="true"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">t</span><span class="ch" style="--i:3">h</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">n</span></span><span class="line" aria-hidden="true"><span class="ch" style="--i:6">K</span><span class="ch" style="--i:7">u</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">a</span><span class="ch" style="--i:10">r</span><span class="ch">&nbsp;</span><span class="ch" style="--i:11">U</span></span></h1>
-
-            <p class="rws" data-uses="ANIM-015">
-              <span>I build</span>
-              <span class="rws-slot" aria-hidden="true"><span class="rws-list"><b>websites</b><b>dashboards</b><b>AI tools</b><b>apps</b><b>ad films</b><b>websites</b></span></span>
-              <span class="sr">websites, dashboards, AI tools, apps, ad films</span>
-              <span>for real businesses.</span>
-            </p>
-
-            <p class="hero-sub">Fly Byte’s probe between planets and moons: every client build, AI tool, mobile app and skill in one interactive space—or scroll straight into the portfolio.</p>
-
-            <div class="hero-cta">
-              <a class="cta mag-btn" href="./universe/" data-uses="ANIM-047"><span class="mag-label">Enter the Universe</span></a>
-              <button type="button" class="cta-ghost mag-btn" data-browse-portfolio data-uses="ANIM-047"><span class="mag-label">Or browse the portfolio →</span></button>
-            </div>
-
-            <div class="sc-status-row">
-              <span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work</span></span>
-              <a class="mono sc-prog-link" href="./progression/">Tech Progression →</a>
-            </div>
+          <h1 class="hns-name" aria-label="Nithin Kumar U" data-uses="ANIM-240"><span class="line" aria-hidden="true"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">i</span><span class="ch" style="--i:2">t</span><span class="ch" style="--i:3">h</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">n</span></span><span class="line" aria-hidden="true"><span class="ch" style="--i:6">K</span><span class="ch" style="--i:7">u</span><span class="ch" style="--i:8">m</span><span class="ch" style="--i:9">a</span><span class="ch" style="--i:10">r</span><span class="ch">&nbsp;</span><span class="ch" style="--i:11">U</span></span></h1>
+          <p class="hero-line">I build websites, dashboards, AI tools, apps and ad films for real businesses, from Bengaluru.</p>
+          <p class="hero-sub">Freelance developer and filmmaker. I take a project from brief to launch myself, and I stay on for the fixes after.</p>
+          <div class="hero-cta">
+            <a class="cta mag-btn" href="#work" data-uses="ANIM-047"><span class="mag-label">See my work</span></a>
+            <a class="cta-ghost mag-btn" href="#contact" data-uses="ANIM-047"><span class="mag-label">Start a project</span></a>
           </div>
+          <a class="hero-3d" href="./universe/"><span class="hero-3d-orb" aria-hidden="true"></span><span><b>Explore my work in 3D</b><span class="mono">9 projects as planets around the sun</span></span><span class="mono" aria-hidden="true">→</span></a>
         </div>
+        <p><span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work · replies within a day</span></span></p>
       </div>
 
-      <!-- Floating 3D Cartridge Launcher (?oneshot) -->
-      <div class="cartridge-dock">
-        <button type="button" class="cartridge-btn" data-open-play aria-label="Play BYTE: ONE SHOT arcade game (?oneshot)">
-          <span class="cartridge-grip" aria-hidden="true"></span>
-          <span class="cartridge-art">
-            <img src="./video/byte-one-shot.jpg" alt="BYTE: ONE SHOT pixel game cartridge" width="120" height="68" loading="eager" />
+      <aside class="hero-side" aria-label="Latest project">
+        <a class="hero-feature" href="./work/cabmitra/" style="--pj-bg:#0B3D91">
+          <img src="./video/cabmitra.jpg" alt="Driver Mitra Taxi: Website for a Bengaluru taxi fleet: drive-to-own plans, daily rent and one-tap call or WhatsApp." width="800" height="500" fetchpriority="high" decoding="async">
+          <span class="hero-feature-cap">
+            <span class="mono">Latest · Client work</span>
+            <b>Driver Mitra Taxi</b>
+            <span>Website for a Bengaluru taxi fleet: drive-to-own plans, daily rent and one-tap call or WhatsApp.</span>
           </span>
-          <span class="cartridge-label mono">
-            <b>BYTE: ONE SHOT</b>
-            <span class="cartridge-pill">Play</span>
-          </span>
-        </button>
-      </div>
+        </a>
+        <dl class="hero-specs">
+          <div><dt class="mono">Projects</dt><dd>9 shipped and in progress</dd></div>
+          <div><dt class="mono">Based in</dt><dd>Bengaluru, India (IST)</dd></div>
+        </dl>
+      </aside>
     </header>
 
-    <!-- 2. Selected Work -->
     <section id="work" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">01 · Selected work</p>
-            <h2>Projects as specimens</h2>
-            <p class="sec-desc">Hover or focus any project card to preview its motion. Open a card for the full scroll-driven case study, or share its solo link directly.</p>
-          </div>
-          <div class="sec-actions">
-            <button type="button" class="src-btn" data-view-source="work">View source</button>
+            <p class="sec-kicker mono">01 · Work</p>
+            <h2>Selected work</h2>
+            <p class="sec-desc">Real screens from each project. Hover a card to watch it move, or open it for the problem, what I built and how it turned out.</p>
           </div>
         </div>
         <div class="pgv-grid">
       <article class="pgv-card" data-span="7" data-slug="cabmitra" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-01</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Client work</span></span>
+          <span class="pgv-id mono">Client work</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/cabmitra/">
-          <span class="pgv-media">
-            <img src="./video/cabmitra.jpg" alt="CabMitra / Driver Mitra Taxi — Customer booking website, admin dashboard and driver app for a Bengaluru taxi business." width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:#0B3D91">
+            <img src="./video/cabmitra.jpg" alt="Driver Mitra Taxi: Website for a Bengaluru taxi fleet: drive-to-own plans, daily rent and one-tap call or WhatsApp." width="800" height="500" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/cabmitra.webm" type="video/webm"><source src="./video/cabmitra.mp4" type="video/mp4"></video>
             
           </span>
           <span class="pgv-body">
-            <h3 class="pgv-title">CabMitra / Driver Mitra Taxi</h3>
-            <p class="pgv-tagline">Customer booking website, admin dashboard and driver app for a Bengaluru taxi business.</p>
-            <p class="pgv-role">Design &amp; full-stack build</p>
-            <span class="pgv-chips"><span>TypeScript</span><span>Astro</span><span>Dashboard</span><span>Driver App</span></span>
+            <h3 class="pgv-title">Driver Mitra Taxi</h3>
+            <p class="pgv-tagline">Website for a Bengaluru taxi fleet: drive-to-own plans, daily rent and one-tap call or WhatsApp.</p>
+            <p class="pgv-role">Design and build</p>
+            <span class="pgv-chips"><span>Astro</span><span>TypeScript</span><span>Tailwind CSS</span><span>GSAP</span><span>Three.js</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/cabmitra/">Read case study →</a>
-          <a href="./?solo=cabmitra" title="Open CabMitra / Driver Mitra Taxi in solo mode">Solo link</a>
+          <a href="./work/cabmitra/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="5" data-slug="zygo-cabs" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-02</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Client work</span></span>
+          <span class="pgv-id mono">Client work</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/zygo-cabs/">
-          <span class="pgv-media">
-            <img src="./video/zygo-cabs.jpg" alt="Zygo Cabs — Taxi platform with customer app, driver app and admin dashboard." width="800" height="500" loading="lazy" decoding="async" />
-            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/zygo-cabs.webm" type="video/webm"><source src="./video/zygo-cabs.mp4" type="video/mp4"></video>
+          <span class="pgv-media" style="--pj-bg:#17140f">
+            <img src="./video/zygo-cabs.jpg" alt="Zygo Cabs: Taxi platform with a customer app, a driver app and an admin dashboard." width="800" height="500" loading="lazy" decoding="async" />
             
+            <span class="pgv-badge">Preview coming</span>
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">Zygo Cabs</h3>
-            <p class="pgv-tagline">Taxi platform with customer app, driver app and admin dashboard.</p>
-            <p class="pgv-role">Product design &amp; engineering</p>
-            <span class="pgv-chips"><span>Mobile Apps</span><span>Admin Panel</span><span>TypeScript</span><span>Maps</span></span>
+            <p class="pgv-tagline">Taxi platform with a customer app, a driver app and an admin dashboard.</p>
+            <p class="pgv-role">Product design and engineering</p>
+            <span class="pgv-chips"><span>Mobile apps</span><span>Admin panel</span><span>TypeScript</span><span>Maps</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/zygo-cabs/">Read case study →</a>
-          <a href="./?solo=zygo-cabs" title="Open Zygo Cabs in solo mode">Solo link</a>
+          <a href="./work/zygo-cabs/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="4" data-slug="bluebirds-holidays" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-03</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Client work</span></span>
+          <span class="pgv-id mono">Client work</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/bluebirds-holidays/">
-          <span class="pgv-media">
-            <img src="./video/bluebirds-holidays.jpg" alt="Bluebirds Holidays — Ad films and social creatives for a Bengaluru travel agency." width="800" height="500" loading="lazy" decoding="async" />
-            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/bluebirds-holidays.webm" type="video/webm"><source src="./video/bluebirds-holidays.mp4" type="video/mp4"></video>
+          <span class="pgv-media" style="--pj-bg:#17140f">
+            <img src="./video/bluebirds-holidays.jpg" alt="Bluebirds Holidays: Ad films and social creatives for a Bengaluru travel agency." width="800" height="500" loading="lazy" decoding="async" />
             
+            <span class="pgv-badge">Preview coming</span>
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">Bluebirds Holidays</h3>
             <p class="pgv-tagline">Ad films and social creatives for a Bengaluru travel agency.</p>
-            <p class="pgv-role">Direction, motion &amp; editing</p>
-            <span class="pgv-chips"><span>Ad Films</span><span>Motion Graphics</span><span>Reels</span><span>Social Creatives</span></span>
+            <p class="pgv-role">Direction, motion and editing</p>
+            <span class="pgv-chips"><span>Ad films</span><span>Motion graphics</span><span>Reels</span><span>Social creatives</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/bluebirds-holidays/">Read case study →</a>
-          <a href="./?solo=bluebirds-holidays" title="Open Bluebirds Holidays in solo mode">Solo link</a>
+          <a href="./work/bluebirds-holidays/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="4" data-slug="saakh" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-04</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Open source</span></span>
+          <span class="pgv-id mono">College project</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/saakh/">
-          <span class="pgv-media">
-            <img src="./video/saakh.jpg" alt="Saakh — AI loan eligibility and risk assessment application." width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:#f6f6f3">
+            <img src="./video/saakh.jpg" alt="Saakh: AI loan-eligibility check that shows exactly which factors moved the decision." width="800" height="500" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/saakh.webm" type="video/webm"><source src="./video/saakh.mp4" type="video/mp4"></video>
-            <span class="pgv-badge">Preview coming</span>
+            
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">Saakh</h3>
-            <p class="pgv-tagline">AI loan eligibility and risk assessment application.</p>
-            <p class="pgv-role">Full-stack &amp; AI modelling</p>
-            <span class="pgv-chips"><span>Python</span><span>AI / ML</span><span>Web UI</span><span>Risk Scoring</span></span>
+            <p class="pgv-tagline">AI loan-eligibility check that shows exactly which factors moved the decision.</p>
+            <p class="pgv-role">Full-stack build and ML model</p>
+            <span class="pgv-chips"><span>TypeScript</span><span>Python</span><span>Machine learning</span><span>Explainable AI</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/saakh/">Read case study →</a>
-          <a href="./?solo=saakh" title="Open Saakh in solo mode">Solo link</a>
+          <a href="./work/saakh/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="4" data-slug="meeting-action-log" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-05</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Open source</span></span>
+          <span class="pgv-id mono">College project</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/meeting-action-log/">
-          <span class="pgv-media">
-            <img src="./video/meeting-action-log.jpg" alt="Meeting Action Log — MERN application that turns meetings into tracked decisions and owners." width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:#101d1c">
+            <img src="./video/meeting-action-log.jpg" alt="Meeting Action Log: MERN app that turns meeting decisions into owners, due dates and a risk score." width="800" height="500" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/meeting-action-log.webm" type="video/webm"><source src="./video/meeting-action-log.mp4" type="video/mp4"></video>
-            <span class="pgv-badge">Preview coming</span>
+            
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">Meeting Action Log</h3>
-            <p class="pgv-tagline">MERN application that turns meetings into tracked decisions and owners.</p>
+            <p class="pgv-tagline">MERN app that turns meeting decisions into owners, due dates and a risk score.</p>
             <p class="pgv-role">Full-stack MERN build</p>
-            <span class="pgv-chips"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></span>
+            <span class="pgv-chips"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>TypeScript</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/meeting-action-log/">Read case study →</a>
-          <a href="./?solo=meeting-action-log" title="Open Meeting Action Log in solo mode">Solo link</a>
-        </div>
-      </article>
-      <article class="pgv-card" data-span="6" data-slug="nexus-optimize" data-uses="ANIM-241">
-        <div class="pgv-head">
-          <span class="pgv-id mono">WORK-06</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Open source</span></span>
-        </div>
-        <a class="pgv-link" href="./work/nexus-optimize/">
-          <span class="pgv-media">
-            <img src="./video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod — Windows game optimizer and mod manager." width="800" height="500" loading="lazy" decoding="async" />
-            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/nexus-optimize.webm" type="video/webm"><source src="./video/nexus-optimize.mp4" type="video/mp4"></video>
-            <span class="pgv-badge">Preview coming</span>
-          </span>
-          <span class="pgv-body">
-            <h3 class="pgv-title">Nexus Optimize &amp; Mod</h3>
-            <p class="pgv-tagline">Windows game optimizer and mod manager.</p>
-            <p class="pgv-role">Desktop engineering</p>
-            <span class="pgv-chips"><span>Windows</span><span>Desktop App</span><span>System Tuning</span><span>Mod Manager</span></span>
-          </span>
-        </a>
-        <div class="pgv-foot">
-          <a href="./work/nexus-optimize/">Read case study →</a>
-          <a href="./?solo=nexus-optimize" title="Open Nexus Optimize &amp; Mod in solo mode">Solo link</a>
+          <a href="./work/meeting-action-log/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="6" data-slug="cipherguard" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-07</span>
-          <span class="pgv-meta mono"><span>2026</span><span>SIH 2026 entry</span></span>
+          <span class="pgv-id mono">Hackathon</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/cipherguard/">
-          <span class="pgv-media">
-            <img src="./video/cipherguard.jpg" alt="CipherGuard — Passive IPsec VPN crypto-posture analyzer for Smart India Hackathon 2026." width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:#14212b">
+            <img src="./video/cipherguard.jpg" alt="CipherGuard: Passive analyzer that grades the cryptography of IPsec VPNs from mirrored traffic. Smart India Hackathon 2026." width="800" height="500" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/cipherguard.webm" type="video/webm"><source src="./video/cipherguard.mp4" type="video/mp4"></video>
-            <span class="pgv-badge">Preview coming</span>
+            
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">CipherGuard</h3>
-            <p class="pgv-tagline">Passive IPsec VPN crypto-posture analyzer for Smart India Hackathon 2026.</p>
-            <p class="pgv-role">Security engineering &amp; analysis</p>
-            <span class="pgv-chips"><span>IPsec / IKEv2</span><span>Packet Analysis</span><span>Cryptography</span><span>Security</span></span>
+            <p class="pgv-tagline">Passive analyzer that grades the cryptography of IPsec VPNs from mirrored traffic. Smart India Hackathon 2026.</p>
+            <p class="pgv-role">Security engineering</p>
+            <span class="pgv-chips"><span>Python</span><span>IKEv2 / IPsec</span><span>Packet analysis</span><span>ML inference</span><span>FastAPI</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/cipherguard/">Read case study →</a>
-          <a href="./?solo=cipherguard" title="Open CipherGuard in solo mode">Solo link</a>
+          <a href="./work/cipherguard/">Read the case study →</a>
+        </div>
+      </article>
+      <article class="pgv-card" data-span="6" data-slug="nexus-optimize" data-uses="ANIM-241">
+        <div class="pgv-head">
+          <span class="pgv-id mono">Personal</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
+        </div>
+        <a class="pgv-link" href="./work/nexus-optimize/">
+          <span class="pgv-media" style="--pj-bg:#080a12">
+            <img src="./video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod: Windows app that tunes games, benchmarks FPS and manages mods with rollback." width="800" height="500" loading="lazy" decoding="async" />
+            <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/nexus-optimize.webm" type="video/webm"><source src="./video/nexus-optimize.mp4" type="video/mp4"></video>
+            
+          </span>
+          <span class="pgv-body">
+            <h3 class="pgv-title">Nexus Optimize &amp; Mod</h3>
+            <p class="pgv-tagline">Windows app that tunes games, benchmarks FPS and manages mods with rollback.</p>
+            <p class="pgv-role">Desktop engineering</p>
+            <span class="pgv-chips"><span>Electron</span><span>Python</span><span>FastAPI</span><span>SQLite</span><span>PresentMon</span></span>
+          </span>
+        </a>
+        <div class="pgv-foot">
+          <a href="./work/nexus-optimize/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="7" data-slug="motion-index" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-08</span>
-          <span class="pgv-meta mono"><span>2026</span><span>254 specimens</span></span>
+          <span class="pgv-id mono">Personal</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/motion-index/">
-          <span class="pgv-media">
-            <img src="./video/motion-index.jpg" alt="Motion Index — A working specimen catalogue of 254 web animations with live controls and copy-ready code." width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:#17140f">
+            <img src="./video/motion-index.jpg" alt="Motion Index: My library of 254 web animations, each with live controls and the exact code it runs." width="800" height="500" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/motion-index.webm" type="video/webm"><source src="./video/motion-index.mp4" type="video/mp4"></video>
             
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">Motion Index</h3>
-            <p class="pgv-tagline">A working specimen catalogue of 254 web animations with live controls and copy-ready code.</p>
-            <p class="pgv-role">Design, motion &amp; engineering</p>
+            <p class="pgv-tagline">My library of 254 web animations, each with live controls and the exact code it runs.</p>
+            <p class="pgv-role">Design, motion and engineering</p>
             <span class="pgv-chips"><span>Vite</span><span>TypeScript</span><span>GSAP</span><span>Lenis</span><span>Three.js</span><span>Shadow DOM</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/motion-index/">Read case study →</a>
-          <a href="./?solo=motion-index" title="Open Motion Index in solo mode">Solo link</a>
+          <a href="./work/motion-index/">Read the case study →</a>
         </div>
       </article>
       <article class="pgv-card" data-span="5" data-slug="byte" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">WORK-09</span>
-          <span class="pgv-meta mono"><span>2026</span><span>Live on GitHub</span></span>
+          <span class="pgv-id mono">Personal</span>
+          <span class="pgv-meta mono"><span>2026</span></span>
         </div>
         <a class="pgv-link" href="./work/byte/">
-          <span class="pgv-media">
-            <img src="./video/byte.jpg" alt="Byte — Animated GitHub profile powered by an interactive SVG robot companion." width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:#0d1117">
+            <img src="./video/byte.jpg" alt="Byte: A robot pet that lives in my GitHub profile README and gets fed by visitors." width="800" height="500" loading="lazy" decoding="async" />
             <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="./video/byte.webm" type="video/webm"><source src="./video/byte.mp4" type="video/mp4"></video>
             
           </span>
           <span class="pgv-body">
             <h3 class="pgv-title">Byte</h3>
-            <p class="pgv-tagline">Animated GitHub profile powered by an interactive SVG robot companion.</p>
-            <p class="pgv-role">Illustration, SVG motion &amp; automation</p>
-            <span class="pgv-chips"><span>TypeScript</span><span>SVG Animation</span><span>GitHub Actions</span><span>GSAP</span></span>
+            <p class="pgv-tagline">A robot pet that lives in my GitHub profile README and gets fed by visitors.</p>
+            <p class="pgv-role">Illustration, SVG animation and automation</p>
+            <span class="pgv-chips"><span>TypeScript</span><span>SVG animation</span><span>GitHub Actions</span></span>
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/byte/">Read case study →</a>
-          <a href="./?solo=byte" title="Open Byte in solo mode">Solo link</a>
+          <a href="./work/byte/">Read the case study →</a>
         </div>
       </article></div>
       </div>
     </section>
 
-    <!-- 3. Services -->
     <section id="services" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
             <p class="sec-kicker mono">02 · Services</p>
-            <h2>What I build</h2>
-            <p class="sec-desc">Scoped engineering and commercial creative work built to ship quickly and stay maintainable.</p>
+            <h2>What I can build for you</h2>
+            <p class="sec-desc">One person from brief to launch, so nothing gets lost between a designer, a developer and an editor.</p>
           </div>
         </div>
         <div class="svc-grid">
-      <article class="svc-card" data-uses="ANIM-203">
+      <article class="svc-card">
         <div class="svc-top">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-r" d="m16 18 6-6-6-6"/><path class="ic-l" d="m8 6-6 6 6 6"/></svg></div>
-          <span class="mono" style="color:var(--ink-3)">SVC-01</span>
         </div>
         <h3>Websites</h3>
-        <p>Fast, responsive business and booking websites engineered for clear conversions and clean search visibility.</p>
+        <p>Fast business and booking sites that load on a cheap phone and turn visits into calls and enquiries.</p>
+        <p class="svc-proof mono">For example: Driver Mitra Taxi</p>
       </article>
-      <article class="svc-card" data-uses="ANIM-201">
+      <article class="svc-card">
         <div class="svc-top">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path class="ic-b1" d="M7 20V12"/><path class="ic-b2" d="M12 20V6"/><path class="ic-b3" d="M17 20V10"/></svg></div>
-          <span class="mono" style="color:var(--ink-3)">SVC-02</span>
         </div>
-        <h3>Dashboards &amp; admin panels</h3>
-        <p>Internal operations tools for dispatch, reporting, inventory and team workflows without bloated spreadsheets.</p>
+        <h3>Dashboards and admin panels</h3>
+        <p>Internal tools for dispatch, payments, reporting and follow-ups, so your team stops living in spreadsheets.</p>
+        <p class="svc-proof mono">For example: Zygo Cabs, Meeting Action Log</p>
       </article>
-      <article class="svc-card" data-uses="ANIM-213">
+      <article class="svc-card">
         <div class="svc-top">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-sp1" d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path class="ic-sp2" d="M19 16v4M17 18h4M5 4v3M3.5 5.5h3"/></svg></div>
-          <span class="mono" style="color:var(--ink-3)">SVC-03</span>
         </div>
         <h3>AI tools</h3>
-        <p>Practical AI workflows, scoring engines and automation interfaces grounded in real business data.</p>
+        <p>Practical AI on your own data: scoring, classification and assistants that explain their answers.</p>
+        <p class="svc-proof mono">For example: Saakh, CipherGuard</p>
       </article>
-      <article class="svc-card" data-uses="ANIM-178">
+      <article class="svc-card">
         <div class="svc-top">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-ph"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></g></svg></div>
-          <span class="mono" style="color:var(--ink-3)">SVC-04</span>
         </div>
-        <h3>Mobile apps</h3>
-        <p>Customer and field-staff applications built to stay reliable on everyday phones and mobile networks.</p>
+        <h3>Apps</h3>
+        <p>Customer and staff apps for Android, the web and Windows desktop that hold up on everyday hardware.</p>
+        <p class="svc-proof mono">For example: Zygo Cabs, Nexus Optimize</p>
       </article>
-      <article class="svc-card" data-uses="ANIM-179">
+      <article class="svc-card">
         <div class="svc-top">
           <div class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-rec"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3Z"/></g></svg></div>
-          <span class="mono" style="color:var(--ink-3)">SVC-05</span>
         </div>
-        <h3>Ad films &amp; creatives</h3>
-        <p>Short-form commercial films, Reels and social creatives cut to hold attention and present offers clearly.</p>
+        <h3>Ad films and creatives</h3>
+        <p>Short commercial films, reels and social creatives cut to stop the scroll and say the offer clearly.</p>
+        <p class="svc-proof mono">For example: Bluebirds Holidays</p>
       </article></div>
       </div>
     </section>
 
-    <!-- 4. Process -->
+    <section id="about" class="sec">
+      <div class="sec-inner about">
+        <div class="about-text">
+          <p class="sec-kicker mono">03 · About</p>
+          <h2>Hi, I'm Nithin.</h2>
+          <p>I'm a college student and freelance developer in Bengaluru. I build websites, dashboards, AI tools and apps for local businesses, and I direct and edit their ad films.</p>
+          <p>Most of my clients are small teams without a tech department, so I handle the whole thing: design, code, launch and the fixes after. I keep a library of 254 tested animations so every project moves well without starting from scratch.</p>
+          <p>Outside client work I enter hackathons, build tools for PC gamers and make small games, including the one hidden on this site.</p>
+        </div>
+        <div class="about-side">
+          
+          <dl class="about-facts"><div><dt class="mono">Based in</dt><dd>Bengaluru, India (IST)</dd></div><div><dt class="mono">Works with</dt><dd>Small businesses, startups, agencies</dd></div><div><dt class="mono">Stack</dt><dd>TypeScript, React, Astro, Node.js, Python, Three.js</dd></div></dl>
+        </div>
+      </div>
+    </section>
+
     <section id="process" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">03 · Process</p>
-            <h2>Brief to support</h2>
-            <p class="sec-desc">Five clear stages from initial scope to production launch and ongoing updates.</p>
+            <p class="sec-kicker mono">04 · How we work</p>
+            <h2>From first call to launch</h2>
+            <p class="sec-desc">Four steps, a fixed price, and a link to try every week.</p>
           </div>
         </div>
         <div class="pss" data-uses="ANIM-037">
           <div class="pss-pin">
             <div class="pss-vis dot-paper" data-on="01">
-              <p class="mono" style="color:var(--ink-3)">Active stage</p>
+              <p class="mono" style="color:var(--ink-3)">Step</p>
               <div class="pss-n">01</div>
-              <div>
-                <div class="pss-vis-title">Brief</div>
-                <p class="pss-vis-deliv mono">Written scope, timeline &amp; fixed milestones</p>
-              </div>
+              <div class="pss-vis-title">Talk</div>
             </div>
           </div>
           <ol class="pss-steps">
-      <li data-step="01" data-title="Brief" data-deliverable="Written scope, timeline &amp; fixed milestones">
+      <li data-step="01" data-title="Talk">
         <div class="pss-step-head">
           <span class="pss-step-num mono">01</span>
-          <h3>Brief</h3>
+          <h3>Talk</h3>
         </div>
-        <p>We define what the business actually needs, who uses it, and what success looks like before writing a line of code.</p>
-        <p class="pss-step-deliv mono">Written scope, timeline &amp; fixed milestones</p>
+        <p>A short call about what you need, who it is for and what done looks like. You get a written scope and a fixed price.</p>
       </li>
-      <li data-step="02" data-title="Design" data-deliverable="Interactive prototype &amp; visual system">
+      <li data-step="02" data-title="Design">
         <div class="pss-step-head">
           <span class="pss-step-num mono">02</span>
           <h3>Design</h3>
         </div>
-        <p>I map the flows, typography, layout and motion states early so every screen is reviewed before engineering starts.</p>
-        <p class="pss-step-deliv mono">Interactive prototype &amp; visual system</p>
+        <p>You see the screens before I build them, and we change them until they are right.</p>
       </li>
-      <li data-step="03" data-title="Build" data-deliverable="Staging URL &amp; weekly check-ins">
+      <li data-step="03" data-title="Build">
         <div class="pss-step-head">
           <span class="pss-step-num mono">03</span>
           <h3>Build</h3>
         </div>
-        <p>Clean, tested implementation with real data, accessible markup, fast asset loading and regular progress links.</p>
-        <p class="pss-step-deliv mono">Staging URL &amp; weekly check-ins</p>
+        <p>I build it with real data and send you a link to try every week.</p>
       </li>
-      <li data-step="04" data-title="Launch" data-deliverable="Production deploy &amp; Lighthouse pass">
+      <li data-step="04" data-title="Launch and support">
         <div class="pss-step-head">
           <span class="pss-step-num mono">04</span>
-          <h3>Launch</h3>
+          <h3>Launch and support</h3>
         </div>
-        <p>Domain setup, performance and SEO verification, analytics, and a smooth cutover with zero guesswork.</p>
-        <p class="pss-step-deliv mono">Production deploy &amp; Lighthouse pass</p>
-      </li>
-      <li data-step="05" data-title="Support" data-deliverable="Direct handoff &amp; ongoing maintenance">
-        <div class="pss-step-head">
-          <span class="pss-step-num mono">05</span>
-          <h3>Support</h3>
-        </div>
-        <p>Post-launch fixes, content updates and incremental features as the business grows.</p>
-        <p class="pss-step-deliv mono">Direct handoff &amp; ongoing maintenance</p>
+        <p>I put it live, check speed and search, and stay on for fixes and updates.</p>
       </li></ol>
         </div>
       </div>
     </section>
 
-    <!-- 5. Skills Marquee -->
     <section id="skills" class="skm dot-paper" aria-label="Skills and tools" data-uses="ANIM-243">
       <div class="skm-band" data-uses="ANIM-018">
-        <div class="skm-track"><ul><li>TypeScript</li><li>Vite</li><li>GSAP</li><li>Three.js</li><li>React</li><li>Node.js</li><li>Python</li><li>Astro</li><li>Tailwind</li></ul><ul><li>TypeScript</li><li>Vite</li><li>GSAP</li><li>Three.js</li><li>React</li><li>Node.js</li><li>Python</li><li>Astro</li><li>Tailwind</li></ul></div>
+        <div class="skm-track"><ul><li>TypeScript</li><li>React</li><li>Astro</li><li>Node.js</li><li>Python</li><li>MongoDB</li><li>Three.js</li><li>GSAP</li><li>Electron</li></ul><ul><li>TypeScript</li><li>React</li><li>Astro</li><li>Node.js</li><li>Python</li><li>MongoDB</li><li>Three.js</li><li>GSAP</li><li>Electron</li></ul></div>
       </div>
       <div class="skm-band">
-        <div class="skm-track is-secondary"><ul><li>Motion Design</li><li>UI Engineering</li><li>Dashboards</li><li>Mobile Apps</li><li>Ad Films</li><li>MongoDB</li><li>Playwright</li><li>SEO &amp; Perf</li><li>Accessibility</li></ul><ul><li>Motion Design</li><li>UI Engineering</li><li>Dashboards</li><li>Mobile Apps</li><li>Ad Films</li><li>MongoDB</li><li>Playwright</li><li>SEO &amp; Perf</li><li>Accessibility</li></ul></div>
+        <div class="skm-track is-secondary"><ul><li>UI design</li><li>Motion design</li><li>Dashboards</li><li>Mobile apps</li><li>Ad films</li><li>Playwright</li><li>SEO and performance</li><li>Accessibility</li></ul><ul><li>UI design</li><li>Motion design</li><li>Dashboards</li><li>Mobile apps</li><li>Ad films</li><li>Playwright</li><li>SEO and performance</li><li>Accessibility</li></ul></div>
       </div>
     </section>
 
-    <!-- 6. Timeline -->
-    <section id="timeline" class="sec">
-      <div class="sec-inner">
-        <div class="sec-head">
-          <div>
-            <p class="sec-kicker mono">04 · Timeline</p>
-            <h2>Recent log</h2>
-            <p class="sec-desc">Client work, college builds, hackathon entries and personal tools shipped so far.</p>
-          </div>
-        </div>
-        <div class="tpd-body" data-uses="ANIM-244">
-          <svg class="tpd-line" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true">
-            <path class="tpd-track" d="M10 0V100"/>
-            <path class="tpd-draw" d="M10 0V100" pathLength="1"/>
-          </svg>
-          <ol class="tpd-list">
-      <li>
-        <span class="tpd-year mono">2026</span>
-        <h3>Motion Index</h3>
-        <p>Built a 254-specimen web animation catalogue with live controls, Shadow DOM stages and copy-ready source.</p>
-      </li>
-      <li>
-        <span class="tpd-year mono">2026</span>
-        <h3>CabMitra &amp; Zygo Cabs</h3>
-        <p>Shipped customer booking websites, driver apps and admin dispatch dashboards for Bengaluru taxi operators.</p>
-      </li>
-      <li>
-        <span class="tpd-year mono">2026</span>
-        <h3>Bluebirds Holidays</h3>
-        <p>Directed and edited short-form ad films and social creatives for a Bengaluru travel agency.</p>
-      </li>
-      <li>
-        <span class="tpd-year mono">2026</span>
-        <h3>CipherGuard (SIH 2026)</h3>
-        <p>Engineered a passive IPsec VPN cryptographic posture analyzer for Smart India Hackathon 2026.</p>
-      </li>
-      <li>
-        <span class="tpd-year mono">2026</span>
-        <h3>Saakh &amp; Meeting Action Log</h3>
-        <p>Built an AI loan-risk assessment system and a MERN meeting decision ledger for college coursework.</p>
-      </li>
-      <li>
-        <span class="tpd-year mono">2026</span>
-        <h3>Byte &amp; Nexus Optimize</h3>
-        <p>Created an animated SVG GitHub profile companion and a Windows game optimizer and mod manager.</p>
-      </li></ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6b. Things I make for fun -->
-    <section id="fun" class="sec">
-      <div class="sec-inner">
-        <div class="sec-head">
-          <div>
-            <p class="sec-kicker mono">05 · Things I make for fun</p>
-            <h2>Games, tools &amp; companions</h2>
-            <p class="sec-desc">Side builds made for the joy of craft: a playable Bengaluru night arcade brawler, a 254-specimen motion catalogue, and my GitHub robot buddy.</p>
-          </div>
-          <div class="sec-actions">
-            <a class="link mono" href="./play/">Launch BYTE: ONE SHOT →</a>
-          </div>
-        </div>
-        <div class="fun-grid">
-      <article class="fun-card is-game" data-uses="ANIM-241">
-        <div class="fun-head">
-          <span class="mono" style="color:var(--accent-ink)">FUN-01</span>
-          <span class="mono" style="color:var(--ink-3)">Browser arcade · 60 Hz canvas · WebAudio</span>
-        </div>
-        <div class="fun-media">
-          <img src="./video/byte-one-shot.jpg" alt="BYTE: ONE SHOT preview" width="800" height="450" loading="lazy" decoding="async" />
-          <video muted loop playsinline preload="none" poster="./video/byte-one-shot.jpg" aria-hidden="true" tabindex="-1"><source src="./video/byte-one-shot.webm" type="video/webm"><source src="./video/byte-one-shot.mp4" type="video/mp4"></video>
-        </div>
-        <div class="fun-body">
-          <h3>BYTE: ONE SHOT</h3>
-          <p>Original 3-stage Bengaluru night pixel brawler starring my robot Byte against glitch bugs and the Deadline boss.</p>
-        </div>
-        <div class="fun-foot">
-          <a class="cta fun-play-btn" href="./play/">Play</a>
-                 <a class="link mono" href="./?play" data-open-play>Full screen (?play)</a>
-        </div>
-      </article>
-      <article class="fun-card" data-uses="ANIM-241">
-        <div class="fun-head">
-          <span class="mono" style="color:var(--accent-ink)">FUN-02</span>
-          <span class="mono" style="color:var(--ink-3)">254 specimens · 16 categories</span>
-        </div>
-        <div class="fun-media">
-          <img src="./video/motion-index.jpg" alt="Motion Index preview" width="800" height="450" loading="lazy" decoding="async" />
-          <video muted loop playsinline preload="none" poster="./video/motion-index.jpg" aria-hidden="true" tabindex="-1"><source src="./video/motion-index.webm" type="video/webm"><source src="./video/motion-index.mp4" type="video/mp4"></video>
-        </div>
-        <div class="fun-body">
-          <h3>Motion Index</h3>
-          <p>A 254-specimen interactive web animation catalogue with live speed controls, Shadow DOM stages and copy-ready code.</p>
-        </div>
-        <div class="fun-foot">
-          <a class="cta-ghost" href="https://nithinkumaru777.github.io/motion-index/" target="_blank" rel="noopener noreferrer">Open Motion Index</a>
-                 <a class="link mono" href="./work/motion-index/">Read case study</a>
-        </div>
-      </article>
-      <article class="fun-card" data-uses="ANIM-241">
-        <div class="fun-head">
-          <span class="mono" style="color:var(--accent-ink)">FUN-03</span>
-          <span class="mono" style="color:var(--ink-3)">SVG engine · GitHub Actions</span>
-        </div>
-        <div class="fun-media">
-          <img src="./video/byte.jpg" alt="Byte — GitHub Profile preview" width="800" height="450" loading="lazy" decoding="async" />
-          <video muted loop playsinline preload="none" poster="./video/byte.jpg" aria-hidden="true" tabindex="-1"><source src="./video/byte.webm" type="video/webm"><source src="./video/byte.mp4" type="video/mp4"></video>
-        </div>
-        <div class="fun-body">
-          <h3>Byte — GitHub Profile</h3>
-          <p>An interactive SVG robot companion that lives on my GitHub profile README and follows you in the corner here.</p>
-        </div>
-        <div class="fun-foot">
-          <a class="cta-ghost" href="https://github.com/Nithinkumaru777" target="_blank" rel="noopener noreferrer">Visit GitHub profile</a>
-                 <a class="link mono" href="./work/byte/">Read case study</a>
-        </div>
-      </article></div>
-      </div>
-    </section>
-
-    <!-- 7. Motion Lab -->
-    <section id="lab" class="sec">
-      <div class="sec-inner">
-        <div class="sec-head">
-          <div>
-            <p class="sec-kicker mono">06 · Motion Lab</p>
-            <h2>Live specimens from Motion Index</h2>
-            <p class="sec-desc">Six live Shadow-DOM specimens embedded from my 254-animation library. Each lazy-mounts near the viewport and pauses automatically off-screen.</p>
-          </div>
-          <div class="sec-actions">
-            <a class="link mono" href="https://nithinkumaru777.github.io/motion-index/" target="_blank" rel="noopener noreferrer">Open full catalogue →</a>
-          </div>
-        </div>
-        <div class="lab-grid">
-      <article class="lab-card" data-uses="ANIM-028">
-        <div class="lab-head">
-          <span class="lab-id mono">ANIM-028</span>
-          <span class="lab-cat mono">Text</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="028-split-flap-board"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>Split-flap board</h3>
-          <p>Mechanical departure-board characters cycling through destinations with 3D flap flips.</p>
-          <a class="lab-open" href="https://nithinkumaru777.github.io/motion-index/#anim-028" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
-        </div>
-      </article>
-      <article class="lab-card" data-uses="ANIM-031">
-        <div class="lab-head">
-          <span class="lab-id mono">ANIM-031</span>
-          <span class="lab-cat mono">Scroll</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="031-path-draw-scroll"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>Path draw on scroll</h3>
-          <p>An SVG route line that draws itself in sync with the scroll position inside the stage.</p>
-          <a class="lab-open" href="https://nithinkumaru777.github.io/motion-index/#anim-031" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
-        </div>
-      </article>
-      <article class="lab-card" data-uses="ANIM-060">
-        <div class="lab-head">
-          <span class="lab-id mono">ANIM-060</span>
-          <span class="lab-cat mono">Cursor</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="060-elastic-string"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>Elastic string</h3>
-          <p>A taut SVG line that pulls with the pointer and snaps back with damped spring physics.</p>
-          <a class="lab-open" href="https://nithinkumaru777.github.io/motion-index/#anim-060" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
-        </div>
-      </article>
-      <article class="lab-card" data-uses="ANIM-215">
-        <div class="lab-head">
-          <span class="lab-id mono">ANIM-215</span>
-          <span class="lab-cat mono">WebGL</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="215-three-hero-object"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>Three.js hero object</h3>
-          <p>Lazy-loaded Three.js wireframe torus knot that tilts toward the pointer and pauses off-screen.</p>
-          <a class="lab-open" href="https://nithinkumaru777.github.io/motion-index/#anim-215" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
-        </div>
-      </article>
-      <article class="lab-card" data-uses="ANIM-088">
-        <div class="lab-head">
-          <span class="lab-id mono">ANIM-088</span>
-          <span class="lab-cat mono">Card</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="088-card-flip-3d"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>3D card flip</h3>
-          <p>Two-sided specimen card with true 3D perspective and keyboard-accessible flip toggle.</p>
-          <a class="lab-open" href="https://nithinkumaru777.github.io/motion-index/#anim-088" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
-        </div>
-      </article>
-      <article class="lab-card" data-uses="ANIM-229">
-        <div class="lab-head">
-          <span class="lab-id mono">ANIM-229</span>
-          <span class="lab-cat mono">Data viz</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="229-radar-chart-morph"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>Radar chart morph</h3>
-          <p>Multi-axis SVG polygon that smoothly interpolates between datasets on toggle.</p>
-          <a class="lab-open" href="https://nithinkumaru777.github.io/motion-index/#anim-229" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
-        </div>
-      </article></div>
-      </div>
-    </section>
-
-    <!-- 8. Testimonials -->
     <section id="testimonials" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">06 · Testimonials</p>
-            <h2>Client notes</h2>
+            <p class="sec-kicker mono">05 · Clients</p>
+            <h2>What clients say</h2>
           </div>
         </div>
         <div class="tc" aria-roledescription="carousel" aria-label="Client testimonials" data-uses="ANIM-245">
-          <p class="tc-tag">Sample quote, replace with a real client quote</p>
+          <p class="tc-tag">Sample quotes. Real client quotes go here once approved.</p>
           <div class="tc-stage" aria-live="off">
       <figure class="tc-slide">
-        <blockquote>Open with the business outcome the client cared about most, in their own words.</blockquote>
-        <figcaption><b>TODO: Client name</b>Role, Company (CabMitra / Driver Mitra)</figcaption>
+        <blockquote>Sample: Nithin understood our drivers and built a site they actually use. Enquiries now come in on WhatsApp with the plan already chosen.</blockquote>
+        <figcaption><b>Sample quote</b>Owner, Driver Mitra Taxi (sample)</figcaption>
       </figure>
       <figure class="tc-slide" hidden>
-        <blockquote>Keep each quote to two clear sentences so the stage height stays steady and nothing jumps.</blockquote>
-        <figcaption><b>TODO: Client name</b>Role, Company (Zygo Cabs)</figcaption>
+        <blockquote>Sample: Clear scope, weekly links to try, and he stayed on after launch to fix the small things.</blockquote>
+        <figcaption><b>Sample quote</b>Founder, Zygo Cabs (sample)</figcaption>
       </figure>
       <figure class="tc-slide" hidden>
-        <blockquote>Ask for permission before publishing a client quote, and link their business site if they agree.</blockquote>
-        <figcaption><b>TODO: Client name</b>Role, Company (Bluebirds Holidays)</figcaption>
+        <blockquote>Sample: The reels said the price and the dates in the first two seconds. That was the brief.</blockquote>
+        <figcaption><b>Sample quote</b>Manager, Bluebirds Holidays (sample)</figcaption>
       </figure></div>
           <div class="tc-nav">
             <button type="button" data-go="-1" aria-label="Previous quote">Prev</button>
@@ -722,20 +456,19 @@
       </div>
     </section>
 
-    <!-- 9. Contact -->
     <section id="contact" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">07 · Contact</p>
+            <p class="sec-kicker mono">06 · Contact</p>
             <h2>Start a project</h2>
-            <p class="sec-desc">Tell me what you are building, your timeline, and what matters most. I reply directly.</p>
+            <p class="sec-desc">Tell me what you need, by when, and what matters most. I reply within a day.</p>
           </div>
         </div>
 
         <div class="contact-grid">
           <div class="cfs" data-uses="ANIM-246">
-            <form class="cfs-form" novalidate data-endpoint="https://formspree.io/f/TODO_REPLACE_ID">
+            <form class="cfs-form" novalidate data-endpoint="">
               <div class="cfs-field">
                 <label for="cfs-name">Your name</label>
                 <input id="cfs-name" name="name" type="text" required autocomplete="name" aria-describedby="cfs-name-err" placeholder="Rohan Sharma">
@@ -748,7 +481,7 @@
               </div>
               <div class="cfs-field cfs-wide">
                 <label for="cfs-msg">What do you need?</label>
-                <textarea id="cfs-msg" name="message" rows="4" required aria-describedby="cfs-msg-err" placeholder="Booking website, admin dashboard, AI tool, app or ad film — share a quick brief."></textarea>
+                <textarea id="cfs-msg" name="message" rows="4" required aria-describedby="cfs-msg-err" placeholder="A booking website, a dashboard, an AI tool, an app or an ad film. A few lines is enough."></textarea>
                 <span class="cfs-err" id="cfs-msg-err" role="alert"></span>
               </div>
               <p class="cfs-net-err" role="alert"></p>
@@ -761,26 +494,85 @@
                 <path d="M15 24.5l6 6 12-13" pathLength="1"/>
               </svg>
               <h3 tabindex="-1">Message sent, <span class="cfs-who">friend</span>.</h3>
-              <p>Thanks for reaching out. I will review your brief and reply shortly.</p>
+              <p>Thanks. I will read your brief and reply within a day.</p>
               <button type="button" class="cfs-again">Send another message</button>
             </div>
           </div>
 
           <aside class="contact-aside dot-paper">
-            <p class="mono" style="color:var(--accent-ink)">Direct channels</p>
-            <h3>Prefer a quick chat?</h3>
-            <p>Reach out directly on WhatsApp for project enquiries, or browse my code on GitHub.</p>
+            <p class="mono" style="color:var(--accent-ink)">Direct</p>
+            <h3>Prefer to message?</h3>
+            <p>Write to me directly, or look through my code on GitHub.</p>
             <div class="contact-links">
-              <button type="button" class="copy-email-btn" data-email="nithin@example.com" data-uses="ANIM-061">
-                <span class="copy-email-label">nithin@example.com</span>
-                <span class="mono copy-email-hint">Copy</span>
-              </button>
-              <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer"><span>Message on WhatsApp</span><span class="mono">→</span></a>
+              
+              
               <a href="https://github.com/Nithinkumaru777" target="_blank" rel="noopener noreferrer"><span>GitHub · Nithinkumaru777</span><span class="mono">→</span></a>
             </div>
-            <p class="mono" style="color:var(--ink-3)">Taking on select client work this quarter</p>
+            <p class="mono" style="color:var(--ink-3)">Available for work · replies within a day</p>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <section id="fun" class="sec">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker mono">Also</p>
+            <h2>Things I make for fun</h2>
+            <p class="sec-desc">A pixel brawler set on Bengaluru streets, my library of 254 web animations, and the robot that lives on my GitHub.</p>
+          </div>
+        </div>
+        <div class="fun-grid">
+      <article class="fun-card is-game" data-uses="ANIM-241">
+        <div class="fun-head">
+          <span class="mono" style="color:var(--ink-3)">Browser game · keyboard, touch or gamepad</span>
+        </div>
+        <div class="fun-media">
+          <img src="./video/byte-one-shot.jpg" alt="BYTE: ONE SHOT preview" width="800" height="450" loading="lazy" decoding="async" />
+          <video muted loop playsinline preload="none" poster="./video/byte-one-shot.jpg" aria-hidden="true" tabindex="-1"><source src="./video/byte-one-shot.webm" type="video/webm"><source src="./video/byte-one-shot.mp4" type="video/mp4"></video>
+        </div>
+        <div class="fun-body">
+          <h3>BYTE: ONE SHOT</h3>
+          <p>A three-stage pixel brawler set on Bengaluru streets at night. My robot Byte against glitch bugs and a boss called The Deadline.</p>
+        </div>
+        <div class="fun-foot">
+          <a class="cta fun-play-btn" href="./play/">Play it</a>
+                 <a class="link mono" href="./?play" data-open-play>Play over this page</a>
+        </div>
+      </article>
+      <article class="fun-card" data-uses="ANIM-241">
+        <div class="fun-head">
+          <span class="mono" style="color:var(--ink-3)">254 animations · 16 categories</span>
+        </div>
+        <div class="fun-media">
+          <img src="./video/motion-index.jpg" alt="Motion Index preview" width="800" height="450" loading="lazy" decoding="async" />
+          <video muted loop playsinline preload="none" poster="./video/motion-index.jpg" aria-hidden="true" tabindex="-1"><source src="./video/motion-index.webm" type="video/webm"><source src="./video/motion-index.mp4" type="video/mp4"></video>
+        </div>
+        <div class="fun-body">
+          <h3>Motion Index</h3>
+          <p>254 web animations with live controls and copy-ready code. This site runs on it.</p>
+        </div>
+        <div class="fun-foot">
+          <a class="cta-ghost" href="./work/motion-index/">Read the case study</a>
+        </div>
+      </article>
+      <article class="fun-card" data-uses="ANIM-241">
+        <div class="fun-head">
+          <span class="mono" style="color:var(--ink-3)">SVG engine · GitHub Actions</span>
+        </div>
+        <div class="fun-media">
+          <img src="./video/byte.jpg" alt="Byte on GitHub preview" width="800" height="450" loading="lazy" decoding="async" />
+          <video muted loop playsinline preload="none" poster="./video/byte.jpg" aria-hidden="true" tabindex="-1"><source src="./video/byte.webm" type="video/webm"><source src="./video/byte.mp4" type="video/mp4"></video>
+        </div>
+        <div class="fun-body">
+          <h3>Byte on GitHub</h3>
+          <p>A robot pet that lives in my GitHub README and changes mood as people visit.</p>
+        </div>
+        <div class="fun-foot">
+          <a class="cta-ghost" href="https://github.com/Nithinkumaru777" target="_blank" rel="noopener noreferrer">Visit my GitHub</a>
+        </div>
+      </article></div>
       </div>
     </section>
   </main>
@@ -788,8 +580,7 @@
   
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
-      <p class="mono">Vol. 01 · Bengaluru, India · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
@@ -800,7 +591,7 @@
         <a href="./universe/">Universe</a>
         <a href="./progression/">Progression</a>
         <a href="./#work">Work</a>
-        <a href="./#fun">For fun</a>
+        <a href="./#about">About</a>
         <a href="./play/">Play</a>
         <a href="./now/">Now</a>
         <a href="./#contact">Contact</a>
