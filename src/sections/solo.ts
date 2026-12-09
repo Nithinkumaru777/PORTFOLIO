@@ -1,6 +1,9 @@
 import { PROJECTS } from '../content';
 import { rel } from '../lib/paths';
 
+/** Only the text before a TODO marker in content.ts is shown. */
+const pub = (s: string) => s.split('TODO')[0].trim();
+
 /**
  * Solo mode (?solo=<project-slug>): opens a single project full screen with nothing else on the page,
  * ready for sharing directly with clients.
@@ -14,7 +17,7 @@ export function initSoloMode(): boolean {
   document.documentElement.classList.add('solo');
 
   const main = document.querySelector('main') ?? document.body;
-  document.querySelectorAll('mi-topbar, .hero, section, footer, .byte-buddy').forEach((el) => {
+  document.querySelectorAll('mi-topbar, .hero, section, footer, .buddy').forEach((el) => {
     if (el !== main) el.remove();
   });
 
@@ -33,10 +36,8 @@ export function initSoloMode(): boolean {
     <article class="solo-view" data-project="${project.slug}">
       <header class="solo-head">
         <div class="solo-meta mono">
-          <span class="solo-id">${project.id}</span>
-          <span>${project.category}</span>
+          <span class="solo-id">${project.category}</span>
           <span>${project.year}</span>
-          <span>${project.status}</span>
         </div>
         <h1>${project.title}</h1>
         <p class="solo-sub">${project.summary}</p>
@@ -48,8 +49,8 @@ export function initSoloMode(): boolean {
       </figure>
       <div class="solo-grid">
         <div><h2 class="mono">Problem</h2><p>${project.problem}</p></div>
-        <div><h2 class="mono">What I built</h2><p>${project.built}</p></div>
-        <div><h2 class="mono">Result</h2><p>${project.result}</p></div>
+        <div><h2 class="mono">What I built</h2><ul>${project.built.map(pub).filter(Boolean).map((b) => `<li>${b}</li>`).join('')}</ul></div>
+        ${pub(project.result) ? `<div><h2 class="mono">Result</h2><p>${pub(project.result)}</p></div>` : ''}
       </div>
       <footer class="solo-foot">
         <a class="cta" href="${rel(`work/${project.slug}/`)}">Open full case study</a>

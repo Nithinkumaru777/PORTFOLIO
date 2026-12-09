@@ -11,7 +11,7 @@
  *   public/shots/<slug>-<n>.webp       key screens for the case study (raw, framed by CSS)
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
@@ -26,8 +26,15 @@ export const TARGETS = {
   cabmitra: { url: 'http://127.0.0.1:4321/driver-mitra-taxi/', bar: 'drivermitrataxi · booking site', bg: '#0B3D91', fg: '#FFD400' },
   saakh: { url: 'https://nithinkumaru777.github.io/saakh/', bar: 'nithinkumaru777.github.io/saakh', bg: '#f6f6f3', fg: '#1a1a17' },
   'meeting-action-log': { url: 'https://nithinkumaru777.github.io/meeting-action-log/', bar: 'nithinkumaru777.github.io/meeting-action-log', bg: '#101d1c', fg: '#f2c94c' },
-  // The Electron UI drops its boot splash after 8 s when the Python backend is absent.
-  'nexus-optimize': { url: 'http://127.0.0.1:8812/index.html', bar: 'Nexus Optimize & Mod · v2.0 (Electron)', wait: 4000, prep: "document.getElementById('boot')?.remove()", bg: '#080a12', fg: '#4de8d4' },
+  // The Electron renderer needs its preload bridge (window.nom); `init` stands it in with the backend absent,
+  // so the real UI boots and its own sidebar navigation works. Its window does not scroll, so the clip tours views.
+  'nexus-optimize': {
+    url: 'http://127.0.0.1:8812/index.html', bar: 'Nexus Optimize & Mod · v2.0 (Electron)', wait: 4000,
+    init: "{ const p = (v) => () => Promise.resolve(v); window.nom = { minimize() {}, maximize() {}, close() {}, getBackendPort: p(null), getToken: p(''), onBackendStatus() {}, toggleOverlay: p(false), onOverlayState() {}, pickFiles: p([]), onNxmLink() {}, nxmStatus: p({}), nxmRegister: p(false), openNexus: p(null), platform: 'win32' }; }",
+    prep: "document.getElementById('boot')?.remove()",
+    tour: ['.nav-item[data-view="system"]', '.nav-item[data-view="bench"]', '.nav-item[data-view="optimizer"]', '.nav-item[data-view="mods"]'],
+    bg: '#080a12', fg: '#4de8d4',
+  },
   // Static demo mode = analyses pre-computed by the real pipeline; open the IPsec tab.
   cipherguard: { url: 'http://127.0.0.1:8811/', prep: "document.getElementById('tab-ipsec')?.click()", bar: 'CipherGuard · posture dashboard', bg: '#14212b', fg: '#e9edf0' },
   'motion-index': { url: 'http://127.0.0.1:5299/', bar: 'Motion Index · 254 specimens', bg: '#17140f', fg: '#e8481f' },
@@ -43,12 +50,30 @@ async function capture(slug, t, browser) {
 
   // Desktop: viewport shot + 3 key screens down the page + raw scroll recording.
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir, size: { width: 1440, height: 900 } }, colorScheme: 'dark' });
+  if (t.init) await ctx.addInitScript(t.init);
   const page = await ctx.newPage();
+  const rec0 = Date.now(); // the recording starts with the page, before navigation
   await page.goto(t.url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   await sleep(t.wait ?? 2500);
   if (t.prep) { await page.evaluate(t.prep); await sleep(1500); }
   await page.screenshot({ path: resolve(dir, 'desktop.png') });
   const H = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  // The clip is cut from here, however long the page took to load.
+  writeFileSync(resolve(dir, 'clip-start.txt'), String((Date.now() - rec0) / 1000));
+
+  if (t.tour) {
+    // App windows that do not scroll: click through real views (~6 s), one key screen per view.
+    for (const [i, sel] of t.tour.entries()) {
+      await page.click(sel);
+      await sleep(1500);
+      if (i < 3) await page.screenshot({ path: resolve(dir, `screen-${i + 1}.png`) });
+    }
+    await ctx.close();
+    const v = readdirSync(dir).find((f) => f.endsWith('.webm'));
+    if (v) renameSync(resolve(dir, v), resolve(dir, 'raw.webm'));
+    return captureMobile(slug, t, browser, dir);
+  }
+
   // Smooth scroll for the hover clip (~6 s of real interaction).
   await page.evaluate(async (max) => {
     const target = Math.min(max, 2200);
@@ -72,9 +97,12 @@ async function capture(slug, t, browser) {
   await ctx.close();
   const vid = readdirSync(dir).find((f) => f.endsWith('.webm'));
   if (vid) renameSync(resolve(dir, vid), resolve(dir, 'raw.webm'));
+  return captureMobile(slug, t, browser, dir);
+}
 
-  // Mobile.
+async function captureMobile(slug, t, browser, dir) {
   const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+  if (t.init) await m.addInitScript(t.init);
   const mp = await m.newPage();
   await mp.goto(t.url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   await sleep(t.wait ?? 2500);
@@ -138,7 +166,10 @@ async function compose(slug, t) {
   await sharp(Buffer.from(frameSvg(t, s, true)))
     .composite([{ input: await phoneScreen(dir, s), left: 605, top: 125 }])
     .png().toFile(framePng);
-  const filter = `color=c=${t.bg.replace('#', '0x')}:s=800x500:r=24[bg];[1:v]trim=start=${(((t.wait ?? 2500) + (t.prep ? 1500 : 0)) / 1000 + 0.1).toFixed(1)}:duration=6,setpts=PTS-STARTPTS,scale=570:356,fps=24[v];[bg][v]overlay=45:82:shortest=1[a];[a][0:v]overlay=0:0,format=yuv420p`;
+  const startFile = resolve(dir, 'clip-start.txt');
+  if (!existsSync(startFile)) throw new Error(`${slug}: no clip-start.txt; re-run capture first`);
+  const start = Number(readFileSync(startFile, 'utf8')) + 0.1;
+  const filter = `color=c=${t.bg.replace('#', '0x')}:s=800x500:r=24[bg];[1:v]trim=start=${start.toFixed(2)}:duration=6,setpts=PTS-STARTPTS,scale=570:356,fps=24[v];[bg][v]overlay=45:82:shortest=1[a];[a][0:v]overlay=0:0,format=yuv420p`;
   const common = ['-y', '-loglevel', 'error', '-loop', '1', '-i', framePng, '-i', resolve(dir, 'raw.webm'), '-filter_complex', filter, '-t', '6', '-an'];
   execFileSync('ffmpeg', [...common, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '42', '-row-mt', '1', '-deadline', 'good', resolve(VIDEO, `${slug}.webm`)]);
   execFileSync('ffmpeg', [...common, '-c:v', 'libx264', '-crf', '30', '-preset', 'slow', '-movflags', '+faststart', '-pix_fmt', 'yuv420p', resolve(VIDEO, `${slug}.mp4`)]);

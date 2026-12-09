@@ -1,6 +1,9 @@
 import { PROJECTS, SITE } from '../content';
 import { runtime } from '../lib/runtime';
 import { rel } from '../lib/paths';
+import { openBuddy } from './buddy';
+
+const SPEEDS = [0.25, 0.5, 1, 2];
 
 /** Subsequence fuzzy match adapted from Motion Index (src/shell/mi-palette.ts). */
 export function fuzzy(query: string, text: string): { score: number; hits: number[] } | null {
@@ -42,13 +45,11 @@ function buildItems(): PaletteItem[] {
   const sections: PaletteItem[] = [
     { id: 'SEC-01', title: 'Selected work', group: 'Section', keywords: 'projects work portfolio', run: () => navTo('#work') },
     { id: 'SEC-02', title: 'Services', group: 'Section', keywords: 'websites dashboards ai apps ad films', run: () => navTo('#services') },
-    { id: 'SEC-03', title: 'Process', group: 'Section', keywords: 'brief design build launch support', run: () => navTo('#process') },
-    { id: 'SEC-04', title: 'Skills', group: 'Section', keywords: 'marquee stack tools', run: () => navTo('#skills') },
-    { id: 'SEC-05', title: 'Timeline', group: 'Section', keywords: 'history career', run: () => navTo('#timeline') },
-    { id: 'SEC-06', title: 'Things I make for fun', group: 'Section', keywords: 'fun game byte one shot motion index', run: () => navTo('#fun') },
-    { id: 'SEC-07', title: 'Motion Lab', group: 'Section', keywords: 'specimens demos webgl animations', run: () => navTo('#lab') },
-    { id: 'SEC-08', title: 'Testimonials', group: 'Section', keywords: 'quotes clients reviews', run: () => navTo('#testimonials') },
-    { id: 'SEC-09', title: 'Contact', group: 'Section', keywords: 'hire message form email whatsapp', run: () => navTo('#contact') },
+    { id: 'SEC-03', title: 'About', group: 'Section', keywords: 'about me bio who nithin', run: () => navTo('#about') },
+    { id: 'SEC-04', title: 'How we work', group: 'Section', keywords: 'process talk design build launch support', run: () => navTo('#process') },
+    { id: 'SEC-05', title: 'What clients say', group: 'Section', keywords: 'testimonials quotes clients reviews', run: () => navTo('#testimonials') },
+    { id: 'SEC-06', title: 'Contact', group: 'Section', keywords: 'hire start project message form email whatsapp', run: () => navTo('#contact') },
+    { id: 'SEC-07', title: 'Things I make for fun', group: 'Section', keywords: 'fun game byte one shot motion index', run: () => navTo('#fun') },
     { id: 'UNI', title: '3D Universe — explore projects in 3D', group: 'Page', keywords: 'universe 3d space planets fly ship', run: () => { location.href = rel('universe/'); } },
     { id: 'PROG', title: 'Tech Progression — stack & timeline', group: 'Page', keywords: 'progression tech stack career timeline', run: () => { location.href = rel('progression/'); } },
     { id: 'GAME', title: 'Play BYTE: ONE SHOT (?oneshot)', group: 'Game', keywords: 'play arcade game one shot oneshot byte brawler cartridge', run: () => { location.href = rel('?oneshot'); } },
@@ -64,6 +65,9 @@ function buildItems(): PaletteItem[] {
   }));
 
   const actions: PaletteItem[] = [
+    ...(document.querySelector('.buddy')
+      ? [{ id: 'ASK', title: 'Ask Byte about Nithin', group: 'Action', keywords: 'chat ask question companion byte robot help', run: openBuddy }]
+      : []),
     {
       id: 'ACT-01',
       title: 'Copy email',
@@ -90,11 +94,25 @@ function buildItems(): PaletteItem[] {
     },
     {
       id: 'ACT-04',
-      title: 'Open Motion Index',
-      group: 'External',
-      keywords: 'catalogue 254 animations reference',
-      run: () => { window.open(SITE.motionIndexUrl, '_blank', 'noopener,noreferrer'); },
+      title: runtime.paused ? 'Resume all animations' : 'Pause all animations',
+      group: 'Motion',
+      keywords: 'pause stop freeze resume play animations motion',
+      run: () => runtime.setPaused(!runtime.paused),
     },
+    {
+      id: 'ACT-05',
+      title: runtime.reduced ? 'Turn reduce motion off' : 'Turn reduce motion on',
+      group: 'Motion',
+      keywords: 'reduce motion accessibility calm vestibular',
+      run: () => runtime.setReduced(!runtime.reduced),
+    },
+    ...SPEEDS.map((s) => ({
+      id: `SPD-${s}`,
+      title: `Animation speed ${s}×${s === runtime.speed ? ' (current)' : ''}`,
+      group: 'Motion',
+      keywords: 'speed slow fast animation tempo',
+      run: () => runtime.setSpeed(s),
+    })),
   ];
 
   return [...sections, ...projects, ...actions];

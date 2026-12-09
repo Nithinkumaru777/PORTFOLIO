@@ -1,12 +1,24 @@
 import * as THREE from 'three';
-import { PROJECTS, type Project } from '../content';
+import { PROJECTS, type PlanetKind, type Project } from '../content';
 import { rel } from '../lib/paths';
 
 /**
- * Interactive 3D Universe (/universe/):
- * Fly Byte's camera ship around 9 orbiting project planets + moons,
- * click any planet or telemetry entry to warp and inspect the mission brief.
+ * Interactive 3D Universe (/universe/): every project is a real-textured planet orbiting the sun.
+ * Lit by the sun alone, so each planet has a day side and a night side.
+ * Planet maps: Solar System Scope (CC BY 4.0), converted by scripts/make-textures.mjs.
  */
+
+/** Radius per planet kind, scaled so the whole system fits one view (not true to scale). */
+const SIZE: Record<PlanetKind, number> = {
+  mercury: 0.55, venus: 0.8, earth: 0.85, mars: 0.65, jupiter: 1.5,
+  saturn: 1.25, uranus: 1.05, neptune: 1.0, moon: 0.45,
+};
+/** Axial tilt in degrees, so planets do not all spin upright. */
+const TILT: Record<PlanetKind, number> = {
+  mercury: 0, venus: 177, earth: 23.4, mars: 25, jupiter: 3, saturn: 26.7, uranus: 97.8, neptune: 28, moon: 6.7,
+};
+const SATURN_RING = { inner: 1.25, outer: 2.3 }; // × planet radius
+
 export function mountUniverse(root: HTMLElement): void {
   const canvas = root.querySelector<HTMLCanvasElement>('.uni-canvas')!;
   const hudTitle = root.querySelector<HTMLElement>('[data-uni="title"]')!;
@@ -26,130 +38,182 @@ export function mountUniverse(root: HTMLElement): void {
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x090a0f, 1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.setClearColor(0x000000, 1);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x090a0f, 0.018);
+  const camera = new THREE.PerspectiveCamera(48, 16 / 9, 0.1, 800);
 
-  const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 220);
+  // 2K maps on large/high-density screens, 1K on phones.
+  const res = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) > 1600 ? '2k' : '1k';
+  const loader = new THREE.TextureLoader();
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  const tex = (name: string, color = true) => {
+    const t = loader.load(rel(`textures/${res}/${name}.webp`));
+    if (color) t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = aniso;
+    return t;
+  };
 
-  // Starfield
-  const starCount = 1200;
-  const starPos = new Float32Array(starCount * 3);
-  for (let i = 0; i < starCount; i++) {
-    const r = 28 + Math.random() * 90;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    starPos[i * 3 + 1] = r * Math.cos(phi) * 0.6;
-    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-  }
-  const starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf1ebdf, size: 0.16, transparent: true, opacity: 0.72 })));
+  // Milky Way sky, dimmed so planets stay the subject.
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(400, 64, 32),
+    new THREE.MeshBasicMaterial({ map: tex('stars'), side: THREE.BackSide, color: 0x9a9a9a, depthWrite: false })
+  );
+  scene.add(sky);
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0xf1ebdf, 0.55));
-  const sunLight = new THREE.PointLight(0xf04e27, 90, 90);
+  // The sun is the only real light; a faint ambient keeps night sides from going pure black.
+  scene.add(new THREE.AmbientLight(0xffffff, 0.035));
+  // decay 0: no falloff, so outer planets are lit as well as inner ones (not physically correct, on purpose).
+  const sunLight = new THREE.PointLight(0xfff4e6, 3.2, 0, 0);
   scene.add(sunLight);
-  const fillLight = new THREE.DirectionalLight(0xf4efe6, 0.7);
-  fillLight.position.set(14, 18, 12);
-  scene.add(fillLight);
 
-  // Central Star (Nithin Core)
-  const sun = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(2.1, 2),
-    new THREE.MeshStandardMaterial({ color: 0xf04e27, emissive: 0xe8481f, emissiveIntensity: 0.8, roughness: 0.25 })
-  );
-  const sunCage = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(2.55, 1),
-    new THREE.MeshBasicMaterial({ color: 0xf1ebdf, wireframe: true, transparent: true, opacity: 0.22 })
-  );
-  scene.add(sun, sunCage);
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 64), new THREE.MeshBasicMaterial({ map: tex('sun') }));
+  scene.add(sun);
+  sun.add(glowSprite(9.5, 'rgba(255,190,110,0.55)'), glowSprite(18, 'rgba(255,120,40,0.16)'));
 
-  // Orbiting Project Planets
   interface PlanetNode {
     project: Project;
     mesh: THREE.Mesh;
-    ring: THREE.Mesh;
+    spin: THREE.Object3D;
+    clouds?: THREE.Mesh;
+    track: THREE.LineLoop;
     orbitR: number;
     angle: number;
     speed: number;
     yOff: number;
   }
-
   const planets: PlanetNode[] = [];
-  const palette = [0xf04e27, 0xf1ebdf, 0xdfd6c4, 0xff7350, 0xc2b9a8];
 
+  let orbitR = 2.4 + 1.8;
+  let prevReach = 0;
   PROJECTS.forEach((p, idx) => {
-    const orbitR = 5.4 + idx * 2.15;
-    const angle = idx * 1.15;
-    const yOff = Math.sin(idx * 1.7) * 1.4;
-    const size = p.category === 'Client work' ? 0.92 : 0.72;
+    const size = SIZE[p.planet];
+    const reach = p.planet === 'saturn' ? size * SATURN_RING.outer : size;
+    orbitR += prevReach + reach + 1.4;
+    prevReach = reach;
+    const yOff = Math.sin(idx * 1.7) * 0.6;
 
-    // Orbit track ring
-    const track = new THREE.Mesh(
-      new THREE.RingGeometry(orbitR - 0.025, orbitR + 0.025, 96),
-      new THREE.MeshBasicMaterial({ color: 0xf1ebdf, side: THREE.DoubleSide, transparent: true, opacity: 0.12 })
+    const track = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(
+        Array.from({ length: 160 }, (_, i) => new THREE.Vector3(Math.cos((i / 160) * Math.PI * 2) * orbitR, 0, Math.sin((i / 160) * Math.PI * 2) * orbitR))
+      ),
+      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07 })
     );
-    track.rotation.x = Math.PI / 2;
     track.position.y = yOff;
     scene.add(track);
 
-    const mesh = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(size, 2),
-      new THREE.MeshStandardMaterial({
-        color: palette[idx % palette.length],
-        roughness: 0.42,
-        metalness: 0.35,
-      })
-    );
-    mesh.userData = { slug: p.slug, index: idx };
+    // mesh carries orbit position and tilt; spin rotates the surface around the tilted axis.
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(size * 1.15, 16, 12), new THREE.MeshBasicMaterial({ visible: false }));
+    mesh.userData = { index: idx }; // invisible, slightly larger hit sphere makes small planets easy to click
+    mesh.rotation.z = THREE.MathUtils.degToRad(TILT[p.planet]);
+    const spin = new THREE.Object3D();
+    mesh.add(spin);
 
-    // Accent equatorial ring on every planet
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(size * 1.45, 0.03, 8, 48),
-      new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0xf04e27 : 0xf1ebdf, transparent: true, opacity: 0.55 })
-    );
-    ring.rotation.x = Math.PI / 2.4;
-    mesh.add(ring);
+    const surface = new THREE.MeshStandardMaterial({ map: tex(p.planet), roughness: 1, metalness: 0 });
+    if (p.planet === 'earth') {
+      surface.normalMap = tex('earth_normal', false);
+      surface.normalScale.set(0.6, 0.6);
+      surface.roughness = 0.85;
+    }
+    spin.add(new THREE.Mesh(new THREE.SphereGeometry(size, 96, 64), surface));
 
-    mesh.position.set(Math.cos(angle) * orbitR, yOff, Math.sin(angle) * orbitR);
+    let clouds: THREE.Mesh | undefined;
+    if (p.planet === 'earth') {
+      clouds = new THREE.Mesh(
+        new THREE.SphereGeometry(size * 1.012, 96, 64),
+        new THREE.MeshStandardMaterial({ alphaMap: tex('earth_clouds', false), color: 0xffffff, transparent: true, depthWrite: false, roughness: 1 })
+      );
+      mesh.add(clouds);
+    }
+    if (p.planet === 'saturn') mesh.add(saturnRing(size));
+
+    mesh.position.set(Math.cos(idx * 1.15) * orbitR, yOff, Math.sin(idx * 1.15) * orbitR);
     scene.add(mesh);
 
     planets.push({
-      project: p,
-      mesh,
-      ring,
-      orbitR,
-      angle,
-      speed: (0.18 / (1 + idx * 0.14)) * (idx % 2 === 0 ? 1 : -1),
-      yOff,
+      project: p, mesh, spin, clouds, track, orbitR, angle: idx * 1.15, yOff,
+      // Kepler-ish: outer planets orbit slower.
+      speed: 0.9 / Math.pow(orbitR, 1.2),
     });
   });
+  const systemR = orbitR + prevReach;
+
+  function saturnRing(size: number) {
+    const inner = size * SATURN_RING.inner;
+    const outer = size * SATURN_RING.outer;
+    const g = new THREE.RingGeometry(inner, outer, 160, 1);
+    // RingGeometry maps UVs as a square; remap so u runs from the inner to the outer edge of the ring texture.
+    const pos = g.attributes.position;
+    const uv = g.attributes.uv;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      uv.setXY(i, (v.length() - inner) / (outer - inner), 0.5);
+    }
+    const ring = new THREE.Mesh(
+      g,
+      // Unlit: a lit ring seen edge-on to the sun goes black, which reads as a rendering bug.
+      new THREE.MeshBasicMaterial({ map: tex('saturn_ring'), color: 0xd8d2c4, side: THREE.DoubleSide, transparent: true, depthWrite: false })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    return ring;
+  }
+
+  function glowSprite(scale: number, inner: string) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const ctx = c.getContext('2d')!;
+    const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, inner);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+    s.scale.setScalar(scale);
+    return s;
+  }
 
   // Camera state
+  const OVERVIEW = systemR * 1.25;
+  const MAX_DIST = systemR * 2;
   let selectedIdx = 0;
   let followPlanet = false;
   let autoOrbit = true;
   let yaw = 0.4;
-  let pitch = 0.42;
-  let dist = 24;
+  let pitch = 0.38;
+  let dist = OVERVIEW;
   const targetLook = new THREE.Vector3(0, 0, 0);
   const currentLook = new THREE.Vector3(0, 0, 0);
   const keys = new Set<string>();
+  const focusDist = (n: PlanetNode) => SIZE[n.project.planet] * (n.project.planet === 'saturn' ? 7 : 5.5);
+  /** Camera glide target; dragging cancels it. */
+  let ease: { yaw: number; pitch: number; dist: number } | null = null;
 
   const selectProject = (idx: number, focusCamera = true) => {
     selectedIdx = ((idx % planets.length) + planets.length) % planets.length;
-    const p = planets[selectedIdx].project;
+    const node = planets[selectedIdx];
+    const p = node.project;
     followPlanet = focusCamera;
-    if (focusCamera) dist = 6.2;
+    if (focusCamera) {
+      // Swing to the sunlit side: the sun is at angle + π from the planet; offset sideways so the terminator shows.
+      const t = node.angle + Math.PI + 0.6;
+      ease = {
+        yaw: yaw + Math.atan2(Math.sin(t - yaw), Math.cos(t - yaw)),
+        pitch: p.planet === 'saturn' ? 0.5 : 0.2,
+        dist: focusDist(node),
+      };
+    }
+    planets.forEach((n, i) => ((n.track.material as THREE.LineBasicMaterial).opacity = i === selectedIdx ? 0.32 : 0.07));
 
     hudTitle.textContent = p.title;
-    hudMeta.textContent = `${p.id} · ${p.category} · ${p.year} · ${p.status}`;
+    hudMeta.textContent = `${p.category} · ${p.year} · ${p.planet}`;
     hudTagline.textContent = p.tagline;
     hudSummary.textContent = p.summary;
-    hudStack.innerHTML = p.stack.map((s) => `<span>${s}</span>`).join('');
+    hudStack.replaceChildren(...p.stack.map((s) => Object.assign(document.createElement('span'), { textContent: s })));
     hudCase.href = rel(`work/${p.slug}/`);
     hudSolo.href = rel(`?solo=${p.slug}`);
 
@@ -158,14 +222,9 @@ export function mountUniverse(root: HTMLElement): void {
     });
   };
 
-  // Populate telemetry sidebar
   listEl.innerHTML = planets
-    .map(
-      (n, i) =>
-        `<button type="button" data-idx="${i}"><span class="mono">${n.project.id}</span><b>${n.project.title}</b></button>`
-    )
+    .map((n, i) => `<button type="button" data-idx="${i}"><span class="mono">${n.project.planet}</span><b>${n.project.title}</b></button>`)
     .join('');
-
   listEl.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-idx]');
     if (btn) selectProject(Number(btn.dataset.idx), true);
@@ -178,34 +237,38 @@ export function mountUniverse(root: HTMLElement): void {
   let moved = 0;
   let lastX = 0;
   let lastY = 0;
+  const hitAt = (x: number, y: number) => {
+    const r = canvas.getBoundingClientRect();
+    ptr.x = ((x - r.left) / r.width) * 2 - 1;
+    ptr.y = -((y - r.top) / r.height) * 2 + 1;
+    raycaster.setFromCamera(ptr, camera);
+    return raycaster.intersectObjects(planets.map((n) => n.mesh), false)[0];
+  };
 
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true;
+    ease = null;
     moved = 0;
     lastX = e.clientX;
     lastY = e.clientY;
   });
   window.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+    if (!dragging) {
+      if (e.target === canvas) canvas.style.cursor = hitAt(e.clientX, e.clientY) ? 'pointer' : 'grab';
+      return;
+    }
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     moved += Math.hypot(dx, dy);
     yaw -= dx * 0.006;
-    pitch = Math.max(0.08, Math.min(1.3, pitch + dy * 0.005));
+    pitch = Math.max(0.05, Math.min(1.35, pitch + dy * 0.005));
     lastX = e.clientX;
     lastY = e.clientY;
   });
   window.addEventListener('pointerup', (e) => {
     if (dragging && moved < 6) {
-      const r = canvas.getBoundingClientRect();
-      ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      raycaster.setFromCamera(ptr, camera);
-      const hits = raycaster.intersectObjects(planets.map((n) => n.mesh), false);
-      if (hits.length) {
-        const idx = hits[0].object.userData.index as number;
-        selectProject(idx, true);
-      }
+      const hit = hitAt(e.clientX, e.clientY);
+      if (hit) selectProject(hit.object.userData.index as number, true);
     }
     dragging = false;
   });
@@ -214,7 +277,8 @@ export function mountUniverse(root: HTMLElement): void {
     'wheel',
     (e) => {
       e.preventDefault();
-      dist = Math.max(4.5, Math.min(44, dist + e.deltaY * 0.012));
+      ease = null;
+      dist = Math.max(1.6, Math.min(MAX_DIST, dist * (1 + e.deltaY * 0.0012)));
     },
     { passive: false }
   );
@@ -225,19 +289,16 @@ export function mountUniverse(root: HTMLElement): void {
   autoBtn.addEventListener('click', () => {
     autoOrbit = !autoOrbit;
     autoBtn.setAttribute('aria-pressed', String(autoOrbit));
-    autoBtn.textContent = autoOrbit ? 'Orbit: ON' : 'Orbit: OFF';
+    autoBtn.textContent = autoOrbit ? 'Orbit: on' : 'Orbit: off';
   });
 
   resetBtn.addEventListener('click', () => {
     followPlanet = false;
-    dist = 24;
-    pitch = 0.42;
-    targetLook.set(0, 0, 0);
+    ease = { yaw, pitch: 0.38, dist: OVERVIEW };
   });
 
-  // Check hash deep-link (#cabmitra, #cipherguard, etc.)
-  const hashSlug = location.hash.replace(/^#/, '');
-  const hashIdx = PROJECTS.findIndex((p) => p.slug === hashSlug);
+  // Deep link: /universe/#cabmitra
+  const hashIdx = PROJECTS.findIndex((p) => p.slug === location.hash.replace(/^#/, ''));
   selectProject(hashIdx >= 0 ? hashIdx : 0, hashIdx >= 0);
 
   const resize = () => {
@@ -259,35 +320,36 @@ export function mountUniverse(root: HTMLElement): void {
       const motion = reduced() ? 0 : 1;
       if (keys.has('a') || keys.has('arrowleft')) yaw += dt * 1.4;
       if (keys.has('d') || keys.has('arrowright')) yaw -= dt * 1.4;
-      if (keys.has('w') || keys.has('arrowup')) dist = Math.max(4.5, dist - dt * 12);
-      if (keys.has('s') || keys.has('arrowdown')) dist = Math.min(44, dist + dt * 12);
+      if (keys.has('w') || keys.has('arrowup')) dist = Math.max(1.6, dist * (1 - dt * 1.2));
+      if (keys.has('s') || keys.has('arrowdown')) dist = Math.min(MAX_DIST, dist * (1 + dt * 1.2));
 
-      if (autoOrbit && !dragging) yaw += dt * 0.14 * motion;
-
-      sun.rotation.y += dt * 0.35 * motion;
-      sunCage.rotation.y -= dt * 0.2 * motion;
+      if (ease) {
+        const k = motion ? Math.min(1, dt * 2.5) : 1;
+        yaw += (ease.yaw - yaw) * k;
+        pitch += (ease.pitch - pitch) * k;
+        dist += (ease.dist - dist) * k;
+        if (Math.abs(ease.dist - dist) < 0.01 && Math.abs(ease.yaw - yaw) < 0.001) ease = null;
+      } else if (autoOrbit && !dragging && !followPlanet) {
+        yaw += dt * 0.05 * motion; // keep a focused planet on its lit side
+      }
+      sun.rotation.y += dt * 0.03 * motion;
 
       planets.forEach((n, idx) => {
-        if (!followPlanet || idx !== selectedIdx) {
-          n.angle += n.speed * dt * motion;
-        }
+        if (!followPlanet || idx !== selectedIdx) n.angle += n.speed * dt * motion;
         n.mesh.position.set(Math.cos(n.angle) * n.orbitR, n.yOff, Math.sin(n.angle) * n.orbitR);
-        n.mesh.rotation.y += dt * 0.5 * motion;
+        n.spin.rotation.y += dt * 0.12 * motion;
+        if (n.clouds) n.clouds.rotation.y += dt * 0.15 * motion;
       });
 
-      if (followPlanet) {
-        targetLook.copy(planets[selectedIdx].mesh.position);
-      } else {
-        targetLook.set(0, 0, 0);
-      }
-
-      currentLook.lerp(targetLook, Math.min(1, dt * 6));
+      targetLook.copy(followPlanet ? planets[selectedIdx].mesh.position : new THREE.Vector3());
+      currentLook.lerp(targetLook, Math.min(1, dt * 4));
       camera.position.set(
         currentLook.x + Math.cos(yaw) * Math.cos(pitch) * dist,
         currentLook.y + Math.sin(pitch) * dist,
         currentLook.z + Math.sin(yaw) * Math.cos(pitch) * dist
       );
       camera.lookAt(currentLook);
+      sky.position.copy(camera.position); // sky stays at infinity
       renderer.render(scene, camera);
     }
 

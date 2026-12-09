@@ -54,6 +54,17 @@ export function initContact() {
     const endpoint = form.dataset.endpoint || SITE.contactEndpoint;
     const data = Object.fromEntries(new FormData(form).entries());
 
+    // No form service configured yet: hand the brief to the visitor's mail app instead of failing.
+    if (!endpoint) {
+      const subject = `Project enquiry from ${String(data.name).trim()}`;
+      const body = `${String(data.message).trim()}\n\n${String(data.name).trim()} <${String(data.email).trim()}>`;
+      window.open(`mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_self');
+      send.removeAttribute('aria-busy');
+      send.querySelector('span')!.textContent = 'Send message';
+      if (netErr) netErr.textContent = 'Your email app should open with the message filled in. Press send there.';
+      return;
+    }
+
     try {
       const res = await fetch(endpoint, {
         method: 'POST',

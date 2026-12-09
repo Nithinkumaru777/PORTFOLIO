@@ -7,9 +7,8 @@ import {
   SERVICES,
   PROCESS,
   SKILLS,
-  TIMELINE,
   FUN_THINGS,
-  LAB_SPECIMENS,
+  ABOUT,
   TESTIMONIALS,
   NOW_PAGE,
 } from '../src/content.ts';
@@ -57,7 +56,7 @@ function headHtml({ title, description, canonical, base, page, ogImage = 'img/og
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="${esc(SITE.author)}">
-  <meta name="theme-color" content="#0d0e14">
+  <meta name="theme-color" content="#14120e">
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="icon" href="${FAVICON}">
   ${preloadImg ? `<link rel="preload" as="image" href="${esc(preloadImg)}" fetchpriority="high">` : ''}
@@ -76,9 +75,21 @@ function headHtml({ title, description, canonical, base, page, ogImage = 'img/og
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
+  ${page === 'play' || page === 'universe' ? '' : `<script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
+  </script>`}
   <script type="module" src="/src/boot.ts"></script>
 </head>`;
 }
@@ -89,7 +100,6 @@ function footerHtml(base) {
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
       <p class="mono">${esc(SITE.edition)} · ${esc(SITE.location)} · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track">${names}</div>
@@ -100,7 +110,7 @@ function footerHtml(base) {
         <a href="${base}universe/">Universe</a>
         <a href="${base}progression/">Progression</a>
         <a href="${base}#work">Work</a>
-        <a href="${base}#fun">For fun</a>
+        <a href="${base}#about">About</a>
         <a href="${base}play/">Play</a>
         <a href="${base}now/">Now</a>
         <a href="${base}#contact">Contact</a>
@@ -110,31 +120,24 @@ function footerHtml(base) {
   </footer>`;
 }
 
-function buildHomeHtml() {
-  const personJsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: SITE.author,
-    url: SITE.url,
-    jobTitle: SITE.role,
-    address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-    sameAs: [SITE.githubUrl],
-  });
+/** Content still marked TODO in src/content.ts is never published. */
+/** Only the text before a TODO marker is published; a string that is all TODO is dropped. */
+const pub = (s) => String(s ?? '').split('TODO')[0].trim();
+const isTodo = (s) => !pub(s);
+/** Placeholder contact details are hidden until real ones are set in content.ts. */
+const hasEmail = !SITE.email.endsWith('@example.com');
+const hasWhatsapp = !/0{6,}/.test(SITE.whatsappUrl);
 
-  const rotatingList = [...HERO.rotatingWords, HERO.rotatingWords[0]]
-    .map((w) => `<b>${esc(w)}</b>`)
-    .join('');
-
-  const projectsHtml = PROJECTS.map(
-    (p) => `
+function projectCard(p) {
+  return `
       <article class="pgv-card" data-span="${p.span ?? 6}" data-slug="${esc(p.slug)}" data-uses="ANIM-241">
         <div class="pgv-head">
-          <span class="pgv-id mono">${esc(p.id)}</span>
-          <span class="pgv-meta mono"><span>${esc(p.year)}</span><span>${esc(p.status)}</span></span>
+          <span class="pgv-id mono">${esc(p.category)}</span>
+          <span class="pgv-meta mono"><span>${esc(p.year)}</span></span>
         </div>
         <a class="pgv-link" href="./work/${esc(p.slug)}/">
-          <span class="pgv-media">
-            <img src="./${esc(p.poster)}" alt="${esc(p.title)} — ${esc(p.tagline)}" width="800" height="500" loading="lazy" decoding="async" />
+          <span class="pgv-media" style="--pj-bg:${esc(p.accent.bg)}">
+            <img src="./${esc(p.poster)}" alt="${esc(p.title)}: ${esc(p.tagline)}" width="800" height="500" loading="lazy" decoding="async" />
             ${
               p.videoMp4
                 ? `<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">${
@@ -152,52 +155,68 @@ function buildHomeHtml() {
           </span>
         </a>
         <div class="pgv-foot">
-          <a href="./work/${esc(p.slug)}/">Read case study →</a>
-          <a href="./?solo=${esc(p.slug)}" title="Open ${esc(p.title)} in solo mode">Solo link</a>
+          <a href="./work/${esc(p.slug)}/">Read the case study →</a>
         </div>
-      </article>`
-  ).join('');
+      </article>`;
+}
+
+function contactLinksHtml() {
+  return [
+    hasEmail
+      ? `<button type="button" class="copy-email-btn" data-email="${esc(SITE.email)}" data-uses="ANIM-061">
+                <span class="copy-email-label">${esc(SITE.email)}</span>
+                <span class="mono copy-email-hint">Copy</span>
+              </button>`
+      : '',
+    hasWhatsapp
+      ? `<a href="${esc(SITE.whatsappUrl)}" target="_blank" rel="noopener noreferrer"><span>Message on WhatsApp</span><span class="mono">→</span></a>`
+      : '',
+    `<a href="${esc(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer"><span>GitHub · Nithinkumaru777</span><span class="mono">→</span></a>`,
+  ].join('\n              ');
+}
+
+function buildHomeHtml() {
+  const personJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: SITE.author,
+    url: SITE.url,
+    jobTitle: SITE.role,
+    address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+    sameAs: [SITE.githubUrl],
+  });
+
+  const featured = PROJECTS.find((p) => p.hasRealPreview) ?? PROJECTS[0];
 
   const servicesHtml = SERVICES.map(
     (s) => `
-      <article class="svc-card" data-uses="${esc(s.animId)}">
+      <article class="svc-card">
         <div class="svc-top">
           <div class="svc-ico" aria-hidden="true">${SERVICE_SVGS[s.iconKey]}</div>
-          <span class="mono" style="color:var(--ink-3)">${esc(s.id)}</span>
         </div>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.description)}</p>
+        <p class="svc-proof mono">For example: ${esc(s.proof)}</p>
       </article>`
   ).join('');
 
   const processHtml = PROCESS.map(
     (step) => `
-      <li data-step="${esc(step.num)}" data-title="${esc(step.title)}" data-deliverable="${esc(step.deliverable)}">
+      <li data-step="${esc(step.num)}" data-title="${esc(step.title)}">
         <div class="pss-step-head">
           <span class="pss-step-num mono">${esc(step.num)}</span>
           <h3>${esc(step.title)}</h3>
         </div>
         <p>${esc(step.body)}</p>
-        <p class="pss-step-deliv mono">${esc(step.deliverable)}</p>
       </li>`
   ).join('');
 
   const skillRow = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
-  const timelineHtml = TIMELINE.map(
-    (item) => `
-      <li>
-        <span class="tpd-year mono">${esc(item.year)}</span>
-        <h3>${esc(item.title)}</h3>
-        <p>${esc(item.detail)}</p>
-      </li>`
-  ).join('');
-
   const funHtml = FUN_THINGS.map(
     (item) => `
       <article class="fun-card${item.kind === 'game' ? ' is-game' : ''}" data-uses="ANIM-241">
         <div class="fun-head">
-          <span class="mono" style="color:var(--accent-ink)">${esc(item.id)}</span>
           <span class="mono" style="color:var(--ink-3)">${esc(item.meta)}</span>
         </div>
         <div class="fun-media">
@@ -218,28 +237,9 @@ function buildHomeHtml() {
           ${
             item.kind === 'game'
               ? `<a class="cta fun-play-btn" href="${esc(item.href)}">${esc(item.ctaLabel)}</a>
-                 <a class="link mono" href="${esc(item.secondaryHref || './?play')}" data-open-play>${esc(item.secondaryLabel || 'Full screen (?play)')}</a>`
-              : `<a class="cta-ghost" href="${esc(item.href)}"${item.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(item.ctaLabel)}</a>
-                 ${item.secondaryHref ? `<a class="link mono" href="${esc(item.secondaryHref)}">${esc(item.secondaryLabel)}</a>` : ''}`
+                 <a class="link mono" href="./?play" data-open-play>Play over this page</a>`
+              : `<a class="cta-ghost" href="${esc(item.href)}"${item.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(item.ctaLabel)}</a>`
           }
-        </div>
-      </article>`
-  ).join('');
-
-  const labHtml = LAB_SPECIMENS.map(
-    (spec) => `
-      <article class="lab-card" data-uses="${esc(spec.id)}">
-        <div class="lab-head">
-          <span class="lab-id mono">${esc(spec.id)}</span>
-          <span class="lab-cat mono">${esc(spec.category)}</span>
-        </div>
-        <div class="lab-stage">
-          <mi-lab-demo slug="${esc(spec.slug)}"></mi-lab-demo>
-        </div>
-        <div class="lab-foot">
-          <h3>${esc(spec.title)}</h3>
-          <p>${esc(spec.note)}</p>
-          <a class="lab-open" href="${esc(SITE.motionIndexUrl.replace(/\/$/, ''))}/${esc(spec.motionIndexHash)}" target="_blank" rel="noopener noreferrer">Open in Motion Index →</a>
         </div>
       </article>`
   ).join('');
@@ -249,14 +249,16 @@ function buildHomeHtml() {
       (t, i) => `
       <figure class="tc-slide"${i > 0 ? ' hidden' : ''}>
         <blockquote>${esc(t.quote)}</blockquote>
-        <figcaption><b>${esc(t.name)}</b>${esc(t.role)}</figcaption>
+        <figcaption><b>${esc(isTodo(t.name) ? 'Sample quote' : t.name)}</b>${esc(t.role)}</figcaption>
       </figure>`
     )
     .join('');
 
+  const aboutFacts = ABOUT.facts.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+
   return `${headHtml({
-    title: `${SITE.author} — Websites, dashboards, AI tools, apps & ad films`,
-    description: HERO.sub,
+    title: `${SITE.author}: websites, dashboards, AI tools, apps and ad films`,
+    description: HERO.line,
     canonical: `${SITE.url}/`,
     base: './',
     page: 'home',
@@ -267,132 +269,97 @@ function buildHomeHtml() {
   <mi-topbar></mi-topbar>
 
   <main id="main" tabindex="-1">
-    <!-- 1. Split-Screen 3D Mission Showcase Hero -->
-    <header class="hero sc-hero">
-      <div class="sc-frame">
-        <div class="sc-stage">
-          <canvas class="sc-canvas" aria-label="Interactive 3D portfolio preview"></canvas>
-          <div class="sc-hud-top">
-            <div class="sc-switcher" role="group" aria-label="3D preview scenes">
-              <button type="button" class="sc-switch-btn is-active"><span class="mono">01</span><span>Orbital</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">02</span><span>Lattice</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">03</span><span>CabMitra</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">04</span><span>CipherGuard</span></button>
-              <button type="button" class="sc-switch-btn"><span class="mono">05</span><span>Byte Core</span></button>
-            </div>
-            <div class="sc-hud-controls">
-              <button type="button" class="sc-tour-btn mono" aria-pressed="true">Auto tour: ON</button>
-              <button type="button" class="sc-skip-btn mono">Skip preview</button>
-            </div>
-          </div>
-          <div class="sc-hud-bottom">
-            <div>
-              <p class="mono sc-now-kicker">Now showing · <span data-sc="title">Orbital Portfolio</span></p>
-              <p class="sc-now-sub" data-sc="sub">9 real builds orbiting in 3D space</p>
-            </div>
-            <a class="sc-now-link mono" data-sc="link" href="./universe/#cabmitra">Inspect in Universe →</a>
-          </div>
-        </div>
-
-        <div class="sc-pitch">
+    <header class="hero">
+      <div class="hero-main">
+        <div>
           <p class="hero-kicker mono">
-            <b>${esc(SITE.edition)}</b>
-            <span>Bengaluru, IN</span>
+            <b>${esc(SITE.role)}</b>
+            <span>${esc(SITE.location)}</span>
             <span class="hero-ist" aria-label="Current Bengaluru time">--:--:-- IST</span>
-            <button type="button" class="src-btn" data-view-source="hero">View source</button>
           </p>
-
-          <div class="sc-pitch-body">
-            <p class="mono sc-eyebrow">MY WORK AS A 3D UNIVERSE</p>
-            <h1 class="hns-name" aria-label="${esc(HERO.name)}" data-uses="ANIM-240">${splitHeroChars(HERO.name)}</h1>
-
-            <p class="rws" data-uses="ANIM-015">
-              <span>${esc(HERO.prefix)}</span>
-              <span class="rws-slot" aria-hidden="true"><span class="rws-list">${rotatingList}</span></span>
-              <span class="sr">${esc(HERO.rotatingWords.join(', '))}</span>
-              <span>${esc(HERO.suffix)}</span>
-            </p>
-
-            <p class="hero-sub">Fly Byte’s probe between planets and moons: every client build, AI tool, mobile app and skill in one interactive space—or scroll straight into the portfolio.</p>
-
-            <div class="hero-cta">
-              <a class="cta mag-btn" href="./universe/" data-uses="ANIM-047"><span class="mag-label">Enter the Universe</span></a>
-              <button type="button" class="cta-ghost mag-btn" data-browse-portfolio data-uses="ANIM-047"><span class="mag-label">Or browse the portfolio →</span></button>
-            </div>
-
-            <div class="sc-status-row">
-              <span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>Available for work</span></span>
-              <a class="mono sc-prog-link" href="./progression/">Tech Progression →</a>
-            </div>
+          <h1 class="hns-name" aria-label="${esc(HERO.name)}" data-uses="ANIM-240">${splitHeroChars(HERO.name)}</h1>
+          <p class="hero-line">${esc(HERO.line)}</p>
+          <p class="hero-sub">${esc(HERO.sub)}</p>
+          <div class="hero-cta">
+            <a class="cta mag-btn" href="${esc(HERO.primaryCta.href)}" data-uses="ANIM-047"><span class="mag-label">${esc(HERO.primaryCta.label)}</span></a>
+            <a class="cta-ghost mag-btn" href="${esc(HERO.secondaryCta.href)}" data-uses="ANIM-047"><span class="mag-label">${esc(HERO.secondaryCta.label)}</span></a>
           </div>
+          <a class="hero-3d" href="./universe/"><span class="hero-3d-orb" aria-hidden="true"></span><span><b>Explore my work in 3D</b><span class="mono">${PROJECTS.length} projects as planets around the sun</span></span><span class="mono" aria-hidden="true">→</span></a>
         </div>
+        ${SITE.available ? `<p><span class="asp-pill" data-state="open" data-uses="ANIM-248"><i aria-hidden="true"></i><span>${esc(SITE.availabilityNote)}</span></span></p>` : ''}
       </div>
 
-      <!-- Floating 3D Cartridge Launcher (?oneshot) -->
-      <div class="cartridge-dock">
-        <button type="button" class="cartridge-btn" data-open-play aria-label="Play BYTE: ONE SHOT arcade game (?oneshot)">
-          <span class="cartridge-grip" aria-hidden="true"></span>
-          <span class="cartridge-art">
-            <img src="./video/byte-one-shot.jpg" alt="BYTE: ONE SHOT pixel game cartridge" width="120" height="68" loading="eager" />
+      <aside class="hero-side" aria-label="Latest project">
+        <a class="hero-feature" href="./work/${esc(featured.slug)}/" style="--pj-bg:${esc(featured.accent.bg)}">
+          <img src="./${esc(featured.poster)}" alt="${esc(featured.title)}: ${esc(featured.tagline)}" width="800" height="500" fetchpriority="high" decoding="async">
+          <span class="hero-feature-cap">
+            <span class="mono">Latest · ${esc(featured.category)}</span>
+            <b>${esc(featured.title)}</b>
+            <span>${esc(featured.tagline)}</span>
           </span>
-          <span class="cartridge-label mono">
-            <b>BYTE: ONE SHOT</b>
-            <span class="cartridge-pill">Play</span>
-          </span>
-        </button>
-      </div>
+        </a>
+        <dl class="hero-specs">
+          <div><dt class="mono">Projects</dt><dd>${PROJECTS.length} shipped and in progress</dd></div>
+          ${ABOUT.facts.slice(0, 1).map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+        </dl>
+      </aside>
     </header>
 
-    <!-- 2. Selected Work -->
     <section id="work" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">01 · Selected work</p>
-            <h2>Projects as specimens</h2>
-            <p class="sec-desc">Hover or focus any project card to preview its motion. Open a card for the full scroll-driven case study, or share its solo link directly.</p>
-          </div>
-          <div class="sec-actions">
-            <button type="button" class="src-btn" data-view-source="work">View source</button>
+            <p class="sec-kicker mono">01 · Work</p>
+            <h2>Selected work</h2>
+            <p class="sec-desc">Real screens from each project. Hover a card to watch it move, or open it for the problem, what I built and how it turned out.</p>
           </div>
         </div>
-        <div class="pgv-grid">${projectsHtml}</div>
+        <div class="pgv-grid">${PROJECTS.map(projectCard).join('')}</div>
       </div>
     </section>
 
-    <!-- 3. Services -->
     <section id="services" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
             <p class="sec-kicker mono">02 · Services</p>
-            <h2>What I build</h2>
-            <p class="sec-desc">Scoped engineering and commercial creative work built to ship quickly and stay maintainable.</p>
+            <h2>What I can build for you</h2>
+            <p class="sec-desc">One person from brief to launch, so nothing gets lost between a designer, a developer and an editor.</p>
           </div>
         </div>
         <div class="svc-grid">${servicesHtml}</div>
       </div>
     </section>
 
-    <!-- 4. Process -->
+    <section id="about" class="sec">
+      <div class="sec-inner about">
+        <div class="about-text">
+          <p class="sec-kicker mono">03 · About</p>
+          <h2>${esc(ABOUT.heading)}</h2>
+          ${ABOUT.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
+        </div>
+        <div class="about-side">
+          ${ABOUT.photo ? `<img class="about-photo" src="./${esc(ABOUT.photo)}" alt="${esc(SITE.author)}" width="800" height="800" loading="lazy" decoding="async">` : ''}
+          <dl class="about-facts">${aboutFacts}</dl>
+        </div>
+      </div>
+    </section>
+
     <section id="process" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">03 · Process</p>
-            <h2>Brief to support</h2>
-            <p class="sec-desc">Five clear stages from initial scope to production launch and ongoing updates.</p>
+            <p class="sec-kicker mono">04 · How we work</p>
+            <h2>From first call to launch</h2>
+            <p class="sec-desc">Four steps, a fixed price, and a link to try every week.</p>
           </div>
         </div>
         <div class="pss" data-uses="ANIM-037">
           <div class="pss-pin">
             <div class="pss-vis dot-paper" data-on="01">
-              <p class="mono" style="color:var(--ink-3)">Active stage</p>
+              <p class="mono" style="color:var(--ink-3)">Step</p>
               <div class="pss-n">01</div>
-              <div>
-                <div class="pss-vis-title">Brief</div>
-                <p class="pss-vis-deliv mono">${esc(PROCESS[0].deliverable)}</p>
-              </div>
+              <div class="pss-vis-title">${esc(PROCESS[0].title)}</div>
             </div>
           </div>
           <ol class="pss-steps">${processHtml}</ol>
@@ -400,7 +367,6 @@ function buildHomeHtml() {
       </div>
     </section>
 
-    <!-- 5. Skills Marquee -->
     <section id="skills" class="skm dot-paper" aria-label="Skills and tools" data-uses="ANIM-243">
       <div class="skm-band" data-uses="ANIM-018">
         <div class="skm-track">${skillRow(SKILLS.primary)}${skillRow(SKILLS.primary)}</div>
@@ -410,67 +376,12 @@ function buildHomeHtml() {
       </div>
     </section>
 
-    <!-- 6. Timeline -->
-    <section id="timeline" class="sec">
-      <div class="sec-inner">
-        <div class="sec-head">
-          <div>
-            <p class="sec-kicker mono">04 · Timeline</p>
-            <h2>Recent log</h2>
-            <p class="sec-desc">Client work, college builds, hackathon entries and personal tools shipped so far.</p>
-          </div>
-        </div>
-        <div class="tpd-body" data-uses="ANIM-244">
-          <svg class="tpd-line" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true">
-            <path class="tpd-track" d="M10 0V100"/>
-            <path class="tpd-draw" d="M10 0V100" pathLength="1"/>
-          </svg>
-          <ol class="tpd-list">${timelineHtml}</ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6b. Things I make for fun -->
-    <section id="fun" class="sec">
-      <div class="sec-inner">
-        <div class="sec-head">
-          <div>
-            <p class="sec-kicker mono">05 · Things I make for fun</p>
-            <h2>Games, tools &amp; companions</h2>
-            <p class="sec-desc">Side builds made for the joy of craft: a playable Bengaluru night arcade brawler, a 254-specimen motion catalogue, and my GitHub robot buddy.</p>
-          </div>
-          <div class="sec-actions">
-            <a class="link mono" href="./play/">Launch BYTE: ONE SHOT →</a>
-          </div>
-        </div>
-        <div class="fun-grid">${funHtml}</div>
-      </div>
-    </section>
-
-    <!-- 7. Motion Lab -->
-    <section id="lab" class="sec">
-      <div class="sec-inner">
-        <div class="sec-head">
-          <div>
-            <p class="sec-kicker mono">06 · Motion Lab</p>
-            <h2>Live specimens from Motion Index</h2>
-            <p class="sec-desc">Six live Shadow-DOM specimens embedded from my 254-animation library. Each lazy-mounts near the viewport and pauses automatically off-screen.</p>
-          </div>
-          <div class="sec-actions">
-            <a class="link mono" href="${esc(SITE.motionIndexUrl)}" target="_blank" rel="noopener noreferrer">Open full catalogue →</a>
-          </div>
-        </div>
-        <div class="lab-grid">${labHtml}</div>
-      </div>
-    </section>
-
-    <!-- 8. Testimonials -->
     <section id="testimonials" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">06 · Testimonials</p>
-            <h2>Client notes</h2>
+            <p class="sec-kicker mono">05 · Clients</p>
+            <h2>What clients say</h2>
           </div>
         </div>
         <div class="tc" aria-roledescription="carousel" aria-label="Client testimonials" data-uses="ANIM-245">
@@ -486,14 +397,13 @@ function buildHomeHtml() {
       </div>
     </section>
 
-    <!-- 9. Contact -->
     <section id="contact" class="sec">
       <div class="sec-inner">
         <div class="sec-head">
           <div>
-            <p class="sec-kicker mono">07 · Contact</p>
+            <p class="sec-kicker mono">06 · Contact</p>
             <h2>Start a project</h2>
-            <p class="sec-desc">Tell me what you are building, your timeline, and what matters most. I reply directly.</p>
+            <p class="sec-desc">Tell me what you need, by when, and what matters most. I reply within a day.</p>
           </div>
         </div>
 
@@ -512,7 +422,7 @@ function buildHomeHtml() {
               </div>
               <div class="cfs-field cfs-wide">
                 <label for="cfs-msg">What do you need?</label>
-                <textarea id="cfs-msg" name="message" rows="4" required aria-describedby="cfs-msg-err" placeholder="Booking website, admin dashboard, AI tool, app or ad film — share a quick brief."></textarea>
+                <textarea id="cfs-msg" name="message" rows="4" required aria-describedby="cfs-msg-err" placeholder="A booking website, a dashboard, an AI tool, an app or an ad film. A few lines is enough."></textarea>
                 <span class="cfs-err" id="cfs-msg-err" role="alert"></span>
               </div>
               <p class="cfs-net-err" role="alert"></p>
@@ -525,26 +435,34 @@ function buildHomeHtml() {
                 <path d="M15 24.5l6 6 12-13" pathLength="1"/>
               </svg>
               <h3 tabindex="-1">Message sent, <span class="cfs-who">friend</span>.</h3>
-              <p>Thanks for reaching out. I will review your brief and reply shortly.</p>
+              <p>Thanks. I will read your brief and reply within a day.</p>
               <button type="button" class="cfs-again">Send another message</button>
             </div>
           </div>
 
           <aside class="contact-aside dot-paper">
-            <p class="mono" style="color:var(--accent-ink)">Direct channels</p>
-            <h3>Prefer a quick chat?</h3>
-            <p>Reach out directly on WhatsApp for project enquiries, or browse my code on GitHub.</p>
+            <p class="mono" style="color:var(--accent-ink)">Direct</p>
+            <h3>Prefer to message?</h3>
+            <p>Write to me directly, or look through my code on GitHub.</p>
             <div class="contact-links">
-              <button type="button" class="copy-email-btn" data-email="${esc(SITE.email)}" data-uses="ANIM-061">
-                <span class="copy-email-label">${esc(SITE.email)}</span>
-                <span class="mono copy-email-hint">Copy</span>
-              </button>
-              <a href="${esc(SITE.whatsappUrl)}" target="_blank" rel="noopener noreferrer"><span>Message on WhatsApp</span><span class="mono">→</span></a>
-              <a href="${esc(SITE.githubUrl)}" target="_blank" rel="noopener noreferrer"><span>GitHub · Nithinkumaru777</span><span class="mono">→</span></a>
+              ${contactLinksHtml()}
             </div>
             <p class="mono" style="color:var(--ink-3)">${esc(SITE.availabilityNote)}</p>
           </aside>
         </div>
+      </div>
+    </section>
+
+    <section id="fun" class="sec">
+      <div class="sec-inner">
+        <div class="sec-head">
+          <div>
+            <p class="sec-kicker mono">Also</p>
+            <h2>Things I make for fun</h2>
+            <p class="sec-desc">A pixel brawler set on Bengaluru streets, my library of 254 web animations, and the robot that lives on my GitHub.</p>
+          </div>
+        </div>
+        <div class="fun-grid">${funHtml}</div>
       </div>
     </section>
   </main>
@@ -557,40 +475,42 @@ function buildHomeHtml() {
 function buildCaseStudyHtml(project, index) {
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   const base = '../../';
-  const framesHtml = project.chapters
-    .map(
-      (ch, i) => `
-      <div class="css-frame${i === 0 ? ' is-on' : ''}">
-        <img src="${base}${esc(ch.visual)}" alt="${esc(project.title)} — ${esc(ch.title)}" width="800" height="500" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async">
-      </div>`
-    )
-    .join('');
-
-  const stepsHtml = project.chapters
-    .map(
-      (ch, i) => `
-      <li class="${i === 0 ? 'is-on' : ''}" data-caption="${esc(ch.caption)}">
-        <span class="mono" style="color:var(--accent-ink)">0${i + 1} · ${esc(ch.caption)}</span>
-        <h2>${esc(ch.title)}</h2>
-        <p>${esc(ch.body)}</p>
-      </li>`
-    )
-    .join('');
 
   const links = [];
-  if (project.liveUrl && !project.liveUrl.startsWith('TODO')) {
-    links.push(`<a class="cta" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit live project</a>`);
+  if (!isTodo(project.liveUrl)) {
+    links.push(`<a class="cta" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit the live site</a>`);
   }
-  if (project.repoUrl && !project.repoUrl.startsWith('TODO')) {
-    links.push(`<a class="cta-ghost" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">View GitHub repo</a>`);
+  if (!isTodo(project.repoUrl)) {
+    links.push(`<a class="cta-ghost" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">View the code</a>`);
   }
 
+  const built = project.built.map(pub).filter(Boolean);
+  const story = [
+    ['The problem', `<p>${esc(project.problem)}</p>`],
+    ['My role', `<p>${esc(project.myRole)}</p>`],
+    ['What I built', `<ul>${built.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`],
+    ...(isTodo(project.result) ? [] : [['Result', `<p>${esc(pub(project.result))}</p>`]]),
+  ]
+    .map(([h, body]) => `<div><h2 class="mono">${h}</h2>${body}</div>`)
+    .join('\n          ');
+
+  const screens = project.screens
+    .map(
+      (s) => `
+          <figure class="cs-shot${s.mobile ? ' is-mobile' : ''}">
+            <img src="${base}${esc(s.src)}" alt="${esc(project.title)}: ${esc(s.caption)}" loading="lazy" decoding="async">
+            <figcaption>${esc(s.caption)}</figcaption>
+          </figure>`
+    )
+    .join('');
+
   return `${headHtml({
-    title: `${project.title} — Case study · ${SITE.author}`,
+    title: `${project.title}: case study · ${SITE.author}`,
     description: project.summary,
     canonical: `${SITE.url}/work/${project.slug}/`,
     base,
     page: 'case-study',
+    ogImage: `img/og/${project.slug}.jpg`,
     preloadImg: `${base}${project.poster}`,
   })}
 <body id="top">
@@ -602,39 +522,32 @@ function buildCaseStudyHtml(project, index) {
       <div class="cs-hero-inner">
         <a class="cs-back mono" href="${base}#work">← All work</a>
         <div class="cs-meta mono">
-          <span class="cs-id">${esc(project.id)}</span>
-          <span>${esc(project.category)}</span>
+          <span class="cs-id">${esc(project.category)}</span>
           <span>${esc(project.role)}</span>
           <span>${esc(project.year)}</span>
-          <span>${esc(project.status)}</span>
         </div>
         <h1 class="xd-title">${esc(project.title)}</h1>
         <p class="cs-summary">${esc(project.summary)}</p>
         ${links.length ? `<div class="hero-cta" style="margin-top:4px">${links.join('')}</div>` : ''}
-        <figure class="cs-cover xd-cover" data-uses="ANIM-134">
-          <img src="${base}${esc(project.poster)}" alt="${esc(project.title)} cover preview" width="800" height="500" fetchpriority="high">
+        <figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:${esc(project.accent.bg)}">
+          <img src="${base}${esc(project.poster)}" alt="${esc(project.title)} cover" width="800" height="500" fetchpriority="high">
         </figure>
       </div>
     </header>
 
     <section class="sec">
       <div class="sec-inner">
-        <div class="css-story" data-uses="ANIM-242">
-          <div class="css-pin">
-            ${framesHtml}
-            <div class="css-bar">
-              <span class="css-count">1 / ${project.chapters.length}</span>
-              <span class="css-caption">${esc(project.chapters[0].caption)}</span>
-            </div>
-          </div>
-          <ol class="css-steps">${stepsHtml}</ol>
+        <div class="cs-story">
+          ${story}
         </div>
+        ${screens ? `<div class="cs-shots">${screens}</div>` : ''}
+        <p class="cs-source mono">${esc(project.source)}</p>
 
         <dl class="cs-facts">
           <div><dt class="mono">Role</dt><dd>${esc(project.role)}</dd></div>
           <div><dt class="mono">Stack</dt><dd>${esc(project.stack.join(' · '))}</dd></div>
-          <div><dt class="mono">Result</dt><dd>${esc(project.result)}</dd></div>
-          <div><dt class="mono">Share</dt><dd><a class="link" href="${base}?solo=${esc(project.slug)}">Open solo view</a></dd></div>
+          <div><dt class="mono">Year</dt><dd>${esc(project.year)}</dd></div>
+          <div><dt class="mono">Share</dt><dd><a class="link" href="${base}?solo=${esc(project.slug)}">One-page view</a></dd></div>
         </dl>
       </div>
     </section>
@@ -643,7 +556,7 @@ function buildCaseStudyHtml(project, index) {
       <div class="sec-inner">
         <a class="cs-next" href="${base}work/${esc(next.slug)}/">
           <div>
-            <p class="mono" style="color:var(--accent-ink)">Next project · ${esc(next.id)}</p>
+            <p class="mono" style="color:var(--accent-ink)">Next project · ${esc(next.category)}</p>
             <strong>${esc(next.title)}</strong>
           </div>
           <span class="mono">Open case study →</span>
@@ -707,42 +620,45 @@ function buildNowHtml() {
 
 function buildUniverseHtml() {
   const base = '../';
+  const first = PROJECTS[0];
   return `${headHtml({
-    title: `3D Universe — ${SITE.author}`,
-    description: 'Explore Nithin Kumar U’s 9 projects as orbiting planets in an interactive Three.js 3D Universe.',
+    title: `My work in 3D · ${SITE.author}`,
+    description: `${PROJECTS.length} projects as planets orbiting the sun. Click a planet to open its project.`,
     canonical: `${SITE.url}/universe/`,
     base,
     page: 'universe',
   })}
 <body id="top" class="uni-page">
-  <a class="skip" href="#universe-root">Skip to 3D Universe</a>
+  <a class="skip" href="#universe-root">Skip to the 3D view</a>
   <mi-topbar></mi-topbar>
   <main id="universe-root" class="uni-shell" tabindex="-1">
-    <canvas class="uni-canvas" aria-label="Interactive 3D project universe"></canvas>
+    <canvas class="uni-canvas" aria-label="3D solar system: each planet is one of my projects"></canvas>
 
-    <aside class="uni-sidebar" aria-label="Orbiting project planets">
+    <aside class="uni-sidebar" aria-label="Projects as planets">
       <div class="uni-side-head">
-        <p class="mono" style="color:var(--accent-ink)">09 PLANETS · ORBITAL MAP</p>
+        <p class="mono" style="color:var(--accent-ink)">${PROJECTS.length} projects · ${PROJECTS.length} planets</p>
         <div class="uni-side-btns">
-          <button type="button" class="play-btn" data-uni-act="auto" aria-pressed="true">Orbit: ON</button>
-          <button type="button" class="play-btn" data-uni-act="reset">Reset View</button>
+          <button type="button" class="play-btn" data-uni-act="auto" aria-pressed="true">Orbit: on</button>
+          <button type="button" class="play-btn" data-uni-act="reset">See all</button>
         </div>
       </div>
       <div class="uni-list"></div>
-      <p class="mono uni-controls-hint">Drag to orbit · Scroll to zoom · WASD move · Click any planet</p>
+      <p class="mono uni-controls-hint">Drag to look around · scroll to zoom · click a planet</p>
+      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0</p>
     </aside>
 
-    <section class="uni-brief" aria-label="Selected planet mission brief">
-      <p class="mono" data-uni="meta" style="color:var(--accent-ink)">WORK-01 · Client work · 2026</p>
-      <h1 data-uni="title">CabMitra / Driver Mitra Taxi</h1>
+    <section class="uni-brief" aria-label="Selected project">
+      <p class="mono" data-uni="meta" style="color:var(--accent-ink)">${esc(first.category)} · ${esc(first.year)}</p>
+      <h2 data-uni="title">${esc(first.title)}</h2>
       <p class="uni-tagline" data-uni="tagline"></p>
       <p class="uni-summary" data-uni="summary"></p>
       <div class="pgv-chips" data-uni="stack"></div>
       <div class="uni-brief-actions">
-        <a class="cta" data-uni="case" href="${base}work/cabmitra/">Open case study →</a>
-        <a class="cta-ghost" data-uni="solo" href="${base}?solo=cabmitra">Solo view</a>
+        <a class="cta" data-uni="case" href="${base}work/${esc(first.slug)}/">Open the case study →</a>
+        <a class="cta-ghost" data-uni="solo" href="${base}?solo=${esc(first.slug)}">One-page view</a>
       </div>
     </section>
+    <h1 class="sr">My work in 3D</h1>
   </main>
 </body>
 </html>`;
