@@ -75,6 +75,17 @@ img, video, svg { max-width: 100%; }
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+/* Gentle sky under reduced motion: slow drift and soft twinkle survive the blanket rule above
+   (more specific selectors win between !important rules). Offsets come from --delay, not inline delays. */
+:root[data-reduced] .sky .sky-cloud {
+  animation-duration: calc(var(--dur) * 3) !important;
+  animation-delay: var(--delay, 0s) !important;
+  animation-iteration-count: infinite !important;
+}
+:root[data-reduced] .sky .sky-stars {
+  animation-duration: calc(var(--d, 4s) * 2.5) !important;
+  animation-iteration-count: infinite !important;
+}
 
 .skip {
   position: fixed;
@@ -452,7 +463,8 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
   animation: hns-rise calc(1100ms / var(--speed, 1)) var(--ease-expo) calc(var(--i, 0) * 38ms + 80ms) both;
 }
 @keyframes hns-rise { from { transform: translateY(115%); } }
-@media (prefers-reduced-motion: reduce) { .hns-name .ch { animation: none !important; } }
+/* Keyed to data-reduced (OS setting by default, the site's switch once chosen), not the media query. */
+:root[data-reduced] .hns-name .ch { animation: none !important; }
 .hns-name .ch:hover {
   font-weight: 800;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
@@ -495,7 +507,7 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
   80%, 95% { transform: translateY(-66.666%); }
   100% { transform: translateY(-83.333%); }
 }
-@media (prefers-reduced-motion: reduce) { .rws-list { animation: none; } }
+:root[data-reduced] .rws-list { animation: none; }
 
 .hero-sub {
   max-width: 50ch;
@@ -542,7 +554,7 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
   0% { transform: scale(1); opacity: 0.7; }
   70%, 100% { transform: scale(3.1); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .asp-pill i::after { animation: none; opacity: 0; } }
+:root[data-reduced] .asp-pill i::after { animation: none; opacity: 0; }
 
 .hero-side {
   border-left: 1px solid var(--rule);
@@ -606,7 +618,7 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
   animation: orb-spin calc(24s / var(--speed, 1)) linear infinite;
 }
 @keyframes orb-spin { to { background-position: 200% 50%; } }
-@media (prefers-reduced-motion: reduce) { .hero-3d-orb { animation: none; } }
+:root[data-reduced] .hero-3d-orb { animation: none; }
 [data-paused] .hero-3d-orb, [data-reduced] .hero-3d-orb { animation-play-state: paused; }
 
 .hero-line {
@@ -1425,7 +1437,6 @@ dialog { color: var(--ink); }
 .buddy[data-state='sleep'] .bb-z { animation: bb-z calc(2.4s / var(--speed, 1)) ease-out infinite; }
 @keyframes bb-z { 0% { opacity: 0; transform: translate(0, 4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -10px); } }
 [data-paused] .buddy *, [data-reduced] .buddy * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .buddy * { animation: none !important; } }
 
 .bb-bubble {
   max-width: min(260px, calc(100vw - 100px));
@@ -2067,6 +2078,7 @@ body { background: transparent; }
   opacity: var(--o);
   transform-origin: left top;
   animation: sky-drift calc(var(--dur) / var(--speed, 1)) linear infinite;
+  animation-delay: var(--delay, 0s); /* after the shorthand, which resets it */
   will-change: transform;
 }
 .sky-bob { animation: sky-bob calc(7s / var(--speed, 1)) ease-in-out infinite; }
@@ -2153,8 +2165,6 @@ body { background: transparent; }
 [data-reduced] .sky-day, [data-reduced] .sky-night, [data-reduced] .sky-sun, [data-reduced] .sky-core, [data-reduced] .sky-rays,
 [data-reduced] .sky-bob, [data-reduced] .sky-sparkle, [data-reduced] .sky-moon, [data-reduced] .sky-bird svg { animation: none; }
 [data-reduced] .sky-halo, [data-reduced] .sky-flock, [data-reduced] .sky-shoot { display: none; }
-[data-reduced] .sky-cloud { animation-duration: calc(var(--dur) * 3); }
-[data-reduced] .sky-stars { animation-duration: calc(var(--d, 4s) * 2.5); }
 [data-reduced] .sky-layer { transition: none; }
 
 /* ───────── Pixel cursor and its path (mouse/trackpad only) ───────── */
@@ -2278,3 +2288,22 @@ html[data-intro='calm'] .intro-bar i { transition-timing-function: linear; }
 html[data-intro='calm'] .intro.is-out { animation: intro-fadeout 500ms ease-out forwards; }
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } } /* explicit end: the letters' base opacity is 0 */
 @keyframes intro-fadeout { to { opacity: 0; } }
+
+/* ───────── Motion preference prompt (src/shell/motion-prompt.ts) ───────── */
+.motion-prompt {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 45;
+  max-width: min(420px, calc(100vw - 110px));
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.22);
+}
+.motion-prompt p { font-size: 14px; line-height: 1.45; }
+.motion-prompt div { display: flex; flex-wrap: wrap; gap: 8px; }
+.motion-prompt .cta, .motion-prompt .cta-ghost { height: 40px; padding: 0 16px; font-size: 14px; }

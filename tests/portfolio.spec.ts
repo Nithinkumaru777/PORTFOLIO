@@ -466,6 +466,67 @@ test.describe('Opening animation', () => {
   });
 });
 
+test.describe('Animations on devices that ask for reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  const reduced = (page: import('@playwright/test').Page) => page.evaluate(() => document.documentElement.hasAttribute('data-reduced'));
+  const moves = (page: import('@playwright/test').Page, sel: string) =>
+    page.locator(sel).first().evaluate(async (el) => {
+      const a = getComputedStyle(el).transform;
+      await new Promise((r) => setTimeout(r, 900));
+      return getComputedStyle(el).transform !== a;
+    });
+
+  test('the sky stays gently alive before the visitor chooses', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    expect(await reduced(page)).toBe(true);
+    expect(await moves(page, '.sky-cloud')).toBe(true);
+  });
+
+  test('"Turn animations on" restores full motion and is remembered', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const prompt = page.locator('.motion-prompt');
+    await expect(prompt).toBeVisible();
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), prompt.locator('.mp-on').click()]);
+    expect(await reduced(page)).toBe(false);
+    await expect(page.locator('.motion-prompt')).toHaveCount(0);
+    expect(await page.locator('.hns-name .ch').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('hns-rise');
+    expect(await moves(page, '.sky-rays')).toBe(true);
+    await page.mouse.move(600, 400); await page.mouse.move(700, 420); await page.mouse.move(820, 440);
+    await expect.poll(() => page.locator('.ptrail').evaluate((c) => Number((c as HTMLCanvasElement).dataset.points ?? 0))).toBeGreaterThan(0);
+
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(await reduced(page)).toBe(false);
+    await expect(page.locator('.motion-prompt')).toHaveCount(0);
+  });
+
+  test('"Keep it calm" is remembered too', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.motion-prompt .mp-calm').click();
+    await expect(page.locator('.motion-prompt')).toHaveCount(0);
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(await reduced(page)).toBe(true);
+    await expect(page.locator('.motion-prompt')).toHaveCount(0);
+  });
+
+  test('the 3D planets orbit once full motion is chosen, whatever the OS says', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('nk:reduced', '0'));
+    await page.goto('/universe/', { waitUntil: 'networkidle' });
+    const shot = () => page.locator('.uni-canvas').screenshot();
+    const a = await shot();
+    await page.waitForTimeout(1200);
+    expect(Buffer.compare(a, await shot())).not.toBe(0);
+  });
+});
+
+test.describe('No stray motion-credit tags', () => {
+  test('hovering an animated element does not pop up a "uses ANIM" tag', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.hns-name').hover();
+    await page.waitForTimeout(900);
+    expect(await page.locator('.uses-chip').count()).toBe(0);
+  });
+});
+
 test.describe('BYTE: ONE SHOT game', () => {
   test('starts with Enter, moves, hits, jumps, pauses with Esc, mutes with M, and saves high score', async ({ page }) => {
     const errors: string[] = [];

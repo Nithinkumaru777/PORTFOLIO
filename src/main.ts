@@ -15,6 +15,7 @@ import { initBuddy } from './shell/buddy';
 import { initSky } from './shell/sky';
 import { initScrollByte } from './shell/scroll-byte';
 import { initPixelCursor } from './shell/pixel-cursor';
+import { initMotionPrompt } from './shell/motion-prompt';
 import { runtime } from './lib/runtime';
 
 async function openPlayOverlay(param: 'oneshot' | 'play' = 'oneshot') {
@@ -42,6 +43,7 @@ if (!initSoloMode()) {
     initScrollByte();
   }
   if (page !== 'play') initPixelCursor();
+  initMotionPrompt();
   if (page === 'play') {
     const stage = document.getElementById('play-root');
     if (stage) {

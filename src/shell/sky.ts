@@ -33,7 +33,7 @@ const cloudsHtml = (list: Cloud[]) =>
   list
     .map(
       ([top, s, dur, off, o, x], i) =>
-        `<div class="sky-cloud" style="top:${top}vh;--s:${s};--o:${o};--x:${x}vw;--dur:${dur}s;animation-delay:-${off}s"><div class="sky-bob" style="animation-delay:-${i * 1.7}s">${CLOUD}</div></div>`
+        `<div class="sky-cloud" style="top:${top}vh;--s:${s};--o:${o};--x:${x}vw;--dur:${dur}s;--delay:-${off}s"><div class="sky-bob" style="animation-delay:-${i * 1.7}s">${CLOUD}</div></div>`
     )
     .join('');
 

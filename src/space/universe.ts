@@ -32,9 +32,8 @@ export function mountUniverse(root: HTMLElement): void {
   const autoBtn = root.querySelector<HTMLButtonElement>('[data-uni-act="auto"]')!;
   const resetBtn = root.querySelector<HTMLButtonElement>('[data-uni-act="reset"]')!;
 
-  const reduced = () =>
-    document.documentElement.hasAttribute('data-reduced') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // data-reduced follows the OS by default and the site's own switch once chosen (lib/runtime.ts).
+  const reduced = () => document.documentElement.hasAttribute('data-reduced');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
