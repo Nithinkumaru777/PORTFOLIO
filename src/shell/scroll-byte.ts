@@ -30,6 +30,9 @@ export function initScrollByte() {
   runtime.on('theme', () => { drawn = ''; draw(); });
 
   let lastY = scrollY;
+  let lastPct = -1;
+  let walking = false;
+  let up = false;
   let stopTimer = 0;
   let raf = 0;
 
@@ -43,7 +46,9 @@ export function initScrollByte() {
     const travel = root.clientHeight - bot.offsetHeight;
     bot.style.transform = `translateY(${(p * travel).toFixed(1)}px)`;
     fill.style.transform = `scaleY(${p.toFixed(4)})`;
-    bot.setAttribute('aria-label', `Back to top (${Math.round(p * 100)}% scrolled)`);
+    // Only touch the label when the whole percentage changes; attribute writes on every frame restyle the page.
+    const pct = Math.round(p * 100);
+    if (pct !== lastPct) { lastPct = pct; bot.setAttribute('aria-label', `Back to top (${pct}% scrolled)`); }
 
     const atEnd = p > 0.985;
     if (atEnd !== wave) {
@@ -59,10 +64,11 @@ export function initScrollByte() {
       const dy = scrollY - lastY;
       lastY = scrollY;
       if (dy !== 0) {
-        root.classList.add('is-walking');
-        root.classList.toggle('is-up', dy < 0);
+        // Class changes only when the state flips, not on every scroll event.
+        if (!walking) { walking = true; root.classList.add('is-walking'); }
+        if (up !== dy < 0) { up = dy < 0; root.classList.toggle('is-up', up); }
         clearTimeout(stopTimer);
-        stopTimer = window.setTimeout(() => root.classList.remove('is-walking'), 180);
+        stopTimer = window.setTimeout(() => { walking = false; root.classList.remove('is-walking'); }, 180);
       }
       if (!raf) raf = requestAnimationFrame(update);
     },

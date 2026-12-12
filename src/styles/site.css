@@ -147,7 +147,6 @@ mi-topbar {
   padding: 0 clamp(14px, 2.4vw, 32px);
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   border-bottom: 1px solid var(--rule);
-  backdrop-filter: blur(8px);
 }
 .brand {
   display: flex;
@@ -1422,7 +1421,6 @@ dialog { color: var(--ink); }
   border-radius: 50%;
   background: color-mix(in srgb, var(--paper) 90%, transparent);
   border: 1px solid var(--rule-strong);
-  backdrop-filter: blur(6px);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
   transition: border-color var(--t-hover), transform var(--t-press) var(--ease-out);
 }
@@ -1855,9 +1853,8 @@ dialog { color: var(--ink); }
   flex-direction: column;
   gap: 10px;
   padding: 14px;
-  background: rgb(11 12 18 / 0.84);
+  background: rgb(11 12 18 / 0.92);
   border: 1px solid rgb(241 235 223 / 0.18);
-  backdrop-filter: blur(8px);
   z-index: 4;
 }
 .uni-side-head {
@@ -1912,9 +1909,8 @@ dialog { color: var(--ink); }
   flex-direction: column;
   gap: 10px;
   padding: 18px;
-  background: rgb(11 12 18 / 0.88);
+  background: rgb(11 12 18 / 0.94);
   border: 1px solid #f04e27;
-  backdrop-filter: blur(10px);
   z-index: 4;
 }
 .uni-brief h1, .uni-brief h2 {
@@ -2012,33 +2008,22 @@ dialog { color: var(--ink); }
 /* ───────── Animated sky (behind every page) ───────── */
 html { background: var(--paper); }
 body { background: transparent; }
-.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
 .sky-day, .sky-night { position: absolute; inset: 0; transition: opacity calc(700ms / var(--speed, 1)) var(--ease-out); }
 .sky-day {
   background: linear-gradient(180deg, #b6dcf5 0%, #d3eaf8 32%, #e8ede6 70%, #f4efe6 100%);
-  background-size: 100% 130%;
-  animation: sky-breathe calc(24s / var(--speed, 1)) ease-in-out infinite alternate;
 }
 .sky-night {
   opacity: 0;
   background:
     radial-gradient(ellipse 70% 50% at 70% 0%, rgb(70 90 170 / 0.38), transparent 70%),
     linear-gradient(180deg, #050816 0%, #0a0f24 40%, #11131f 75%, #14120e 100%);
-  background-size: 130% 130%, 100% 100%;
-  animation: sky-glow calc(30s / var(--speed, 1)) ease-in-out infinite alternate;
 }
 [data-theme='dark'] .sky-day { opacity: 0; }
 [data-theme='dark'] .sky-night { opacity: 1; }
-@keyframes sky-breathe { to { background-position: 0 100%; } }
-@keyframes sky-glow { to { background-position: 100% 0, 0 0; } }
 
-/* Depth: each layer shifts with the mouse and scroll by its --depth (set from JS, 0 under reduced motion). */
-.sky-layer {
-  position: absolute;
-  inset: -40px;
-  transform: translate3d(calc(var(--px, 0) * var(--depth) * -1px), calc((var(--py, 0) * var(--depth) * -0.6 - var(--sp, 0) * var(--depth) * 2) * 1px), 0);
-  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
+/* Depth: on mouse devices each layer shifts a little with the pointer (transform written from JS). */
+.sky-layer { position: absolute; inset: -40px; }
 
 /* Sun: turning rays, pulsing halo, gentle bob */
 .sky-sun { position: absolute; top: 9vh; right: 7vw; width: clamp(120px, 12vw, 190px); aspect-ratio: 1; animation: sky-float calc(8s / var(--speed, 1)) ease-in-out infinite; }
@@ -2082,7 +2067,8 @@ body { background: transparent; }
   will-change: transform;
 }
 .sky-bob { animation: sky-bob calc(7s / var(--speed, 1)) ease-in-out infinite; }
-.sky-cloud svg { display: block; width: 100%; fill: #fff; filter: drop-shadow(0 8px 12px rgb(70 120 170 / 0.16)); }
+.sky-cloud svg { display: block; width: 100%; fill: #fff; }
+.sky-cloud svg .sky-cloud-shade { fill: rgb(70 120 170 / 0.12); }
 @keyframes sky-drift {
   from { transform: translateX(-320px) scale(var(--s)); }
   to { transform: translateX(calc(100vw + 80px)) scale(var(--s)); }
@@ -2128,12 +2114,18 @@ body { background: transparent; }
     radial-gradient(circle at 44% 76%, rgb(90 80 60 / 0.12) 0 5%, transparent 6%),
     radial-gradient(circle at 72% 27%, rgb(90 80 60 / 0.1) 0 4%, transparent 5%),
     radial-gradient(circle at 38% 38%, #fffdf2, #eee6cf 60%, #d4caad);
-  box-shadow: 0 0 40px 8px rgb(255 244 210 / 0.3), 0 0 140px 50px rgb(170 190 255 / 0.12), inset -16px -12px 26px rgb(30 30 60 / 0.35);
-  animation: sky-float calc(9s / var(--speed, 1)) ease-in-out infinite, sky-moonglow calc(5s / var(--speed, 1)) ease-in-out infinite;
+  box-shadow: 0 0 40px 8px rgb(255 244 210 / 0.3), inset -16px -12px 26px rgb(30 30 60 / 0.35);
+  animation: sky-float calc(9s / var(--speed, 1)) ease-in-out infinite;
 }
-@keyframes sky-moonglow {
-  50% { box-shadow: 0 0 60px 16px rgb(255 244 210 / 0.42), 0 0 180px 70px rgb(170 190 255 / 0.18), inset -16px -12px 26px rgb(30 30 60 / 0.35); }
+.sky-moon-glow {
+  position: absolute;
+  inset: -90%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 244 210 / 0.32) 0%, rgb(170 190 255 / 0.14) 38%, transparent 68%);
+  animation: sky-moonglow calc(5s / var(--speed, 1)) ease-in-out infinite;
 }
+@keyframes sky-moonglow { 0%, 100% { opacity: 0.6; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.04); } }
 .sky-shoot {
   position: absolute;
   width: 160px;
@@ -2163,9 +2155,8 @@ body { background: transparent; }
    override it) keeps the sky gentle: soft twinkle and slow cloud drift only. */
 [data-paused] .sky *, [data-paused] .sky-day, [data-paused] .sky-night { animation-play-state: paused !important; }
 [data-reduced] .sky-day, [data-reduced] .sky-night, [data-reduced] .sky-sun, [data-reduced] .sky-core, [data-reduced] .sky-rays,
-[data-reduced] .sky-bob, [data-reduced] .sky-sparkle, [data-reduced] .sky-moon, [data-reduced] .sky-bird svg { animation: none; }
+[data-reduced] .sky-bob, [data-reduced] .sky-sparkle, [data-reduced] .sky-moon, [data-reduced] .sky-moon-glow, [data-reduced] .sky-bird svg { animation: none; }
 [data-reduced] .sky-halo, [data-reduced] .sky-flock, [data-reduced] .sky-shoot { display: none; }
-[data-reduced] .sky-layer { transition: none; }
 
 /* ───────── Pixel cursor and its path (mouse/trackpad only) ───────── */
 @media (pointer: fine) {

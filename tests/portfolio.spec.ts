@@ -337,14 +337,19 @@ test.describe('Sky, scroll Byte and themed cursor', () => {
     await page.addInitScript(() => localStorage.setItem('nk:theme', 'light'));
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.locator('.sky .sky-sun')).toHaveCount(1);
-    expect(await page.locator('.sky .sky-cloud').count()).toBeGreaterThanOrEqual(5);
+    // Phones, tablets and low-power machines get a lighter sky with four clouds instead of nine.
+    expect(await page.locator('.sky .sky-cloud').count()).toBeGreaterThanOrEqual(4);
     await expect.poll(() => opacity(page, '.sky-day')).toBe(1);
     await expect.poll(() => opacity(page, '.sky-night')).toBe(0);
+    // Only the visible sky exists, so the hidden one costs nothing.
+    await expect(page.locator('.sky .sky-moon')).toHaveCount(0);
 
     await page.click('mi-topbar .theme-btn');
     await expect.poll(() => opacity(page, '.sky-night')).toBe(1);
     await expect.poll(() => opacity(page, '.sky-day')).toBe(0);
     await expect(page.locator('.sky .sky-moon')).toHaveCount(1);
+    // After the cross-fade the day sky is removed.
+    await expect(page.locator('.sky .sky-sun')).toHaveCount(0, { timeout: 3000 });
     // The sky never blocks clicks on the page.
     expect(await page.locator('.sky').evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
   });
@@ -411,8 +416,12 @@ test.describe('Sky, scroll Byte and themed cursor', () => {
 
   test('reduced motion keeps the sky gently moving, without the path or shooting stars', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() => localStorage.setItem('nk:theme', 'light'));
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(await page.locator('.sky-cloud').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('sky-drift');
+    // Shooting stars live in the night sky.
+    await page.click('mi-topbar .theme-btn');
+    await expect(page.locator('.sky-shoot').first()).toBeAttached();
     expect(await page.locator('.sky-shoot').first().evaluate((el) => getComputedStyle(el).display)).toBe('none');
     for (let i = 0; i < 12; i++) await page.mouse.move(300 + i * 25, 400);
     expect(await page.locator('.ptrail').evaluate((c) => Number((c as HTMLCanvasElement).dataset.points ?? 0))).toBe(0);
@@ -477,12 +486,14 @@ test.describe('Animations on devices that ask for reduced motion', () => {
     });
 
   test('the sky stays gently alive before the visitor chooses', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('nk:theme', 'light'));
     await page.goto('/', { waitUntil: 'networkidle' });
     expect(await reduced(page)).toBe(true);
     expect(await moves(page, '.sky-cloud')).toBe(true);
   });
 
   test('"Turn animations on" restores full motion and is remembered', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('nk:theme', 'light'));
     await page.goto('/', { waitUntil: 'networkidle' });
     const prompt = page.locator('.motion-prompt');
     await expect(prompt).toBeVisible();
@@ -490,7 +501,7 @@ test.describe('Animations on devices that ask for reduced motion', () => {
     expect(await reduced(page)).toBe(false);
     await expect(page.locator('.motion-prompt')).toHaveCount(0);
     expect(await page.locator('.hns-name .ch').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('hns-rise');
-    expect(await moves(page, '.sky-rays')).toBe(true);
+    expect(await moves(page, '.sky-core')).toBe(true);
     await page.mouse.move(600, 400); await page.mouse.move(700, 420); await page.mouse.move(820, 440);
     await expect.poll(() => page.locator('.ptrail').evaluate((c) => Number((c as HTMLCanvasElement).dataset.points ?? 0))).toBeGreaterThan(0);
 
