@@ -41,6 +41,30 @@ All copy, links, contact config, projects, "Things I make for fun", services, pr
 
 ---
 
+## Audit issues → what changed
+
+Issue numbers refer to [AUDIT.md](AUDIT.md) §3. "Tested" means a check in `tests/portfolio.spec.ts`.
+
+| # | Issue | What changed | Status |
+|---|---|---|---|
+| 1 | 3D showcase was the hero; no name or hire button on a phone's first screen | Text-first hero: name, one-line offer, "See my work" / "Start a project", latest real project beside it. The 3D canvas no longer loads on the home page. | Done, tested at 390px |
+| 2 | Generic poster template everywhere | Real captured UI per project; case studies show the key screens with captions and a source line; per-project OG images (`npm run gen:og`). | Done |
+| 3 | Universe planets look like a diagram | Real planet maps (Solar System Scope, CC BY 4.0, credited on the page), lit only by the sun so each planet has a day and night side; Earth clouds, Saturn's rings, Milky Way sky, axial tilts; selecting a planet glides the camera to its sunlit side. Home hero and top bar link to it ("Explore my work in 3D" / "3D view"). | Done, tested |
+| 4 | Eight controls in the top bar | Top bar is Work · About · Play, Jump to (⌘K), theme, "Start a project". Speed, pause, reduce motion and motion credits are palette commands. | Done, tested |
+| 5 | Contact ~11 screens deep, no About | Timeline and Motion Lab removed; About added; contact is the sixth section, fun projects after it. | Done |
+| 6 | Lab-notebook jargon | Copy rewritten in plain first person in `src/content.ts` and the generator; "View source" buttons removed. | Done |
+| 7 | Cold blue-black dark theme | Override removed; dark theme is the warm DESIGN.md palette; `theme-color` is `#14120e`. | Done |
+| 8 | Placeholder email, WhatsApp and form endpoint | Placeholders are never rendered; with no endpoint the form opens a pre-filled email. Real values still needed in `SITE`. | Partly done, tested |
+| 9 | Broken Motion Index link and `/portfolio` URLs | `SITE.url` uses `/PORTFOLIO`; Motion Index links go to its case study until it is deployed. | Done |
+| 10 | CabMitra promised a dashboard and driver app | Copy claims the website only; the dashboard/app line is a TODO and is not published. | Done |
+| 11 | Rotating word overlap | Rotating word removed. | Done |
+| 12 | `/work/nexus-optimize/` overflowed at 390px | No case study overflows at 390px. | Done, tested |
+| 14 | Slow loads | The home page no longer boots a 3D canvas; case-study screens lazy-load. Not re-measured with Lighthouse. | Not measured |
+
+Text in `src/content.ts` after a `TODO` marker is never published (tested on every case study and solo view).
+
+---
+
 ## Reference Ideas → What Was Built (Original Execution + Motion Index ANIM IDs)
 
 Full study notes are in [`REFERENCE_NOTES.md`](./REFERENCE_NOTES.md) and the full design/motion architecture is in [`DESIGN.md`](./DESIGN.md). Zero code, text, images, icons, logos, colours, fonts or pixel-exact layouts were copied.
@@ -97,10 +121,12 @@ All **52 captures** (13 pages × 2 themes × 2 viewports: `1440px` and `390px`, 
 
 ## Deploy
 
-- **GitHub Pages (Live):** Published from `gh-pages` branch to https://nithinkumaru777.github.io/PORTFOLIO/.
-- **GitHub Actions workflow:** Saved at `scripts/deploy-workflow.yml` (local OAuth token does not include the `workflow` scope to push `.github/workflows/` directly). To enable auto-deploy on push to `main`:
-  1. Copy `scripts/deploy-workflow.yml` into `.github/workflows/deploy.yml` in the GitHub UI (or after `gh auth refresh -s workflow`).
-  2. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- **Live:** https://nithinkumaru777.github.io/PORTFOLIO/ (GitHub Pages, served from the `gh-pages` branch). Linked from the GitHub profile README.
+- **Publish a new version (current method):** `npm run gen:pages && npm run build`, then replace the contents of the `gh-pages` branch with `dist/` plus an empty `.nojekyll`, commit and push. Pages rebuilds in about a minute.
+- **Auto-deploy on every push to `main` (optional upgrade):** the workflow is ready at `scripts/deploy-workflow.yml`. The local GitHub token lacks the `workflow` scope needed to push it, so:
+  1. Run `gh auth refresh -s workflow` once (opens a browser to approve).
+  2. Copy `scripts/deploy-workflow.yml` to `.github/workflows/deploy.yml`, commit and push.
+  3. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 - **Vercel:** `vercel.json` is configured with `cleanUrls: true` and immutable asset caching; import `Nithinkumaru777/PORTFOLIO` in Vercel for instant deploys.
 
 ---

@@ -42,7 +42,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   </div>
   <div class="mid">
     <h1>Nithin <em>Kumar U</em></h1>
-    <p>Websites, dashboards, AI tools, apps and ad films for real businesses.</p>
+    <p>${HERO.line}</p>
   </div>
   <div class="bot">
     <span>${SITE.url.replace(/^https?:\/\//, '')}</span>
@@ -56,3 +56,12 @@ await page.setContent(html);
 await page.screenshot({ path: resolve(OUT, 'og-home.png') });
 await browser.close();
 console.log('Generated public/img/og-home.png (1200x630).');
+
+// Per-project OG images: the real framed poster, cropped to 1200×630.
+const { default: sharp } = await import('sharp');
+const { PROJECTS } = await import('../src/content.ts');
+mkdirSync(resolve(OUT, 'og'), { recursive: true });
+for (const p of PROJECTS) {
+  await sharp(resolve(ROOT, 'public', p.poster)).resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 80, mozjpeg: true }).toFile(resolve(OUT, 'og', `${p.slug}.jpg`));
+}
+console.log(`Generated ${PROJECTS.length} project OG images in public/img/og/.`);

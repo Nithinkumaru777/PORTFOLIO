@@ -3,30 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meeting Action Log — Case study · Nithin Kumar U</title>
-  <meta name="description" content="A full-stack MERN ledger for capturing meeting decisions, assigning owners and tracking follow-through.">
+  <title>Meeting Action Log: case study · Nithin Kumar U</title>
+  <meta name="description" content="A decision ledger: every meeting decision gets an owner, a due date and an estimate of how likely it is to slip.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#0d0e14">
-  <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/work/meeting-action-log/">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/work/meeting-action-log/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="../../video/meeting-action-log.jpg" fetchpriority="high">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Meeting Action Log — Case study · Nithin Kumar U">
-  <meta property="og:description" content="A full-stack MERN ledger for capturing meeting decisions, assigning owners and tracking follow-through.">
-  <meta property="og:url" content="https://nithinkumaru777.github.io/portfolio/work/meeting-action-log/">
-  <meta property="og:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta property="og:title" content="Meeting Action Log: case study · Nithin Kumar U">
+  <meta property="og:description" content="A decision ledger: every meeting decision gets an owner, a due date and an estimate of how likely it is to slip.">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/work/meeting-action-log/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/meeting-action-log.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Meeting Action Log — Case study · Nithin Kumar U">
-  <meta name="twitter:description" content="A full-stack MERN ledger for capturing meeting decisions, assigning owners and tracking follow-through.">
-  <meta name="twitter:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta name="twitter:title" content="Meeting Action Log: case study · Nithin Kumar U">
+  <meta name="twitter:description" content="A decision ledger: every meeting decision gets an owner, a due date and an estimate of how likely it is to slip.">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/meeting-action-log.jpg">
   
   <script>
     try {
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>
@@ -39,81 +51,61 @@
       <div class="cs-hero-inner">
         <a class="cs-back mono" href="../../#work">← All work</a>
         <div class="cs-meta mono">
-          <span class="cs-id">WORK-05</span>
-          <span>College project</span>
+          <span class="cs-id">College project</span>
           <span>Full-stack MERN build</span>
           <span>2026</span>
-          <span>Open source</span>
         </div>
         <h1 class="xd-title">Meeting Action Log</h1>
-        <p class="cs-summary">A full-stack MERN ledger for capturing meeting decisions, assigning owners and tracking follow-through.</p>
-        <div class="hero-cta" style="margin-top:4px"><a class="cta-ghost" href="https://github.com/Nithinkumaru777/meeting-action-log" target="_blank" rel="noopener noreferrer">View GitHub repo</a></div>
-        <figure class="cs-cover xd-cover" data-uses="ANIM-134">
-          <img src="../../video/meeting-action-log.jpg" alt="Meeting Action Log cover preview" width="800" height="500" fetchpriority="high">
+        <p class="cs-summary">A decision ledger: every meeting decision gets an owner, a due date and an estimate of how likely it is to slip.</p>
+        <div class="hero-cta" style="margin-top:4px"><a class="cta" href="https://nithinkumaru777.github.io/meeting-action-log/" target="_blank" rel="noopener noreferrer">Visit the live site</a><a class="cta-ghost" href="https://github.com/Nithinkumaru777/meeting-action-log" target="_blank" rel="noopener noreferrer">View the code</a></div>
+        <figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:#101d1c">
+          <img src="../../video/meeting-action-log.jpg" alt="Meeting Action Log cover" width="800" height="500" fetchpriority="high">
         </figure>
       </div>
     </header>
 
     <section class="sec">
       <div class="sec-inner">
-        <div class="css-story" data-uses="ANIM-242">
-          <div class="css-pin">
-            
-      <div class="css-frame is-on">
-        <img src="../../video/meeting-action-log.jpg" alt="Meeting Action Log — Problem" width="800" height="500" loading="eager" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/meeting-action-log.jpg" alt="Meeting Action Log — What I built" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/meeting-action-log.jpg" alt="Meeting Action Log — Screens &amp; stack" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/meeting-action-log.jpg" alt="Meeting Action Log — Result" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-            <div class="css-bar">
-              <span class="css-count">1 / 4</span>
-              <span class="css-caption">Decisions without owners stall</span>
-            </div>
-          </div>
-          <ol class="css-steps">
-      <li class="is-on" data-caption="Decisions without owners stall">
-        <span class="mono" style="color:var(--accent-ink)">01 · Decisions without owners stall</span>
-        <h2>Problem</h2>
-        <p>Teams agree on next steps in meetings, then lose track of who owns what by the end of the week.</p>
-      </li>
-      <li class="" data-caption="Live decision ledger">
-        <span class="mono" style="color:var(--accent-ink)">02 · Live decision ledger</span>
-        <h2>What I built</h2>
-        <p>A MongoDB, Express, React and Node.js app that links every decision to a named owner, status and risk view.</p>
-      </li>
-      <li class="" data-caption="MERN architecture">
-        <span class="mono" style="color:var(--accent-ink)">03 · MERN architecture</span>
-        <h2>Screens &amp; stack</h2>
-        <p>Preview coming — TODO: add screenshots of the ledger and risk simulator.</p>
-      </li>
-      <li class="" data-caption="Open source release">
-        <span class="mono" style="color:var(--accent-ink)">04 · Open source release</span>
-        <h2>Result</h2>
-        <p>Shipped on GitHub at github.com/Nithinkumaru777/meeting-action-log.</p>
-      </li></ol>
+        <div class="cs-story">
+          <div><h2 class="mono">The problem</h2><p>Teams agree on next steps in a meeting and by Friday nobody remembers who owns what.</p></div>
+          <div><h2 class="mono">My role</h2><p>I built the full MERN stack: API, data model, React interface and the risk simulator.</p></div>
+          <div><h2 class="mono">What I built</h2><ul><li>Log decisions and action items per meeting, each with an owner and a due date.</li><li>An execution-risk estimate you can play with by changing the inputs.</li><li>Customer profiles and a live ledger of everything still open.</li></ul></div>
+          <div><h2 class="mono">Result</h2><p>Completed for college coursework. Live demo and source are public.</p></div>
         </div>
+        <div class="cs-shots">
+          <figure class="cs-shot">
+            <img src="../../shots/meeting-action-log-1.webp" alt="Meeting Action Log: The meeting summary, written as a sentence you can edit" loading="lazy" decoding="async">
+            <figcaption>The meeting summary, written as a sentence you can edit</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/meeting-action-log-2.webp" alt="Meeting Action Log: Execution risk: the chance a commitment slips" loading="lazy" decoding="async">
+            <figcaption>Execution risk: the chance a commitment slips</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/meeting-action-log-3.webp" alt="Meeting Action Log: Owners, overdue escalation, profiles and live sync" loading="lazy" decoding="async">
+            <figcaption>Owners, overdue escalation, profiles and live sync</figcaption>
+          </figure>
+          <figure class="cs-shot is-mobile">
+            <img src="../../shots/meeting-action-log-mobile.webp" alt="Meeting Action Log: On a phone" loading="lazy" decoding="async">
+            <figcaption>On a phone</figcaption>
+          </figure></div>
+        <p class="cs-source mono">Captured from the live demo at nithinkumaru777.github.io/meeting-action-log.</p>
 
         <dl class="cs-facts">
           <div><dt class="mono">Role</dt><dd>Full-stack MERN build</dd></div>
-          <div><dt class="mono">Stack</dt><dd>MongoDB · Express · React · Node.js</dd></div>
-          <div><dt class="mono">Result</dt><dd>Completed for college coursework and published openly on GitHub.</dd></div>
-          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=meeting-action-log">Open solo view</a></dd></div>
+          <div><dt class="mono">Stack</dt><dd>MongoDB · Express · React · Node.js · TypeScript</dd></div>
+          <div><dt class="mono">Year</dt><dd>2026</dd></div>
+          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=meeting-action-log">One-page view</a></dd></div>
         </dl>
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-inner">
-        <a class="cs-next" href="../../work/nexus-optimize/">
+        <a class="cs-next" href="../../work/cipherguard/">
           <div>
-            <p class="mono" style="color:var(--accent-ink)">Next project · WORK-06</p>
-            <strong>Nexus Optimize &amp; Mod</strong>
+            <p class="mono" style="color:var(--accent-ink)">Next project · Hackathon</p>
+            <strong>CipherGuard</strong>
           </div>
           <span class="mono">Open case study →</span>
         </a>
@@ -124,8 +116,7 @@
   
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
-      <p class="mono">Vol. 01 · Bengaluru, India · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
@@ -136,7 +127,7 @@
         <a href="../../universe/">Universe</a>
         <a href="../../progression/">Progression</a>
         <a href="../../#work">Work</a>
-        <a href="../../#fun">For fun</a>
+        <a href="../../#about">About</a>
         <a href="../../play/">Play</a>
         <a href="../../now/">Now</a>
         <a href="../../#contact">Contact</a>

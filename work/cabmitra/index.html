@@ -3,30 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CabMitra / Driver Mitra Taxi — Case study · Nithin Kumar U</title>
-  <meta name="description" content="End-to-end booking website, operations dashboard and driver workflow for city rides and outstation trips out of Bengaluru.">
+  <title>Driver Mitra Taxi: case study · Nithin Kumar U</title>
+  <meta name="description" content="A fast, phone-first website for Driver Mitra Taxi (CabMitra), a Bengaluru fleet that lets drivers take a car, drive it and own it.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#0d0e14">
-  <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/work/cabmitra/">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/work/cabmitra/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="../../video/cabmitra.jpg" fetchpriority="high">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CabMitra / Driver Mitra Taxi — Case study · Nithin Kumar U">
-  <meta property="og:description" content="End-to-end booking website, operations dashboard and driver workflow for city rides and outstation trips out of Bengaluru.">
-  <meta property="og:url" content="https://nithinkumaru777.github.io/portfolio/work/cabmitra/">
-  <meta property="og:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta property="og:title" content="Driver Mitra Taxi: case study · Nithin Kumar U">
+  <meta property="og:description" content="A fast, phone-first website for Driver Mitra Taxi (CabMitra), a Bengaluru fleet that lets drivers take a car, drive it and own it.">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/work/cabmitra/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/cabmitra.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CabMitra / Driver Mitra Taxi — Case study · Nithin Kumar U">
-  <meta name="twitter:description" content="End-to-end booking website, operations dashboard and driver workflow for city rides and outstation trips out of Bengaluru.">
-  <meta name="twitter:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta name="twitter:title" content="Driver Mitra Taxi: case study · Nithin Kumar U">
+  <meta name="twitter:description" content="A fast, phone-first website for Driver Mitra Taxi (CabMitra), a Bengaluru fleet that lets drivers take a car, drive it and own it.">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/cabmitra.jpg">
   
   <script>
     try {
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>
@@ -39,71 +51,50 @@
       <div class="cs-hero-inner">
         <a class="cs-back mono" href="../../#work">← All work</a>
         <div class="cs-meta mono">
-          <span class="cs-id">WORK-01</span>
-          <span>Client work</span>
-          <span>Design &amp; full-stack build</span>
+          <span class="cs-id">Client work</span>
+          <span>Design and build</span>
           <span>2026</span>
-          <span>Client work</span>
         </div>
-        <h1 class="xd-title">CabMitra / Driver Mitra Taxi</h1>
-        <p class="cs-summary">End-to-end booking website, operations dashboard and driver workflow for city rides and outstation trips out of Bengaluru.</p>
+        <h1 class="xd-title">Driver Mitra Taxi</h1>
+        <p class="cs-summary">A fast, phone-first website for Driver Mitra Taxi (CabMitra), a Bengaluru fleet that lets drivers take a car, drive it and own it.</p>
         
-        <figure class="cs-cover xd-cover" data-uses="ANIM-134">
-          <img src="../../video/cabmitra.jpg" alt="CabMitra / Driver Mitra Taxi cover preview" width="800" height="500" fetchpriority="high">
+        <figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:#0B3D91">
+          <img src="../../video/cabmitra.jpg" alt="Driver Mitra Taxi cover" width="800" height="500" fetchpriority="high">
         </figure>
       </div>
     </header>
 
     <section class="sec">
       <div class="sec-inner">
-        <div class="css-story" data-uses="ANIM-242">
-          <div class="css-pin">
-            
-      <div class="css-frame is-on">
-        <img src="../../video/cabmitra.jpg" alt="CabMitra / Driver Mitra Taxi — Problem" width="800" height="500" loading="eager" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/cabmitra.jpg" alt="CabMitra / Driver Mitra Taxi — What I built" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/cabmitra.jpg" alt="CabMitra / Driver Mitra Taxi — Screens &amp; architecture" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/cabmitra.jpg" alt="CabMitra / Driver Mitra Taxi — Result" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-            <div class="css-bar">
-              <span class="css-count">1 / 4</span>
-              <span class="css-caption">Manual dispatch bottleneck</span>
-            </div>
-          </div>
-          <ol class="css-steps">
-      <li class="is-on" data-caption="Manual dispatch bottleneck">
-        <span class="mono" style="color:var(--accent-ink)">01 · Manual dispatch bottleneck</span>
-        <h2>Problem</h2>
-        <p>Phone-first enquiries left riders waiting for quotes and gave dispatchers no single view of active city and outstation vehicles.</p>
-      </li>
-      <li class="" data-caption="Customer, admin &amp; driver surfaces">
-        <span class="mono" style="color:var(--accent-ink)">02 · Customer, admin &amp; driver surfaces</span>
-        <h2>What I built</h2>
-        <p>A dedicated booking site for riders, a live trip-management dashboard for operators, and a lightweight driver interface built for mobile networks.</p>
-      </li>
-      <li class="" data-caption="Shared fare &amp; dispatch model">
-        <span class="mono" style="color:var(--accent-ink)">03 · Shared fare &amp; dispatch model</span>
-        <h2>Screens &amp; architecture</h2>
-        <p>Shared fare rules and trip state keep the booking form, dispatch panel and driver view aligned without duplicate entry. TODO: add approved production screenshots.</p>
-      </li>
-      <li class="" data-caption="Launch &amp; handoff">
-        <span class="mono" style="color:var(--accent-ink)">04 · Launch &amp; handoff</span>
-        <h2>Result</h2>
-        <p>TODO: add real post-launch numbers and client quote once approved for publication.</p>
-      </li></ol>
+        <div class="cs-story">
+          <div><h2 class="mono">The problem</h2><p>Drivers heard about the drive-to-own offer by word of mouth and had to phone for every detail: deposit, daily rent, which car. Enquiries were slow and the same questions came up all day.</p></div>
+          <div><h2 class="mono">My role</h2><p>I designed and built the site end to end: brand system from the client pamphlet, copy structure, build, performance and hand-over notes the owner can follow without a developer.</p></div>
+          <div><h2 class="mono">What I built</h2><ul><li>A bold blue-and-yellow site that states the offer in the first screen: pay ₹10,000 to book a car.</li><li>Plans and daily-rent tables driven by one data file, so prices change in one place.</li><li>One-tap call and WhatsApp buttons on every screen, sized for thumbs.</li><li>A driver photo gallery and a 3D car scan slot, plus a plain-language README for the owner.</li></ul></div>
         </div>
+        <div class="cs-shots">
+          <figure class="cs-shot">
+            <img src="../../shots/cabmitra-1.webp" alt="Driver Mitra Taxi: The offer in the first screen: pay ₹10,000 to book a car" loading="lazy" decoding="async">
+            <figcaption>The offer in the first screen: pay ₹10,000 to book a car</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/cabmitra-2.webp" alt="Driver Mitra Taxi: The car, its features and the 3, 4 and 5-year plans" loading="lazy" decoding="async">
+            <figcaption>The car, its features and the 3, 4 and 5-year plans</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/cabmitra-3.webp" alt="Driver Mitra Taxi: Driver benefits, &quot;attach anywhere&quot; and the booking form" loading="lazy" decoding="async">
+            <figcaption>Driver benefits, &quot;attach anywhere&quot; and the booking form</figcaption>
+          </figure>
+          <figure class="cs-shot is-mobile">
+            <img src="../../shots/cabmitra-mobile.webp" alt="Driver Mitra Taxi: On a phone" loading="lazy" decoding="async">
+            <figcaption>On a phone</figcaption>
+          </figure></div>
+        <p class="cs-source mono">Captured from the client repo (driver-mitra-taxi) running locally.</p>
 
         <dl class="cs-facts">
-          <div><dt class="mono">Role</dt><dd>Design &amp; full-stack build</dd></div>
-          <div><dt class="mono">Stack</dt><dd>TypeScript · Astro · Dashboard · Driver App</dd></div>
-          <div><dt class="mono">Result</dt><dd>TODO: add confirmed booking conversion or dispatch time metrics once approved by the client.</dd></div>
-          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=cabmitra">Open solo view</a></dd></div>
+          <div><dt class="mono">Role</dt><dd>Design and build</dd></div>
+          <div><dt class="mono">Stack</dt><dd>Astro · TypeScript · Tailwind CSS · GSAP · Three.js</dd></div>
+          <div><dt class="mono">Year</dt><dd>2026</dd></div>
+          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=cabmitra">One-page view</a></dd></div>
         </dl>
       </div>
     </section>
@@ -112,7 +103,7 @@
       <div class="sec-inner">
         <a class="cs-next" href="../../work/zygo-cabs/">
           <div>
-            <p class="mono" style="color:var(--accent-ink)">Next project · WORK-02</p>
+            <p class="mono" style="color:var(--accent-ink)">Next project · Client work</p>
             <strong>Zygo Cabs</strong>
           </div>
           <span class="mono">Open case study →</span>
@@ -124,8 +115,7 @@
   
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
-      <p class="mono">Vol. 01 · Bengaluru, India · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
@@ -136,7 +126,7 @@
         <a href="../../universe/">Universe</a>
         <a href="../../progression/">Progression</a>
         <a href="../../#work">Work</a>
-        <a href="../../#fun">For fun</a>
+        <a href="../../#about">About</a>
         <a href="../../play/">Play</a>
         <a href="../../now/">Now</a>
         <a href="../../#contact">Contact</a>

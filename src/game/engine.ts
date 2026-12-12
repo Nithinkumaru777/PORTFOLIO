@@ -205,9 +205,8 @@ export class ByteOneShotGame {
     this.onStateChange = opts.onStateChange;
     this.isReducedMotion =
       opts.isReducedMotion ??
-      (() =>
-        document.documentElement.hasAttribute('data-reduced') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      // data-reduced follows the OS by default and the site's own switch once chosen (lib/runtime.ts).
+      (() => document.documentElement.hasAttribute('data-reduced'));
 
     this.boundKeyDown = (e) => this.onKeyDown(e);
     this.boundKeyUp = (e) => this.onKeyUp(e);

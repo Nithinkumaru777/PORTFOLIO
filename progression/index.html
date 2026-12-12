@@ -6,27 +6,39 @@
   <title>Tech Progression — Nithin Kumar U</title>
   <meta name="description" content="Engineering stack and project progression across websites, dashboards, mobile apps, AI, security, and commercial motion.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#0d0e14">
-  <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/progression/">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/progression/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tech Progression — Nithin Kumar U">
   <meta property="og:description" content="Engineering stack and project progression across websites, dashboards, mobile apps, AI, security, and commercial motion.">
-  <meta property="og:url" content="https://nithinkumaru777.github.io/portfolio/progression/">
-  <meta property="og:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/progression/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og-home.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tech Progression — Nithin Kumar U">
   <meta name="twitter:description" content="Engineering stack and project progression across websites, dashboards, mobile apps, AI, security, and commercial motion.">
-  <meta name="twitter:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og-home.png">
   
   <script>
     try {
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>
@@ -55,7 +67,7 @@
         <h2>Websites &amp; Interactive UI</h2>
         <p>Production booking sites, editorial portfolios, 254-specimen motion systems, and WebGL experiences.</p>
         <div class="pgv-chips"><span>TypeScript</span><span>Vite</span><span>Astro</span><span>GSAP</span><span>Lenis</span><span>Three.js</span><span>Shadow DOM</span></div>
-        <div class="prog-links"><a class="link mono" href="../work/cabmitra/">CabMitra / Driver Mitra Taxi →</a><a class="link mono" href="../work/motion-index/">Motion Index →</a><a class="link mono" href="../work/byte/">Byte →</a></div>
+        <div class="prog-links"><a class="link mono" href="../work/cabmitra/">Driver Mitra Taxi →</a><a class="link mono" href="../work/motion-index/">Motion Index →</a><a class="link mono" href="../work/byte/">Byte →</a></div>
       </article>
       <article class="prog-card">
         <div class="prog-head">
@@ -65,7 +77,7 @@
         <h2>Dashboards &amp; Mobile Apps</h2>
         <p>Multi-surface operations tools connecting customers, drivers, and dispatch teams.</p>
         <div class="pgv-chips"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Mobile Apps</span><span>Admin Panels</span></div>
-        <div class="prog-links"><a class="link mono" href="../work/cabmitra/">CabMitra / Driver Mitra Taxi →</a><a class="link mono" href="../work/zygo-cabs/">Zygo Cabs →</a><a class="link mono" href="../work/meeting-action-log/">Meeting Action Log →</a></div>
+        <div class="prog-links"><a class="link mono" href="../work/cabmitra/">Driver Mitra Taxi →</a><a class="link mono" href="../work/zygo-cabs/">Zygo Cabs →</a><a class="link mono" href="../work/meeting-action-log/">Meeting Action Log →</a></div>
       </article>
       <article class="prog-card">
         <div class="prog-head">
@@ -93,8 +105,7 @@
   
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
-      <p class="mono">Vol. 01 · Bengaluru, India · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
@@ -105,7 +116,7 @@
         <a href="../universe/">Universe</a>
         <a href="../progression/">Progression</a>
         <a href="../#work">Work</a>
-        <a href="../#fun">For fun</a>
+        <a href="../#about">About</a>
         <a href="../play/">Play</a>
         <a href="../now/">Now</a>
         <a href="../#contact">Contact</a>
