@@ -290,7 +290,9 @@ mi-topbar {
 [data-theme='dark'] .theme-btn .sun { opacity: 0; rotate: 90deg; scale: 0.4; }
 [data-theme='dark'] .theme-btn .moon { opacity: 1; }
 
-/* Theme circular reveal (ANIM-140) */
+/* Theme circular reveal (ANIM-140). While it runs, nothing else transitions: the reveal itself is the animation,
+   and the new picture must show the finished theme (colour fades and the sky cross-fade would be caught midway). */
+.vt-theme *, .vt-theme *::before, .vt-theme *::after { transition: none !important; }
 .vt-theme::view-transition-new(root) {
   animation: mi-reveal calc(700ms / var(--speed, 1)) var(--ease-expo) both;
   z-index: 2;

@@ -1,3 +1,4 @@
+import { prepareSky } from './sky';
 import { runtime } from '../lib/runtime';
 import { rel } from '../lib/paths';
 import { ICON } from './icons';
@@ -35,19 +36,31 @@ class MiTopbar extends HTMLElement {
     this.querySelector('.tb-search')!.addEventListener('click', openPalette);
 
     // Theme switch with circular clip-path reveal (ANIM-140)
-    this.querySelector('.theme-btn')!.addEventListener('click', (ev) => {
+    let switching = false;
+    this.querySelector('.theme-btn')!.addEventListener('click', async (ev) => {
+      // A second tap while the reveal is running would start a new reveal from a half-finished picture.
+      if (switching) return;
       const next = runtime.theme === 'dark' ? 'light' : 'dark';
       const { clientX: x, clientY: y } = ev as MouseEvent;
       const root = document.documentElement;
       if (!document.startViewTransition || runtime.reduced) return runtime.setTheme(next);
+      // Read the button's position now: after the await below the event no longer has a currentTarget.
       const r = (ev.currentTarget as HTMLElement).getBoundingClientRect();
+      switching = true;
+      // Draw the coming sky first so the reveal never shows an empty or half-built background.
+      await prepareSky(next);
       const cx = x || r.left + r.width / 2;
       const cy = y || r.top + r.height / 2;
       root.style.setProperty('--vt-x', `${cx}px`);
       root.style.setProperty('--vt-y', `${cy}px`);
       root.style.setProperty('--vt-r', `${Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))}px`);
+      // vt-theme switches off CSS transitions, so the "after" picture is the finished new theme, not colours midway.
       root.classList.add('vt-theme');
-      document.startViewTransition(() => runtime.setTheme(next)).finished.finally(() => root.classList.remove('vt-theme'));
+      const vt = document.startViewTransition(() => runtime.setTheme(next));
+      vt.finished.finally(() => {
+        root.classList.remove('vt-theme');
+        switching = false;
+      });
     });
   }
 }

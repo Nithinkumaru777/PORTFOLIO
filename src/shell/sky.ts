@@ -92,6 +92,17 @@ function nightHtml(lite: boolean) {
     <span class="sky-shoot" style="top:38vh;left:6vw;--sd:17s;animation-delay:11s"></span>`;
 }
 
+let prepare: ((dark: boolean) => Promise<void>) | null = null;
+
+/**
+ * Builds the sky for the coming theme while the current one is still showing, and waits two frames so
+ * the browser has drawn it. The theme switch calls this before its circular reveal, so the reveal's
+ * "after" picture already has a finished sky instead of an empty one.
+ */
+export function prepareSky(theme: 'light' | 'dark') {
+  return prepare ? prepare(theme === 'dark') : Promise.resolve();
+}
+
 export function initSky() {
   const lite = isLite();
   const sky = document.createElement('div');
@@ -105,11 +116,20 @@ export function initSky() {
 
   let layers: HTMLElement[] = [];
   let clearTimer = 0;
+  const fill = (dark: boolean) => {
+    const el = dark ? night : day;
+    if (!el.childElementCount) el.innerHTML = dark ? nightHtml(lite) : dayHtml(lite);
+    return el;
+  };
+  prepare = (dark) => {
+    clearTimeout(clearTimer);
+    fill(dark);
+    return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  };
   const build = () => {
     const dark = runtime.theme === 'dark';
-    const on = dark ? night : day;
+    const on = fill(dark);
     const off = dark ? day : night;
-    if (!on.childElementCount) on.innerHTML = dark ? nightHtml(lite) : dayHtml(lite);
     // Let the cross-fade finish, then drop the hidden sky so it stops animating and frees its layers.
     clearTimeout(clearTimer);
     clearTimer = window.setTimeout(() => { if ((runtime.theme === 'dark') !== (off === night)) off.replaceChildren(); }, 900);
