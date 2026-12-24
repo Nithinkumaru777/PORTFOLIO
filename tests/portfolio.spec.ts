@@ -399,6 +399,31 @@ test.describe('Byte companion (chat)', () => {
     await expect(await askByte(page, 'qwzx plorf')).toContainText('not in my memory');
   });
 
+  test('a price question gets the price answer, even when it names a house or a film', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.bb-btn').click();
+    await expect(lastReply(page)).toContainText('What would you like to know');
+    for (const q of ['I am a builder, what does a house walk-through cost?', 'how much for an ad film?']) {
+      const reply = await askByte(page, q);
+      await expect(reply, q).toContainText('fixed price');
+      await expect(reply.locator('a', { hasText: 'Start a project' }), q).toHaveAttribute('href', /#contact$/);
+    }
+    await expect(await askByte(page, 'will the house run on a cheap phone?')).toContainText('Arunodaya Residence');
+  });
+
+  test('someone asking about their own house is offered the service, with the example and a way to start', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.bb-btn').click();
+    await expect(lastReply(page)).toContainText('What would you like to know');
+    for (const q of ['can he make a 3D walk-through of my house?', 'can he do this for our new villa', 'can he turn my floor plans into 3d']) {
+      const reply = await askByte(page, q);
+      await expect(reply, q).toContainText(SERVICES.find((s) => s.iconKey === 'house')!.description);
+      await expect(reply.locator('a', { hasText: 'Walk through the house' }), q).toHaveAttribute('href', /house\/$/);
+      await expect(reply.locator('a', { hasText: 'Start a project' }), q).toHaveAttribute('href', /#contact$/);
+    }
+    await expect(await askByte(page, 'can he redo my home page?')).not.toContainText('floor plans');
+  });
+
   test('typed HTML is shown as text, never rendered', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.locator('.bb-btn').click();

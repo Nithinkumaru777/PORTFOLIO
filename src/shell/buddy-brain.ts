@@ -36,7 +36,11 @@ const ALIASES: Record<string, string[]> = {
 };
 
 const caseLink = (p: Project) => ({ label: `Open ${p.title}`, href: `work/${p.slug}/` });
+const demoLink = (p: Project) => (p.demo ? [{ label: p.demo.label, href: p.demo.path }] : []);
 const hireLink = { label: 'Start a project', href: '#contact' };
+
+/** "My house", "our new villa", "my floor plans": they want the service, not the story of Arunodaya. */
+const OWN_HOUSE = /\b(my|our) (\w+ ){0,2}(house|home(?! page)|villa|flat|apartment|floor plans?)\b/;
 
 /** Every technology named on the site, with the projects that use it. */
 const TECH = (() => {
@@ -65,7 +69,7 @@ function projectReply(p: Project): Reply {
   const result = pub(p.result);
   return {
     text: `${p.title} (${p.category.toLowerCase()}, ${p.year}): ${p.summary}${built.length ? ` He built: ${built.join(' ')}` : ''}${result ? ` Result: ${result}` : ''} ${p.quip}`,
-    links: [...(p.demo ? [{ label: p.demo.label, href: p.demo.path }] : []), caseLink(p), ...(p.liveUrl && pub(p.liveUrl) ? [{ label: 'Live site', href: p.liveUrl }] : [])],
+    links: [...demoLink(p), caseLink(p), ...(p.liveUrl && pub(p.liveUrl) ? [{ label: 'Live site', href: p.liveUrl }] : [])],
     chips: ['Show me his projects', 'How do I hire him?'],
   };
 }
@@ -80,6 +84,25 @@ export function answer(raw: string): Reply {
   }
   if (has(q, ['thanks', 'thank you', 'thx', 'cool', 'nice', 'awesome', 'great'])) {
     return { text: `${pick(BUDDY.chat.thanks)} ${BUDDY.chat.more}`, chips: BUDDY.chat.suggestions.slice(1, 4) };
+  }
+
+  // Someone asking what it costs wants that answer, whatever project or technology they name.
+  if (has(q, ['price', 'cost', 'costs', 'how much', 'rates', 'his rate', 'hourly rate', 'budget', 'charge', 'quote', 'expensive', 'he cheap', 'it cheap', 'fee'])) {
+    return {
+      text: `He doesn't publish rates: every project gets a fixed price after a short call. ${PROCESS[0].body}`,
+      links: [hireLink],
+      chips: ['How does he work?'],
+    };
+  }
+
+  if (OWN_HOUSE.test(q)) {
+    const service = SERVICES.find((s) => s.iconKey === 'house')!;
+    const example = PROJECTS.find((p) => p.title === service.proof)!;
+    return {
+      text: `Yes. ${service.description} Try the one he made: ${example.title}.`,
+      links: [...demoLink(example), hireLink],
+      chips: ['What does it cost?', 'How does he work?'],
+    };
   }
 
   const project = findProject(q);
@@ -105,13 +128,6 @@ export function answer(raw: string): Reply {
       } the contact form: say what you need and by when. ${PROCESS[0].body}`,
       links: [hireLink],
       chips: ['How does he work?', 'What does it cost?'],
-    };
-  }
-  if (has(q, ['price', 'cost', 'costs', 'rate', 'rates', 'budget', 'charge', 'quote', 'expensive', 'cheap', 'fee'])) {
-    return {
-      text: `He doesn't publish rates: every project gets a fixed price after a short call. ${PROCESS[0].body}`,
-      links: [hireLink],
-      chips: ['How does he work?'],
     };
   }
   if (has(q, ['process', 'how does he work', 'how he works', 'steps', 'timeline', 'how long', 'workflow', 'support', 'after launch'])) {
