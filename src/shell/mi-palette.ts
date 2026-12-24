@@ -44,7 +44,7 @@ function buildItems(): PaletteItem[] {
 
   const sections: PaletteItem[] = [
     { id: 'SEC-01', title: 'Selected work', group: 'Section', keywords: 'projects work portfolio', run: () => navTo('#work') },
-    { id: 'SEC-02', title: 'Services', group: 'Section', keywords: 'websites dashboards ai apps ad films', run: () => navTo('#services') },
+    { id: 'SEC-02', title: 'Services', group: 'Section', keywords: 'websites dashboards ai apps ad films 3d house walk-through', run: () => navTo('#services') },
     { id: 'SEC-03', title: 'About', group: 'Section', keywords: 'about me bio who nithin', run: () => navTo('#about') },
     { id: 'SEC-04', title: 'How we work', group: 'Section', keywords: 'process talk design build launch support', run: () => navTo('#process') },
     { id: 'SEC-05', title: 'What clients say', group: 'Section', keywords: 'testimonials quotes clients reviews', run: () => navTo('#testimonials') },

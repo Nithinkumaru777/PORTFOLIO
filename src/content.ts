@@ -414,7 +414,7 @@ export const PROJECTS: Project[] = [
 
 export interface ServiceItem {
   id: string;
-  iconKey: 'code' | 'chart' | 'sparkles' | 'phone' | 'video';
+  iconKey: 'code' | 'chart' | 'sparkles' | 'phone' | 'video' | 'house';
   title: string;
   description: string;
   proof: string;
@@ -426,6 +426,7 @@ export const SERVICES: ServiceItem[] = [
   { id: 'SVC-03', iconKey: 'sparkles', title: 'AI tools', description: 'Practical AI on your own data: scoring, classification and assistants that explain their answers.', proof: 'Saakh, CipherGuard' },
   { id: 'SVC-04', iconKey: 'phone', title: 'Apps', description: 'Customer and staff apps for Android, the web and Windows desktop that hold up on everyday hardware.', proof: 'Zygo Cabs, Nexus Optimize' },
   { id: 'SVC-05', iconKey: 'video', title: 'Ad films and creatives', description: 'Short commercial films, reels and social creatives cut to stop the scroll and say the offer clearly.', proof: 'Bluebirds Holidays' },
+  { id: 'SVC-06', iconKey: 'house', title: '3D house walk-throughs', description: 'For builders and families: your floor plans as a house you can walk through in the browser before it is built.', proof: 'Arunodaya Residence' },
 ];
 
 export interface ProcessStep {

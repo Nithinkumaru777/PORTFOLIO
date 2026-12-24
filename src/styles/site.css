@@ -814,10 +814,12 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
 /* ───────── 3. Services + Category L Line Icons ───────── */
 .svc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   border-top: 1px solid var(--rule);
   border-left: 1px solid var(--rule);
 }
+/* Six services: one, two or three in a row, so the last row is always full. */
+@media (min-width: 560px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .svc-card {
   padding: 24px 22px;
   border-right: 1px solid var(--rule);
@@ -874,6 +876,9 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
 /* ANIM-179 video record */
 .svc-ico.is-on .ic-rec { animation: ic-rec calc(520ms / var(--speed, 1)) var(--ease-out); }
 @keyframes ic-rec { 50% { transform: scale(1.14); stroke: var(--accent); } }
+/* House: the roof lifts off, like the floors in the walk-through */
+.svc-ico.is-on .ic-roof { animation: ic-roof calc(620ms / var(--speed, 1)) var(--ease-spring); }
+@keyframes ic-roof { 50% { transform: translateY(-4px); stroke: var(--accent); } }
 
 .svc-card h3 {
   font: 500 20px/1.15 var(--font-display);

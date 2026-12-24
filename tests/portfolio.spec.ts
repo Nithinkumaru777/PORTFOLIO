@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { PROJECTS, SITE } from '../src/content.ts';
+import { PROJECTS, SERVICES, SITE } from '../src/content.ts';
 
 const ALL_PATHS = ['/', '/universe/', '/progression/', '/play/', '/now/', '/404.html', ...PROJECTS.map((p) => `/work/${p.slug}/`)];
 
@@ -80,6 +80,23 @@ test.describe('Interactive features & Motion Index controls', () => {
     const bar = page.locator('mi-topbar');
     await expect(bar.locator('.tb-cta')).toHaveAttribute('href', '#contact');
     expect(await bar.locator('.seg, .pause-btn, .reduce-sw, .credits-sw').count()).toBe(0);
+  });
+
+  test('every service has its own icon and a real example, and no row is left half empty', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const cards = page.locator('.svc-card');
+    await expect(cards).toHaveCount(SERVICES.length);
+    await expect(cards.filter({ hasText: '3D house walk-throughs' }).locator('.svc-proof')).toContainText('Arunodaya Residence');
+    for (const s of SERVICES) {
+      for (const name of s.proof.split(', ')) expect(PROJECTS.some((p) => p.title.startsWith(name)), `${s.title}: ${name} is not a project`).toBe(true);
+    }
+    expect(await page.locator('.svc-ico svg').count()).toBe(SERVICES.length);
+    for (const width of [390, 600, 800, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      const rows = [...new Set(tops)].map((t) => tops.filter((x) => x === t).length);
+      expect(new Set(rows).size, `rows at ${width}px: ${rows}`).toBe(1);
+    }
   });
 
   test('command palette opens with Ctrl+K and navigates to a case study', async ({ page }) => {

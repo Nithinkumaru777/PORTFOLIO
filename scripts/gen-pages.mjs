@@ -24,6 +24,7 @@ const SERVICE_SVGS = {
   sparkles: `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-sp1" d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path class="ic-sp2" d="M19 16v4M17 18h4M5 4v3M3.5 5.5h3"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-ph"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></g></svg>`,
   video: `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-rec"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3Z"/></g></svg>`,
+  house: `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-roof" d="m2.5 11 9.5-7.5 9.5 7.5"/><path d="M5 12v8.5h14V12"/><path d="M10 20.5V15h4v5.5"/></svg>`,
 };
 
 function esc(s) {
