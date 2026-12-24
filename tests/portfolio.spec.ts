@@ -209,8 +209,9 @@ test.describe('Interactive features & Motion Index controls', () => {
     await page.locator('.hero .hero-3d').click();
     await page.waitForURL('**/universe/**');
     await page.waitForLoadState('networkidle');
-    // 9 project planets (all different kinds) + sun + sky + Earth clouds/normal + Saturn ring.
-    expect(textures.length).toBeGreaterThanOrEqual(14);
+    // One map per project (all different worlds) + sun + sky + Earth clouds/normal + Saturn ring.
+    expect(new Set(PROJECTS.map((p) => p.planet)).size, 'two projects share a planet').toBe(PROJECTS.length);
+    expect(textures.length).toBeGreaterThanOrEqual(PROJECTS.length + 5);
     expect(textures.every((s) => s === 200), `texture statuses: ${textures}`).toBe(true);
   });
 
@@ -250,9 +251,87 @@ test.describe('Interactive features & Motion Index controls', () => {
 
   test('/universe/ switches selected project planet in Mission Brief HUD', async ({ page }) => {
     await page.goto('/universe/', { waitUntil: 'networkidle' });
-    await page.waitForSelector('.uni-list button[data-idx="3"]');
-    await page.click('.uni-list button[data-idx="3"]');
+    await page.locator('.uni-list button', { hasText: 'Saakh' }).click();
     await expect(page.locator('[data-uni="title"]')).toContainText('Saakh');
+  });
+
+  test('on a phone the 3D view still shows the row of project buttons', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/universe/', { waitUntil: 'networkidle' });
+    const buttons = page.locator('.uni-list button');
+    await expect(buttons).toHaveCount(PROJECTS.length);
+    const list = (await page.locator('.uni-list').boundingBox())!;
+    const first = (await buttons.first().boundingBox())!;
+    expect(list.height, 'the row is squeezed to nothing').toBeGreaterThanOrEqual(first.height);
+    await buttons.last().click();
+    await expect(page.locator('[data-uni="title"]')).toHaveText(PROJECTS.at(-1)!.title);
+  });
+});
+
+test.describe('Arunodaya: the house you can walk through', () => {
+  test('home shows it as the latest project and links straight into the house', async ({ page }) => {
+    expect(PROJECTS.filter((p) => p.latest).length, 'exactly one project is the latest').toBe(1);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.hero-feature')).toHaveAttribute('href', './work/arunodaya/');
+    await expect(page.locator('.hero-feature')).toContainText('Arunodaya Residence');
+    await expect(page.locator('.pgv-card[data-slug="arunodaya"] .pgv-demo')).toHaveAttribute('href', './house/');
+    await page.goto('/work/arunodaya/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.cs-hero .cta')).toHaveText('Walk through the house');
+    await expect(page.locator('.cs-hero .cta')).toHaveAttribute('href', '../../house/');
+  });
+
+  test('the walk-through is complete: every file it needs is served, and nothing loads from another site', async ({ request }) => {
+    const html = await (await request.get('/house/')).text();
+    expect(html).toContain('<a class="home" href="../">');
+    const loaded = [...html.matchAll(/<(?:script|link)\b[^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('rel="canonical"') && !t.includes('rel="icon"'));
+    for (const tag of loaded) expect(tag).not.toMatch(/(?:src|href)="(?:https?:)?\/\//);
+    for (const file of ['house.js', 'anek-latin.woff2', 'share.jpg']) expect((await request.get(`/house/${file}`)).headers()['content-type'], file).not.toContain('text/html');
+    // scene.json lists the size of every file it was built with; its own size changes when notes are reworded.
+    const { bytes } = (await (await request.get('/house/scene.json')).json()) as { bytes: Record<string, number> };
+    const files = Object.entries(bytes).filter(([f]) => f !== 'scene.json');
+    expect(files.length).toBeGreaterThan(30);
+    for (const [file, size] of files) expect((await (await request.get(`/house/${file}`)).body()).length, file).toBe(size);
+  });
+
+  test('the house opens, lets you in and says where you are', async ({ page }) => {
+    test.setTimeout(240_000); // without a graphics card the first picture takes a while
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.setViewportSize({ width: 640, height: 360 });
+    await page.goto('/house/?q=low');
+    await expect(page.locator('body')).toHaveAttribute('data-ui', 'start', { timeout: 180_000 });
+    await expect(page.locator('a.home')).toBeVisible();
+    await page.locator('#walkin').click();
+    await expect(page.locator('body')).toHaveAttribute('data-ui', 'walk', { timeout: 60_000 });
+    await expect(page.locator('#where')).toHaveText('Outside, east road', { timeout: 60_000 });
+    expect(errors).toEqual([]);
+  });
+
+  test('the film plays while in view and its button stops it', async ({ page }) => {
+    await page.goto('/work/arunodaya/', { waitUntil: 'networkidle' });
+    const button = page.locator('.cs-film-btn');
+    const paused = () => page.locator('.cs-cover video').evaluate((v: HTMLVideoElement) => v.paused);
+    await page.locator('.cs-cover').scrollIntoViewIfNeeded();
+    await expect(button).toHaveText('Pause film');
+    expect(await paused()).toBe(false);
+    await button.click();
+    await expect(button).toHaveText('Play film');
+    expect(await paused()).toBe(true);
+    // The visitor's choice holds after scrolling away and back.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await page.locator('.cs-cover').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    expect(await paused()).toBe(true);
+  });
+
+  test('with reduced motion the film waits for the visitor', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/work/arunodaya/', { waitUntil: 'networkidle' });
+    await page.locator('.cs-cover').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    expect(await page.locator('.cs-cover video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await page.locator('.cs-film-btn').click();
+    await expect(page.locator('.cs-film-btn')).toHaveText('Pause film');
   });
 });
 
@@ -293,6 +372,10 @@ test.describe('Byte companion (chat)', () => {
     const project = await askByte(page, 'tell me about cipherguard');
     await expect(project).toContainText('IPsec');
     await expect(project.locator('a', { hasText: 'Open CipherGuard' })).toHaveAttribute('href', /work\/cipherguard\/$/);
+
+    const house = await askByte(page, 'can I see the house?');
+    await expect(house).toContainText('Arunodaya Residence');
+    await expect(house.locator('a', { hasText: 'Walk through the house' })).toHaveAttribute('href', /house\/$/);
 
     await expect(await askByte(page, 'Does he use React?')).toContainText('Yes, he works with React');
     await expect(await askByte(page, 'how do I hire him')).toContainText('taking new projects');

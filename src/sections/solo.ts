@@ -53,7 +53,8 @@ export function initSoloMode(): boolean {
         ${pub(project.result) ? `<div><h2 class="mono">Result</h2><p>${pub(project.result)}</p></div>` : ''}
       </div>
       <footer class="solo-foot">
-        <a class="cta" href="${rel(`work/${project.slug}/`)}">Open full case study</a>
+        ${project.demo ? `<a class="cta" href="${rel(project.demo.path)}">${project.demo.label}</a>` : ''}
+        <a class="${project.demo ? 'cta-ghost' : 'cta'}" href="${rel(`work/${project.slug}/`)}">Open full case study</a>
         <a class="link" href="${rel('')}">View full portfolio</a>
       </footer>
     </article>`;

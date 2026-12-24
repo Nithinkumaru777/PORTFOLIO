@@ -56,6 +56,12 @@ function buildItems(): PaletteItem[] {
     { id: 'PAGE', title: 'Now — what I am working on', group: 'Page', keywords: 'now current month status', run: () => { location.href = rel('now/'); } },
   ];
 
+  const demos: PaletteItem[] = PROJECTS.flatMap((p) =>
+    p.demo
+      ? [{ id: 'TRY', title: `${p.demo.label} — ${p.title}`, group: 'Page', keywords: `3d walk rooms demo try ${p.slug} ${p.tagline}`, run: () => { location.href = rel(p.demo!.path); } }]
+      : []
+  );
+
   const projects: PaletteItem[] = PROJECTS.map((p) => ({
     id: p.id,
     title: p.title,
@@ -115,7 +121,7 @@ function buildItems(): PaletteItem[] {
     })),
   ];
 
-  return [...sections, ...projects, ...actions];
+  return [...sections, ...demos, ...projects, ...actions];
 }
 
 let dialog: HTMLDialogElement;

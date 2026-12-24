@@ -11,6 +11,7 @@ import { initSkills } from './sections/skills';
 import { initTestimonials } from './sections/testimonials';
 import { initContact } from './sections/contact';
 import { initFooter } from './sections/footer';
+import { initFilm } from './sections/film';
 import { initBuddy } from './shell/buddy';
 import { initSky } from './shell/sky';
 import { initScrollByte } from './shell/scroll-byte';
@@ -82,6 +83,7 @@ if (!initSoloMode()) {
       });
     });
   } else {
+    if (page === 'case-study') initFilm();
     initFooter();
   }
 }

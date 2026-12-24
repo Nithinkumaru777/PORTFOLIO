@@ -35,7 +35,7 @@ export const HERO = {
   secondaryCta: { label: 'Start a project', href: '#contact' },
 } as const;
 
-export type PlanetKind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon';
+export type PlanetKind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'io';
 
 export interface Project {
   id: string;
@@ -47,7 +47,10 @@ export interface Project {
   year: string;
   status: string;
   stack: string[];
-  span?: 7 | 5 | 6 | 4;
+  /** Columns out of 12 on a wide screen. 12 = a full row, picture beside the text. */
+  span?: 12 | 7 | 5 | 6 | 4;
+  /** Shown as "Latest" beside the hero. Keep it on one project: the newest. */
+  latest?: boolean;
   /** false = the visual is a labelled stand-in ("Preview coming"). */
   hasRealPreview: boolean;
   /** The project's own colours, used for its case-study hero and image backgrounds. */
@@ -61,8 +64,12 @@ export interface Project {
   screens: { src: string; caption: string; mobile?: boolean }[];
   /** Where the visuals came from, shown under the key screens. */
   source: string;
+  /** A silent film that takes the place of the still cover on the case study. */
+  film?: { poster: string; mp4: string; webm: string };
   repoUrl?: string;
   liveUrl?: string;
+  /** Something to try on this site itself; `path` is relative to the site root. */
+  demo?: { path: string; label: string };
   summary: string;
   problem: string;
   myRole: string;
@@ -139,6 +146,50 @@ export const PROJECTS: Project[] = [
     ],
     result: 'TODO: add trip volume or fleet numbers once Zygo Cabs approves them.',
     quip: 'Three apps, one trip. I tried to ride all three at once. My wheels are imaginary.',
+  },
+  {
+    id: 'WORK-10',
+    slug: 'arunodaya',
+    title: 'Arunodaya Residence',
+    tagline: 'A 20×30 ft Vastu house you can walk through in the browser, from the front gate to the roof terrace.',
+    category: 'Personal',
+    role: 'House plans and 3D walk-through',
+    year: '2026',
+    status: 'Live walk-through',
+    stack: ['Three.js', 'WebGL', 'Baked lighting', '3D walk-through', 'Floor plans'],
+    span: 12,
+    latest: true,
+    hasRealPreview: true,
+    accent: { bg: '#2a1b14', fg: '#f0b45c' },
+    planet: 'io',
+    poster: 'video/arunodaya.jpg',
+    videoMp4: 'video/arunodaya.mp4',
+    videoWebm: 'video/arunodaya.webm',
+    film: { poster: 'video/arunodaya-film.jpg', mp4: 'video/arunodaya-film.mp4', webm: 'video/arunodaya-film.webm' },
+    screens: shots('arunodaya', [
+      'The front at dusk: arches, wooden slats and the folding gate',
+      'The hall. The TV shows the gate camera, the small plan shows where you stand',
+      'The kitchen, in the south-east fire corner',
+      'The pooja room with the diyas lit',
+      'Morning sun through the curtains of the 3rd floor bedroom',
+      'The balcony swing in the evening',
+      'The roof terrace at night',
+      'The 1st floor, with the floors above lifted away',
+    ]),
+    source: 'Captured from the walk-through itself, running in the browser.',
+    demo: { path: 'house/', label: 'Walk through the house' },
+    summary: 'A five-floor house on a 20×30 ft, east-facing site, built from its floor plans as a 3D model you can walk through in the browser. Open the gate, climb the stairs, ride the lift, switch the lights on.',
+    problem: 'A floor plan does not show how a house will feel. From paper you cannot tell where the light falls, whether a passage is too tight or how much headroom is left on the stairs.',
+    myRole: 'I planned the house: the Vastu layout, the floor plans for all five floors and the look of the front. Then I directed the 3D build, room by room.',
+    built: [
+      'Every floor from the plans: parking and cow shelter, hall, kitchen, pooja room, three bedrooms, gym and a roof terrace.',
+      'More than 120 things to use: doors, lights, fans, taps, the TV, the gas stove, the balcony swing and a working glass lift.',
+      'Day, evening and night. Switch the lamps off and only daylight or moonlight is left.',
+      'A whole-house view that lifts the floors apart, with the size of each room and the Vastu reason for its place.',
+      'Keyboard and mouse on a computer, thumbs on a phone. Nothing to install.',
+    ],
+    result: 'Walking through it showed two things the drawings had hidden: one flight of stairs leaves only 5 to 5.5 ft of headroom, and walls around the lift would leave a 1.5 ft passage on the 1st floor. Both are far cheaper to fix on a screen than in concrete.',
+    quip: 'There is a glass lift inside. I rode it eleven times. For testing.',
   },
   {
     id: 'WORK-03',
@@ -492,6 +543,7 @@ export const BUDDY = {
     'Tip: hover a project card to watch the real thing move.',
     'Tip: press Ctrl K (⌘K on Mac) to jump anywhere.',
     'Tip: the 3D view uses real planet maps. Every planet is a project.',
+    'Tip: one of these projects is a whole house. Walk in and try the lift.',
     'Tip: I star in a game at /play. I am the hero. Obviously.',
   ],
   chat: {

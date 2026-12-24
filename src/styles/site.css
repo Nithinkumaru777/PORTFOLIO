@@ -695,6 +695,16 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
   .pgv-card[data-span='6'] { grid-column: span 6; }
   .pgv-card[data-span='4'] { grid-column: span 4; }
 }
+/* A full row: the picture on the left, the words beside it. */
+@media (min-width: 720px) {
+  .pgv-card[data-span='12'] { grid-column: span 12; }
+  .pgv-card[data-span='12'] .pgv-link { flex-direction: row; }
+  .pgv-card[data-span='12'] .pgv-media { flex: 0 0 60%; border-bottom: 0; border-right: 1px solid var(--rule); }
+  .pgv-card[data-span='12'] .pgv-body { justify-content: center; gap: 12px; padding: clamp(18px, 2.8vw, 44px); }
+  .pgv-card[data-span='12'] .pgv-title { font-size: clamp(24px, 3vw, 42px); line-height: 1.05; }
+  .pgv-card[data-span='12'] .pgv-tagline { font-size: clamp(14px, 1.3vw, 18px); max-width: 38ch; }
+  .pgv-card[data-span='12'] .pgv-chips { margin-top: 0; }
+}
 .pgv-head {
   display: flex;
   align-items: baseline;
@@ -798,6 +808,8 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
 }
 .pgv-foot a { text-decoration: none; }
 .pgv-foot a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.pgv-foot { flex-wrap: wrap; gap: 6px 20px; }
+.pgv-foot .pgv-demo { color: var(--accent-ink); }
 
 /* ───────── 3. Services + Category L Line Icons ───────── */
 .svc-grid {
@@ -1244,6 +1256,32 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
 }
 .cs-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cs-cover { background: var(--pj-bg, var(--paper-3)); }
+/* A film instead of the still cover: shown whole, with its own play and pause button. */
+.cs-cover.is-film { position: relative; max-height: none; }
+.cs-cover.is-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--t-ui) var(--ease-out);
+}
+.cs-cover.is-film.is-playing video { opacity: 1; }
+.cs-film-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  font: 500 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.cs-film-btn:hover { border-color: var(--accent); }
 
 .cs-story {
   display: grid;
@@ -1988,15 +2026,17 @@ dialog { color: var(--ink); }
     right: 10px;
     bottom: auto;
     width: auto;
-    max-height: 150px;
   }
+  /* The row of project buttons keeps its height; the mouse hint makes room for it on a phone. */
   .uni-list {
+    flex: none;
     flex-direction: row;
     overflow-x: auto;
     overflow-y: hidden;
   }
   .uni-list button {
     white-space: nowrap;
+    flex: none;
   }
   .uni-brief {
     left: 10px;
@@ -2005,6 +2045,10 @@ dialog { color: var(--ink); }
     width: auto;
     padding: 14px;
   }
+}
+
+@media (max-width: 600px) {
+  .uni-controls-hint { display: none; }
 }
 
 /* ───────── Animated sky (behind every page) ───────── */

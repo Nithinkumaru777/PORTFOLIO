@@ -1,6 +1,8 @@
 // Converts Solar System Scope 2K maps (CC BY 4.0, https://www.solarsystemscope.com/textures/)
 // into WebP at 2K (desktop) and 1K (mobile): public/textures/{2k,1k}/<name>.webp
 // Usage: node scripts/make-textures.mjs <folder with downloaded 2k_*.jpg/png/tif>
+//        node scripts/make-textures.mjs --io <Jupiter - Io (A).jpg>
+// Io comes from NASA 3D Resources ("Images and Textures/Jupiter - Io (A)", free of copyright, NASA/JPL-Caltech).
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
@@ -8,6 +10,37 @@ import sharp from 'sharp';
 const src = process.argv[2];
 if (!src) throw new Error('Pass the folder containing the downloaded 2k_* maps');
 const OUT = resolve(import.meta.dirname, '../public/textures');
+
+/** The spacecraft never photographed Io's poles, so NASA's map is black there. Carry the nearest real colours up to the pole. */
+async function makeIo(file) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const dark = (x, y) => { const i = (y * w + x) * 3; return data[i] + data[i + 1] + data[i + 2] < 60; };
+  for (const dir of [1, -1]) {
+    const row = (d) => (dir === 1 ? d : h - 1 - d);
+    // How deep the black reaches in each column (nothing real is this dark within 60 rows of a pole).
+    const edge = Array.from({ length: w }, (_, x) => { let d = 60; while (d > 0 && !dark(x, row(d - 1))) d--; while (d >= 60 && d < h / 3 && dark(x, row(d))) d++; return d ? d + 4 : 0; });
+    const deepest = Math.max(...edge);
+    const ring = edge.map((d, x) => { const i = (row(d) * w + x) * 3; return [data[i], data[i + 1], data[i + 2]]; });
+    for (let d = deepest; d >= 0; d--) for (let x = 0; x < w; x++) {
+      if (d >= edge[x]) continue;
+      // The closer to the pole, the wider the average: columns meet there.
+      const r = Math.min(w / 2, 6 + (edge[x] - d) * 9), n = 24, sum = [0, 0, 0];
+      for (let k = -n; k <= n; k++) { const c = ring[(Math.round(x + (k / n) * r) + w * 2) % w]; for (let j = 0; j < 3; j++) sum[j] += c[j]; }
+      for (let j = 0; j < 3; j++) data[(row(d) * w + x) * 3 + j] = sum[j] / (2 * n + 1);
+    }
+  }
+  for (const [size, width] of [['2k', w], ['1k', 1024]]) {
+    mkdirSync(resolve(OUT, size), { recursive: true });
+    await sharp(data, { raw: { width: w, height: h, channels: 3 } }).resize({ width, height: width / 2, fit: 'fill' }).webp({ quality: 80 }).toFile(resolve(OUT, size, 'io.webp'));
+  }
+  console.log('io written to', OUT);
+}
+if (src === '--io') {
+  await makeIo(process.argv[3]);
+  process.exit(0);
+}
+
 const MAPS = {
   sun: '2k_sun.jpg', mercury: '2k_mercury.jpg', venus: '2k_venus_atmosphere.jpg',
   earth: '2k_earth_daymap.jpg', earth_night: '2k_earth_nightmap.jpg', earth_clouds: '2k_earth_clouds.jpg',

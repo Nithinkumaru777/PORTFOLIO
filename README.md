@@ -4,6 +4,7 @@ Personal portfolio website for **Nithin Kumar U** (college student and freelance
 
 - **Live URL (GitHub Pages):** https://nithinkumaru777.github.io/PORTFOLIO/
 - **Play BYTE: ONE SHOT directly:** https://nithinkumaru777.github.io/PORTFOLIO/play/ (or `/?play`)
+- **Walk through the Arunodaya house directly:** https://nithinkumaru777.github.io/PORTFOLIO/house/
 - **Repository:** https://github.com/Nithinkumaru777/PORTFOLIO
 
 ---
@@ -14,7 +15,7 @@ Requires Node 20+ (tested on Node 24).
 
 ```bash
 npm install
-npm run gen:pages    # generates index.html, 9 case studies, /play, /now, 404, sitemap.xml, robots.txt
+npm run gen:pages    # generates index.html, 10 case studies, /play, /now, 404, sitemap.xml, robots.txt
 npm run dev          # http://localhost:5173
 npm run build        # production multi-page build in dist/
 npm run preview      # serve dist/ at http://127.0.0.1:4173
@@ -34,10 +35,21 @@ All copy, links, contact config, projects, "Things I make for fun", services, pr
    - Update `SITE` for email, WhatsApp URL, Formspree/Web3Forms `contactEndpoint`, and `motionIndexUrl`.
    - Add a new entry to `PROJECTS` (with unique `slug`, `id`, `title`, `tagline`, `stack`, `chapters`, etc.).
 2. (Optional) Add `public/video/<slug>.jpg` plus `<slug>.mp4` / `<slug>.webm` hover preview clips (or run `npm run gen:previews`).
+   Optional fields: `latest: true` puts a project beside the hero (one project only), `span: 12` gives it a full row, `demo` adds a button to something on this site, `film` replaces the still cover of its case study.
 3. Regenerate static HTML pages and rebuild:
    ```bash
    npm run gen:pages && npm run build
    ```
+
+---
+
+## The walk-through house (`/house/`)
+
+`public/house/` is a finished build: a 3D walk-through of Arunodaya Residence with its own page, script and data files (about 55 MB). Vite copies it as it is. A visitor loads about 45 MB on a computer and 29 MB on a phone, and only after opening it; the home page and the case study load none of it.
+
+- **Bring in a new build:** `node scripts/import-house.mjs <folder with the built walk-through>`. It adds this site's share details, the typeface and the way back to the portfolio.
+- **Pictures and film:** `public/video/arunodaya*` and `public/shots/arunodaya-*`, taken from the walk-through itself. The card poster and hover clip are composed with `node scripts/capture-projects.mjs compose arunodaya`.
+- **Objects and textures** in it are openly licensed. The credits are on the page, under Settings.
 
 ---
 

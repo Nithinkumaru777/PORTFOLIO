@@ -156,6 +156,7 @@ function projectCard(p) {
         </a>
         <div class="pgv-foot">
           <a href="./work/${esc(p.slug)}/">Read the case study →</a>
+          ${p.demo ? `<a class="pgv-demo" href="./${esc(p.demo.path)}">${esc(p.demo.label)} →</a>` : ''}
         </div>
       </article>`;
 }
@@ -186,7 +187,7 @@ function buildHomeHtml() {
     sameAs: [SITE.githubUrl],
   });
 
-  const featured = PROJECTS.find((p) => p.hasRealPreview) ?? PROJECTS[0];
+  const featured = PROJECTS.find((p) => p.latest) ?? PROJECTS.find((p) => p.hasRealPreview) ?? PROJECTS[0];
 
   const servicesHtml = SERVICES.map(
     (s) => `
@@ -477,12 +478,24 @@ function buildCaseStudyHtml(project, index) {
   const base = '../../';
 
   const links = [];
+  if (project.demo) links.push(`<a class="cta" href="${base}${esc(project.demo.path)}">${esc(project.demo.label)}</a>`);
   if (!isTodo(project.liveUrl)) {
     links.push(`<a class="cta" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit the live site</a>`);
   }
   if (!isTodo(project.repoUrl)) {
     links.push(`<a class="cta-ghost" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">View the code</a>`);
   }
+
+  // A film replaces the still cover; src/sections/film.ts plays it while it is in view.
+  const cover = project.film
+    ? `<figure class="cs-cover xd-cover is-film" data-uses="ANIM-134" style="--pj-bg:${esc(project.accent.bg)}">
+          <img src="${base}${esc(project.film.poster)}" alt="${esc(project.title)}: ${esc(project.tagline)}" width="1280" height="720" fetchpriority="high">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="${base}${esc(project.film.webm)}" type="video/webm"><source src="${base}${esc(project.film.mp4)}" type="video/mp4"></video>
+          <button type="button" class="cs-film-btn">Play film</button>
+        </figure>`
+    : `<figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:${esc(project.accent.bg)}">
+          <img src="${base}${esc(project.poster)}" alt="${esc(project.title)} cover" width="800" height="500" fetchpriority="high">
+        </figure>`;
 
   const built = project.built.map(pub).filter(Boolean);
   const story = [
@@ -511,7 +524,7 @@ function buildCaseStudyHtml(project, index) {
     base,
     page: 'case-study',
     ogImage: `img/og/${project.slug}.jpg`,
-    preloadImg: `${base}${project.poster}`,
+    preloadImg: `${base}${project.film?.poster ?? project.poster}`,
   })}
 <body id="top">
   <a class="skip" href="#main">Skip to case study</a>
@@ -529,9 +542,7 @@ function buildCaseStudyHtml(project, index) {
         <h1 class="xd-title">${esc(project.title)}</h1>
         <p class="cs-summary">${esc(project.summary)}</p>
         ${links.length ? `<div class="hero-cta" style="margin-top:4px">${links.join('')}</div>` : ''}
-        <figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:${esc(project.accent.bg)}">
-          <img src="${base}${esc(project.poster)}" alt="${esc(project.title)} cover" width="800" height="500" fetchpriority="high">
-        </figure>
+        ${cover}
       </div>
     </header>
 
@@ -644,7 +655,7 @@ function buildUniverseHtml() {
       </div>
       <div class="uni-list"></div>
       <p class="mono uni-controls-hint">Drag to look around · scroll to zoom · click a planet</p>
-      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0</p>
+      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0. Io: NASA/JPL-Caltech</p>
     </aside>
 
     <section class="uni-brief" aria-label="Selected project">
@@ -671,8 +682,8 @@ function buildProgressionHtml() {
       num: '01',
       title: 'Websites & Interactive UI',
       stack: ['TypeScript', 'Vite', 'Astro', 'GSAP', 'Lenis', 'Three.js', 'Shadow DOM'],
-      projects: ['cabmitra', 'motion-index', 'byte'],
-      note: 'Production booking sites, editorial portfolios, 254-specimen motion systems, and WebGL experiences.',
+      projects: ['cabmitra', 'arunodaya', 'motion-index', 'byte'],
+      note: 'Production booking sites, a house you can walk through in 3D, 254-specimen motion systems, and WebGL experiences.',
     },
     {
       num: '02',
@@ -818,6 +829,7 @@ const urls = [
   `${SITE.url}/play/`,
   `${SITE.url}/now/`,
   ...PROJECTS.map((p) => `${SITE.url}/work/${p.slug}/`),
+  ...PROJECTS.filter((p) => p.demo).map((p) => `${SITE.url}/${p.demo.path}`),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

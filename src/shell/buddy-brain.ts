@@ -25,6 +25,7 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 const ALIASES: Record<string, string[]> = {
   cabmitra: ['cabmitra', 'cab mitra', 'driver mitra', 'taxi website', 'taxi site'],
   'zygo-cabs': ['zygo'],
+  arunodaya: ['arunodaya', 'house', '3d house', 'vastu', 'duplex', 'floor plan', 'floor plans', 'walk through', 'walkthrough'],
   'bluebirds-holidays': ['bluebirds', 'bluebird', 'travel agency', 'ad film', 'ad films', 'reel', 'reels'],
   saakh: ['saakh', 'loan', 'credit risk'],
   'meeting-action-log': ['meeting action', 'meeting log', 'action log', 'meetings'],
@@ -64,7 +65,7 @@ function projectReply(p: Project): Reply {
   const result = pub(p.result);
   return {
     text: `${p.title} (${p.category.toLowerCase()}, ${p.year}): ${p.summary}${built.length ? ` He built: ${built.join(' ')}` : ''}${result ? ` Result: ${result}` : ''} ${p.quip}`,
-    links: [caseLink(p), ...(p.liveUrl && pub(p.liveUrl) ? [{ label: 'Live site', href: p.liveUrl }] : [])],
+    links: [...(p.demo ? [{ label: p.demo.label, href: p.demo.path }] : []), caseLink(p), ...(p.liveUrl && pub(p.liveUrl) ? [{ label: 'Live site', href: p.liveUrl }] : [])],
     chips: ['Show me his projects', 'How do I hire him?'],
   };
 }
