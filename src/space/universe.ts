@@ -5,17 +5,17 @@ import { rel } from '../lib/paths';
 /**
  * Interactive 3D Universe (/universe/): every project is a real-textured planet orbiting the sun.
  * Lit by the sun alone, so each planet has a day side and a night side.
- * Planet maps: Solar System Scope (CC BY 4.0); Io: NASA/JPL-Caltech. Converted by scripts/make-textures.mjs.
+ * Planet maps: Solar System Scope (CC BY 4.0); Io and Europa: NASA/JPL-Caltech. Converted by scripts/make-textures.mjs.
  */
 
 /** Radius per planet kind, scaled so the whole system fits one view (not true to scale). */
 const SIZE: Record<PlanetKind, number> = {
   mercury: 0.55, venus: 0.8, earth: 0.85, mars: 0.65, jupiter: 1.5,
-  saturn: 1.25, uranus: 1.05, neptune: 1.0, moon: 0.45, io: 0.6,
+  saturn: 1.25, uranus: 1.05, neptune: 1.0, moon: 0.45, io: 0.6, europa: 0.55,
 };
 /** Axial tilt in degrees, so planets do not all spin upright. */
 const TILT: Record<PlanetKind, number> = {
-  mercury: 0, venus: 177, earth: 23.4, mars: 25, jupiter: 3, saturn: 26.7, uranus: 97.8, neptune: 28, moon: 6.7, io: 0,
+  mercury: 0, venus: 177, earth: 23.4, mars: 25, jupiter: 3, saturn: 26.7, uranus: 97.8, neptune: 28, moon: 6.7, io: 0, europa: 0,
 };
 const SATURN_RING = { inner: 1.25, outer: 2.3 }; // × planet radius
 

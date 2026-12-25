@@ -35,7 +35,7 @@ export const HERO = {
   secondaryCta: { label: 'Start a project', href: '#contact' },
 } as const;
 
-export type PlanetKind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'io';
+export type PlanetKind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'io' | 'europa';
 
 export interface Project {
   id: string;
@@ -70,6 +70,8 @@ export interface Project {
   liveUrl?: string;
   /** Something to try on this site itself; `path` is relative to the site root. */
   demo?: { path: string; label: string };
+  /** Another project that belongs with this one, linked from its case study. */
+  related?: { slug: string; label: string };
   summary: string;
   problem: string;
   myRole: string;
@@ -157,8 +159,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     status: 'Live walk-through',
     stack: ['Three.js', 'WebGL', 'Baked lighting', '3D walk-through', 'Floor plans'],
-    span: 12,
-    latest: true,
+    span: 6,
     hasRealPreview: true,
     accent: { bg: '#2a1b14', fg: '#f0b45c' },
     planet: 'io',
@@ -178,6 +179,7 @@ export const PROJECTS: Project[] = [
     ]),
     source: 'Captured from the walk-through itself, running in the browser.',
     demo: { path: 'house/', label: 'Walk through the house' },
+    related: { slug: 'arunodaya-2', label: 'See the 2.0 design' },
     summary: 'A five-floor house on a 20×30 ft, east-facing site, built from its floor plans as a 3D model you can walk through in the browser. Open the gate, climb the stairs, ride the lift, switch the lights on.',
     problem: 'A floor plan does not show how a house will feel. From paper you cannot tell where the light falls, whether a passage is too tight or how much headroom is left on the stairs.',
     myRole: 'I planned the house: the Vastu layout, the floor plans for all five floors and the look of the front. Then I directed the 3D build, room by room.',
@@ -190,6 +192,51 @@ export const PROJECTS: Project[] = [
     ],
     result: 'Walking through it showed two things the drawings had hidden: one flight of stairs leaves only 5 to 5.5 ft of headroom, and walls around the lift would leave a 1.5 ft passage on the 1st floor. Both are far cheaper to fix on a screen than in concrete.',
     quip: 'There is a glass lift inside. I rode it eleven times. For testing.',
+  },
+  {
+    id: 'WORK-11',
+    slug: 'arunodaya-2',
+    title: 'Arunodaya Residence 2.0',
+    tagline: 'The same 20×30 ft plot, planned again: home theatre, open kitchen, gym, and stairs that climb around the pooja room.',
+    category: 'Personal',
+    role: 'House plans and 3D walk-through',
+    year: '2026',
+    status: 'Live walk-through',
+    stack: ['Three.js', 'WebGL', 'Baked lighting', '3D walk-through', 'Floor plans'],
+    span: 6,
+    latest: true,
+    hasRealPreview: true,
+    accent: { bg: '#10262b', fg: '#f3c98b' },
+    planet: 'europa',
+    poster: 'video/arunodaya-2.jpg',
+    videoMp4: 'video/arunodaya-2.mp4',
+    videoWebm: 'video/arunodaya-2.webm',
+    film: { poster: 'video/arunodaya-2-film.jpg', mp4: 'video/arunodaya-2-film.mp4', webm: 'video/arunodaya-2-film.webm' },
+    screens: shots('arunodaya-2', [
+      'The 1st floor with the floors above lifted away: living, dining, kitchen, theatre and pooja',
+      'The stairs climb around the pooja room',
+      'Looking down the open middle of the stairs. Daylight from the roof reaches the pooja',
+      'The home theatre. The lights go down when the film starts',
+      'Living, dining and open kitchen in one space',
+      'The gym, with the balcony swing outside the glass',
+      'The 2nd floor balcony at dusk, behind open arches',
+      'The roof terrace at night',
+    ]),
+    source: 'Captured from the walk-through itself, running in the browser.',
+    demo: { path: 'house-2/', label: 'Walk through Arunodaya 2.0' },
+    related: { slug: 'arunodaya', label: 'See the first design' },
+    summary: 'The second design of the Arunodaya house. The plot and the ground floor stay the same, and the four floors above have new plans. Like the first design, you can walk through it in the browser.',
+    problem: 'One design is hard to judge on its own. With two, a family can compare: which kitchen works better, which stairs are too tight, which floor feels brighter. Floor plans on paper do not answer that.',
+    myRole: 'I drew the new plans for the 1st to 4th floors. Then I directed the 3D build, room by room.',
+    built: [
+      '1st floor: living, dining and open kitchen in one space, with a home theatre behind. Start the film and the lights go down.',
+      'Stairs that climb around a 3 × 3 ft pooja room. The middle stays open up to a glass skylight on the roof, so daylight reaches the shrine.',
+      '2nd and 3rd floors: a master bedroom with a dressing room, a gym across the full width of the house, two bedrooms with their own bathrooms, and open arched balconies.',
+      'Rooftop: an open terrace with sofas, a utility room, the water tank and solar panels.',
+      'About 140 things to use, from the gas stove and the exercise cycle to the lift. Day, evening and night, on a computer or a phone.',
+    ],
+    result: 'Placing the plans on the real plot showed what the drawing had hidden: the sizes written on them add up to more than 30 ft, so the gym comes out about 7 ft wide instead of 11½, and each flight of stairs only about 2 ft wide. That is easy to correct on paper and costly in concrete.',
+    quip: 'It has its own home theatre. I watched the whole film. Twice. For testing.',
   },
   {
     id: 'WORK-03',
@@ -426,7 +473,7 @@ export const SERVICES: ServiceItem[] = [
   { id: 'SVC-03', iconKey: 'sparkles', title: 'AI tools', description: 'Practical AI on your own data: scoring, classification and assistants that explain their answers.', proof: 'Saakh, CipherGuard' },
   { id: 'SVC-04', iconKey: 'phone', title: 'Apps', description: 'Customer and staff apps for Android, the web and Windows desktop that hold up on everyday hardware.', proof: 'Zygo Cabs, Nexus Optimize' },
   { id: 'SVC-05', iconKey: 'video', title: 'Ad films and creatives', description: 'Short commercial films, reels and social creatives cut to stop the scroll and say the offer clearly.', proof: 'Bluebirds Holidays' },
-  { id: 'SVC-06', iconKey: 'house', title: '3D house walk-throughs', description: 'For builders and families: your floor plans as a house you can walk through in the browser before it is built.', proof: 'Arunodaya Residence' },
+  { id: 'SVC-06', iconKey: 'house', title: '3D house walk-throughs', description: 'For builders and families: your floor plans as a house you can walk through in the browser before it is built.', proof: 'Arunodaya Residence, Arunodaya Residence 2.0' },
 ];
 
 export interface ProcessStep {
@@ -544,7 +591,7 @@ export const BUDDY = {
     'Tip: hover a project card to watch the real thing move.',
     'Tip: press Ctrl K (⌘K on Mac) to jump anywhere.',
     'Tip: the 3D view uses real planet maps. Every planet is a project.',
-    'Tip: one of these projects is a whole house. Walk in and try the lift.',
+    'Tip: two of these projects are whole houses. Walk in and try the lift.',
     'Tip: I star in a game at /play. I am the hero. Obviously.',
   ],
   chat: {

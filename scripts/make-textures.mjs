@@ -2,7 +2,8 @@
 // into WebP at 2K (desktop) and 1K (mobile): public/textures/{2k,1k}/<name>.webp
 // Usage: node scripts/make-textures.mjs <folder with downloaded 2k_*.jpg/png/tif>
 //        node scripts/make-textures.mjs --io <Jupiter - Io (A).jpg>
-// Io comes from NASA 3D Resources ("Images and Textures/Jupiter - Io (A)", free of copyright, NASA/JPL-Caltech).
+//        node scripts/make-textures.mjs --europa <Jupiter - Europa.jpg>
+// Io and Europa come from NASA 3D Resources ("Images and Textures/Jupiter - Io (A)" and "Jupiter - Europa", free of copyright, NASA/JPL-Caltech).
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
@@ -36,8 +37,25 @@ async function makeIo(file) {
   }
   console.log('io written to', OUT);
 }
-if (src === '--io') {
-  await makeIo(process.argv[3]);
+/** NASA's map of Europa is grey. Give the ice and the cracks their own colours: cream and rust. */
+async function makeEuropa(file) {
+  const { data, info } = await sharp(file).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const tones = [[0, 52, 30, 22], [80, 116, 74, 52], [150, 186, 150, 118], [205, 226, 210, 186], [255, 250, 246, 238]];
+  const lut = Array.from({ length: 256 }, (_, g) => {
+    const i = tones.findIndex(([at]) => at >= g) || 1, [a, b] = [tones[i - 1], tones[i]], k = (g - a[0]) / (b[0] - a[0]);
+    return [1, 2, 3].map((c) => Math.round(a[c] + (b[c] - a[c]) * k));
+  });
+  const out = Buffer.alloc(info.width * info.height * 3);
+  for (let i = 0; i < info.width * info.height; i++) out.set(lut[data[i * info.channels]], i * 3);
+  for (const [size, width] of [['2k', info.width], ['1k', 1024]]) {
+    mkdirSync(resolve(OUT, size), { recursive: true });
+    await sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } }).resize({ width, height: width / 2, fit: 'fill' }).webp({ quality: 80 }).toFile(resolve(OUT, size, 'europa.webp'));
+  }
+  console.log('europa written to', OUT);
+}
+const moon = { '--io': makeIo, '--europa': makeEuropa }[src];
+if (moon) {
+  await moon(process.argv[3]);
   process.exit(0);
 }
 

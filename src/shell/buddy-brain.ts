@@ -16,7 +16,7 @@ export interface Reply {
 /** Only the text before a TODO marker in content.ts is ever said. */
 const pub = (s: string) => s.split('TODO')[0].trim();
 const hasEmail = !SITE.email.endsWith('@example.com');
-const norm = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9+#.\s]/g, ' ').replace(/\s+/g, ' ')} `;
+const norm = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9+#.\s]|\.(?=\s|$)/g, ' ').replace(/\s+/g, ' ')} `;
 const has = (q: string, words: string[]) => words.some((w) => q.includes(` ${w} `) || (w.includes(' ') && q.includes(w)));
 const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
@@ -25,7 +25,9 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 const ALIASES: Record<string, string[]> = {
   cabmitra: ['cabmitra', 'cab mitra', 'driver mitra', 'taxi website', 'taxi site'],
   'zygo-cabs': ['zygo'],
-  arunodaya: ['arunodaya', 'house', '3d house', 'vastu', 'duplex', 'floor plan', 'floor plans', 'walk through', 'walkthrough'],
+  arunodaya: ['arunodaya', 'first house', 'first design', 'first arunodaya'],
+  // A question about "the house" is answered with the newest design; its reply links to the first one.
+  'arunodaya-2': ['arunodaya 2.0', 'second house', 'second design', 'new house', '2.0', 'home theatre', 'home theater', 'house', 'houses', '3d house', 'vastu', 'duplex', 'floor plan', 'floor plans', 'walk through', 'walkthrough'],
   'bluebirds-holidays': ['bluebirds', 'bluebird', 'travel agency', 'ad film', 'ad films', 'reel', 'reels'],
   saakh: ['saakh', 'loan', 'credit risk'],
   'meeting-action-log': ['meeting action', 'meeting log', 'action log', 'meetings'],
@@ -55,8 +57,16 @@ const TECH = (() => {
   return map;
 })();
 
+/** The longest name found in the question wins, so "Arunodaya Residence 2.0" is not answered with "Arunodaya Residence". */
 function findProject(q: string): Project | undefined {
-  return PROJECTS.find((p) => has(q, [p.title.toLowerCase(), p.slug.replace(/-/g, ' '), ...(ALIASES[p.slug] ?? [])]));
+  let best: Project | undefined;
+  let length = 0;
+  for (const p of PROJECTS) {
+    for (const name of [p.title.toLowerCase(), p.slug.replace(/-/g, ' '), ...(ALIASES[p.slug] ?? [])]) {
+      if (name.length > length && has(q, [name])) [best, length] = [p, name.length];
+    }
+  }
+  return best;
 }
 
 function findTech(q: string): [string, Set<string>] | undefined {
@@ -69,7 +79,12 @@ function projectReply(p: Project): Reply {
   const result = pub(p.result);
   return {
     text: `${p.title} (${p.category.toLowerCase()}, ${p.year}): ${p.summary}${built.length ? ` He built: ${built.join(' ')}` : ''}${result ? ` Result: ${result}` : ''} ${p.quip}`,
-    links: [...demoLink(p), caseLink(p), ...(p.liveUrl && pub(p.liveUrl) ? [{ label: 'Live site', href: p.liveUrl }] : [])],
+    links: [
+      ...demoLink(p),
+      caseLink(p),
+      ...(p.liveUrl && pub(p.liveUrl) ? [{ label: 'Live site', href: p.liveUrl }] : []),
+      ...(p.related ? [{ label: p.related.label, href: `work/${p.related.slug}/` }] : []),
+    ],
     chips: ['Show me his projects', 'How do I hire him?'],
   };
 }
@@ -97,10 +112,10 @@ export function answer(raw: string): Reply {
 
   if (OWN_HOUSE.test(q)) {
     const service = SERVICES.find((s) => s.iconKey === 'house')!;
-    const example = PROJECTS.find((p) => p.title === service.proof)!;
+    const examples = service.proof.split(', ').map((title) => PROJECTS.find((p) => p.title === title)!);
     return {
-      text: `Yes. ${service.description} Try the one he made: ${example.title}.`,
-      links: [...demoLink(example), hireLink],
+      text: `Yes. ${service.description} Try the ones he made: ${list(examples.map((p) => p.title))}.`,
+      links: [...examples.flatMap(demoLink), hireLink],
       chips: ['What does it cost?', 'How does he work?'],
     };
   }

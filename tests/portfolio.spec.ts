@@ -285,65 +285,100 @@ test.describe('Interactive features & Motion Index controls', () => {
   });
 });
 
-test.describe('Arunodaya: the house you can walk through', () => {
-  test('home shows it as the latest project and links straight into the house', async ({ page }) => {
-    expect(PROJECTS.filter((p) => p.latest).length, 'exactly one project is the latest').toBe(1);
+/** The two designs of the house, each with its own walk-through served from this site. */
+const HOUSES = [
+  { slug: 'arunodaya', folder: 'house', label: 'Walk through the house', other: 'arunodaya-2' },
+  { slug: 'arunodaya-2', folder: 'house-2', label: 'Walk through Arunodaya 2.0', other: 'arunodaya' },
+];
+
+test.describe('Arunodaya: the houses you can walk through', () => {
+  test('home shows 2.0 as the latest project, beside the first house, each with its own way in', async ({ page }) => {
+    expect(PROJECTS.filter((p) => p.latest).map((p) => p.slug), 'exactly one project is the latest').toEqual(['arunodaya-2']);
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('.hero-feature')).toHaveAttribute('href', './work/arunodaya/');
-    await expect(page.locator('.hero-feature')).toContainText('Arunodaya Residence');
-    await expect(page.locator('.pgv-card[data-slug="arunodaya"] .pgv-demo')).toHaveAttribute('href', './house/');
-    await page.goto('/work/arunodaya/', { waitUntil: 'networkidle' });
-    await expect(page.locator('.cs-hero .cta')).toHaveText('Walk through the house');
-    await expect(page.locator('.cs-hero .cta')).toHaveAttribute('href', '../../house/');
+    await expect(page.locator('.hero-feature')).toHaveAttribute('href', './work/arunodaya-2/');
+    await expect(page.locator('.hero-feature')).toContainText('Arunodaya Residence 2.0');
+    const boxes = [];
+    for (const h of HOUSES) {
+      const card = page.locator(`.pgv-card[data-slug="${h.slug}"]`);
+      await expect(card.locator('.pgv-demo')).toHaveAttribute('href', `./${h.folder}/`);
+      await expect(card.locator('.pgv-demo')).toContainText(h.label);
+      boxes.push((await card.boundingBox())!);
+    }
+    expect(Math.abs(boxes[0].y - boxes[1].y), 'the two houses are not in one row').toBeLessThan(2);
+    expect(boxes[1].x, '2.0 stands to the right of the first design').toBeGreaterThan(boxes[0].x + boxes[0].width - 2);
   });
 
-  test('the walk-through is complete: every file it needs is served, and nothing loads from another site', async ({ request }) => {
-    const html = await (await request.get('/house/')).text();
-    expect(html).toContain('<a class="home" href="../">');
-    const loaded = [...html.matchAll(/<(?:script|link)\b[^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('rel="canonical"') && !t.includes('rel="icon"'));
-    for (const tag of loaded) expect(tag).not.toMatch(/(?:src|href)="(?:https?:)?\/\//);
-    for (const file of ['house.js', 'anek-latin.woff2', 'share.jpg']) expect((await request.get(`/house/${file}`)).headers()['content-type'], file).not.toContain('text/html');
-    // scene.json lists the size of every file it was built with; its own size changes when notes are reworded.
-    const { bytes } = (await (await request.get('/house/scene.json')).json()) as { bytes: Record<string, number> };
-    const files = Object.entries(bytes).filter(([f]) => f !== 'scene.json');
-    expect(files.length).toBeGreaterThan(30);
-    for (const [file, size] of files) expect((await (await request.get(`/house/${file}`)).body()).length, file).toBe(size);
+  test('each case study opens its own house and leads to the other design', async ({ page }) => {
+    for (const h of HOUSES) {
+      await page.goto(`/work/${h.slug}/`, { waitUntil: 'networkidle' });
+      await expect(page.locator('.cs-hero .cta')).toHaveText(h.label);
+      await expect(page.locator('.cs-hero .cta')).toHaveAttribute('href', `../../${h.folder}/`);
+      await expect(page.locator('.cs-hero .cta-ghost')).toHaveAttribute('href', `../../work/${h.other}/`);
+    }
   });
 
-  test('the house opens, lets you in and says where you are', async ({ page }) => {
-    test.setTimeout(240_000); // without a graphics card the first picture takes a while
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    await page.setViewportSize({ width: 640, height: 360 });
-    await page.goto('/house/?q=low');
-    await expect(page.locator('body')).toHaveAttribute('data-ui', 'start', { timeout: 180_000 });
-    await expect(page.locator('a.home')).toBeVisible();
-    await page.locator('#walkin').click();
-    await expect(page.locator('body')).toHaveAttribute('data-ui', 'walk', { timeout: 60_000 });
-    await expect(page.locator('#where')).toHaveText('Outside, east road', { timeout: 60_000 });
-    expect(errors).toEqual([]);
+  test('the sitemap lists every case study and both houses', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+    for (const p of PROJECTS) expect(xml).toContain(`<loc>${SITE.url}/work/${p.slug}/</loc>`);
+    for (const h of HOUSES) expect(xml).toContain(`<loc>${SITE.url}/${h.folder}/</loc>`);
   });
 
-  test('the film plays while in view and its button stops it', async ({ page }) => {
-    await page.goto('/work/arunodaya/', { waitUntil: 'networkidle' });
-    const button = page.locator('.cs-film-btn');
-    const paused = () => page.locator('.cs-cover video').evaluate((v: HTMLVideoElement) => v.paused);
-    await page.locator('.cs-cover').scrollIntoViewIfNeeded();
-    await expect(button).toHaveText('Pause film');
-    expect(await paused()).toBe(false);
-    await button.click();
-    await expect(button).toHaveText('Play film');
-    expect(await paused()).toBe(true);
-    // The visitor's choice holds after scrolling away and back.
-    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-    await page.locator('.cs-cover').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
-    expect(await paused()).toBe(true);
-  });
+  for (const h of HOUSES) {
+    test(`/${h.folder}/ is complete: every file it needs is served, and nothing loads from another site`, async ({ request }) => {
+      const html = await (await request.get(`/${h.folder}/`)).text();
+      expect(html).toContain('<a class="home" href="../">');
+      expect(html).toContain(`href="../work/${h.slug}/"`);
+      expect(html).toContain(`<link rel="canonical" href="${SITE.url}/${h.folder}/">`);
+      const loaded = [...html.matchAll(/<(?:script|link)\b[^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('rel="canonical"') && !t.includes('rel="icon"'));
+      for (const tag of loaded) expect(tag).not.toMatch(/(?:src|href)="(?:https?:)?\/\//);
+      for (const file of ['house.js', 'anek-latin.woff2', 'share.jpg']) expect((await request.get(`/${h.folder}/${file}`)).headers()['content-type'], file).not.toContain('text/html');
+      // scene.json lists the size of every file it was built with; its own size changes when notes are reworded.
+      const { bytes, rooms } = (await (await request.get(`/${h.folder}/scene.json`)).json()) as { bytes: Record<string, number>; rooms: object[] };
+      const files = Object.entries(bytes).filter(([f]) => f !== 'scene.json');
+      expect(files.length).toBeGreaterThan(30);
+      for (const [file, size] of files) expect((await (await request.get(`/${h.folder}/${file}`)).body()).length, file).toBe(size);
+      // Notes written to the owner of the plans are reworded for visitors.
+      const notes = html.slice(html.indexOf('How this follows'), html.indexOf('Real-world objects'));
+      expect(notes.length).toBeGreaterThan(500);
+      expect(notes).not.toMatch(/\byours?\b/i);
+      for (const r of rooms) expect(JSON.stringify(r)).not.toMatch(/\byours?\b|as you drew/i);
+    });
+
+    test(`/${h.folder}/ opens, lets you in and says where you are`, async ({ page }) => {
+      test.setTimeout(240_000); // without a graphics card the first picture takes a while
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.setViewportSize({ width: 640, height: 360 });
+      await page.goto(`/${h.folder}/?q=low`);
+      await expect(page.locator('body')).toHaveAttribute('data-ui', 'start', { timeout: 180_000 });
+      await expect(page.locator('a.home')).toBeVisible();
+      await page.locator('#walkin').click();
+      await expect(page.locator('body')).toHaveAttribute('data-ui', 'walk', { timeout: 60_000 });
+      await expect(page.locator('#where')).toHaveText('Outside, east road', { timeout: 60_000 });
+      expect(errors).toEqual([]);
+    });
+
+    test(`the film of ${h.slug} plays while in view and its button stops it`, async ({ page }) => {
+      await page.goto(`/work/${h.slug}/`, { waitUntil: 'networkidle' });
+      const button = page.locator('.cs-film-btn');
+      const paused = () => page.locator('.cs-cover video').evaluate((v: HTMLVideoElement) => v.paused);
+      await page.locator('.cs-cover').scrollIntoViewIfNeeded();
+      await expect(button).toHaveText('Pause film');
+      expect(await paused()).toBe(false);
+      await button.click();
+      await expect(button).toHaveText('Play film');
+      expect(await paused()).toBe(true);
+      // The visitor's choice holds after scrolling away and back.
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.locator('.cs-cover').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(400);
+      expect(await paused()).toBe(true);
+    });
+  }
 
   test('with reduced motion the film waits for the visitor', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/work/arunodaya/', { waitUntil: 'networkidle' });
+    await page.goto('/work/arunodaya-2/', { waitUntil: 'networkidle' });
     await page.locator('.cs-cover').scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);
     expect(await page.locator('.cs-cover video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
@@ -390,13 +425,27 @@ test.describe('Byte companion (chat)', () => {
     await expect(project).toContainText('IPsec');
     await expect(project.locator('a', { hasText: 'Open CipherGuard' })).toHaveAttribute('href', /work\/cipherguard\/$/);
 
+    // "The house" is answered with the newest design and a way to the first one.
     const house = await askByte(page, 'can I see the house?');
-    await expect(house).toContainText('Arunodaya Residence');
-    await expect(house.locator('a', { hasText: 'Walk through the house' })).toHaveAttribute('href', /house\/$/);
+    await expect(house).toContainText('Arunodaya Residence 2.0');
+    await expect(house.locator('a', { hasText: 'Walk through Arunodaya 2.0' })).toHaveAttribute('href', /\/house-2\/$/);
+    await expect(house.locator('a', { hasText: 'See the first design' })).toHaveAttribute('href', /work\/arunodaya\/$/);
 
     await expect(await askByte(page, 'Does he use React?')).toContainText('Yes, he works with React');
     await expect(await askByte(page, 'how do I hire him')).toContainText('taking new projects');
     await expect(await askByte(page, 'qwzx plorf')).toContainText('not in my memory');
+  });
+
+  test('the two designs of the house are not mixed up', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.bb-btn').click();
+    await expect(lastReply(page)).toContainText('What would you like to know');
+    for (const q of ['tell me about Arunodaya Residence 2.0', 'what is new in arunodaya 2.0.', 'show me the second house', 'is there a home theatre?']) {
+      await expect((await askByte(page, q)).locator('a', { hasText: 'Open Arunodaya' }), q).toHaveAttribute('href', /work\/arunodaya-2\/$/);
+    }
+    for (const q of ['tell me about the first house', 'show me the first design', 'tell me about Arunodaya Residence']) {
+      await expect((await askByte(page, q)).locator('a', { hasText: 'Open Arunodaya' }), q).toHaveAttribute('href', /work\/arunodaya\/$/);
+    }
   });
 
   test('a price question gets the price answer, even when it names a house or a film', async ({ page }) => {
@@ -418,7 +467,8 @@ test.describe('Byte companion (chat)', () => {
     for (const q of ['can he make a 3D walk-through of my house?', 'can he do this for our new villa', 'can he turn my floor plans into 3d']) {
       const reply = await askByte(page, q);
       await expect(reply, q).toContainText(SERVICES.find((s) => s.iconKey === 'house')!.description);
-      await expect(reply.locator('a', { hasText: 'Walk through the house' }), q).toHaveAttribute('href', /house\/$/);
+      await expect(reply.locator('a', { hasText: 'Walk through Arunodaya 2.0' }), q).toHaveAttribute('href', /\/house-2\/$/);
+      await expect(reply.locator('a', { hasText: 'Walk through the house' }), q).toHaveAttribute('href', /\/house\/$/);
       await expect(reply.locator('a', { hasText: 'Start a project' }), q).toHaveAttribute('href', /#contact$/);
     }
     await expect(await askByte(page, 'can he redo my home page?')).not.toContainText('floor plans');

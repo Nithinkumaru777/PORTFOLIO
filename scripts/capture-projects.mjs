@@ -38,9 +38,10 @@ export const TARGETS = {
   // Static demo mode = analyses pre-computed by the real pipeline; open the IPsec tab.
   cipherguard: { url: 'http://127.0.0.1:8811/', prep: "document.getElementById('tab-ipsec')?.click()", bar: 'CipherGuard · posture dashboard', bg: '#14212b', fg: '#e9edf0' },
   'motion-index': { url: 'http://127.0.0.1:5299/', bar: 'Motion Index · 254 specimens', bg: '#17140f', fg: '#e8481f' },
-  // Not captured live: the walk-through is filmed frame by frame outside this repo, and the raw pictures and film are put
-  // into .capture/arunodaya/ (desktop.png, mobile.png, screen-1..8.png, raw.webm, clip-start.txt) before `compose`.
+  // Not captured live: the walk-throughs are filmed frame by frame outside this repo, and the raw pictures and film are put
+  // into .capture/<slug>/ (desktop.png, mobile.png, screen-1..8.png, raw.webm, clip-start.txt) before `compose`.
   arunodaya: { url: 'http://127.0.0.1:4173/house/', bar: 'nithinkumaru777.github.io/PORTFOLIO/house', bg: '#2a1b14', fg: '#f0b45c' },
+  'arunodaya-2': { url: 'http://127.0.0.1:4173/house-2/', bar: 'nithinkumaru777.github.io/PORTFOLIO/house-2', bg: '#10262b', fg: '#f3c98b' },
   byte: { url: 'https://github.com/Nithinkumaru777', bar: 'github.com/Nithinkumaru777', bg: '#0d1117', fg: '#d29a5a' },
 };
 

@@ -1,7 +1,7 @@
 /**
- * Puts the Arunodaya walk-through (built outside this repo) into public/house/, served at /house/.
+ * Puts a finished Arunodaya walk-through (built outside this repo) into public/, served as /house/ or /house-2/.
  *
- *   node scripts/import-house.mjs <folder with the built walk-through: index.html, house.js, scene.json, …>
+ *   node scripts/import-house.mjs <folder with the built walk-through: index.html, house.js, scene.json, …> [arunodaya | arunodaya-2]
  *
  * The files are copied as they are, apart from two:
  *   index.html  this site's share details, the typeface served from here instead of Google, a way back to the portfolio
@@ -12,10 +12,44 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { resolve } from 'node:path';
 import { PROJECTS, SITE } from '../src/content.ts';
 
-const src = process.argv[2];
+/** Per design: what is reworded in the room notes (scene) and in the page. */
+const HOUSES = {
+  arunodaya: {
+    heading: 'How this follows your plans',
+    scene: [
+      ['with the wash basin outside the door as you drew it.', 'with the wash basin outside the door.'],
+      ['Frangipani and flower planters stand along the front edge.', 'Potted trees and flower planters stand along the front edge.'],
+      ['Lift controls and machinery, as marked on your plan.', 'Lift controls and machinery, as marked on the plan.'],
+      ['The tall block from your façade picture.', 'The tall block from the façade picture.'],
+    ],
+    page: [
+      ['inside the 7.5 × 8 ft space you marked', 'inside the 7.5 × 8 ft space marked on the plan'],
+      ['as the three arched windows in your façade picture', 'as three arched windows, as in the façade picture'],
+    ],
+  },
+  'arunodaya-2': {
+    heading: 'How this follows your new plans',
+    scene: [
+      ['The corner sofa stands against the north wall, as you drew it.', 'The corner sofa stands against the north wall.'],
+      ['Bed against the north wall as you drew it, TV opposite', 'Bed against the north wall, TV opposite'],
+    ],
+    page: [
+      ['follow your four new plans', 'follow four new plans'],
+      ['keep the proportions of your drawings', 'keep the proportions of the drawings'],
+      ['your plans have windows on the south wall', 'the plans have windows on the south wall'],
+      ['Ask your architect to widen them.', 'They need to be widened.'],
+    ],
+  },
+};
+
+const [src, slug = 'arunodaya'] = process.argv.slice(2);
 if (!src || !existsSync(resolve(src, 'house.js'))) throw new Error('Pass the folder of the built walk-through (it holds house.js)');
-const OUT = resolve(import.meta.dirname, '../public/house');
-const project = PROJECTS.find((p) => p.slug === 'arunodaya');
+const house = HOUSES[slug];
+if (!house) throw new Error(`Unknown design "${slug}". Known: ${Object.keys(HOUSES).join(', ')}`);
+const project = PROJECTS.find((p) => p.slug === slug);
+const other = PROJECTS.find((p) => p.slug === project.related.slug);
+const PUBLIC = resolve(import.meta.dirname, '../public');
+const OUT = resolve(PUBLIC, project.demo.path);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 mkdirSync(OUT, { recursive: true });
@@ -23,6 +57,7 @@ mkdirSync(OUT, { recursive: true });
 const OWN = ['anek-latin.woff2', 'anek-latin-OFL.txt', 'share.jpg'];
 for (const f of readdirSync(OUT)) if (!OWN.includes(f)) rmSync(resolve(OUT, f));
 for (const f of readdirSync(src)) if (f !== 'index.html') copyFileSync(resolve(src, f), resolve(OUT, f));
+for (const f of OWN.slice(0, 2)) if (!existsSync(resolve(OUT, f))) copyFileSync(resolve(PUBLIC, 'house', f), resolve(OUT, f));
 
 /** Replaces text that must occur exactly once. */
 const once = (text, from, to) => {
@@ -30,15 +65,15 @@ const once = (text, from, to) => {
   if (n !== 1) throw new Error(`Expected once, found ${n} times: ${from.slice(0, 80)}`);
   return text.replace(from, () => to);
 };
+/** No note may still speak to the owner of the plans. */
+const forVisitors = (text, where) => {
+  const left = text.match(/.{0,40}(?:\byours?\b|as you drew).{0,20}/i);
+  if (left) throw new Error(`A note to the owner is still in ${where}: ${left[0]}`);
+};
 
 let scene = readFileSync(resolve(src, 'scene.json'), 'utf8');
-for (const [from, to] of [
-  ['with the wash basin outside the door as you drew it.', 'with the wash basin outside the door.'],
-  ['Frangipani and flower planters stand along the front edge.', 'Potted trees and flower planters stand along the front edge.'],
-  ['Lift controls and machinery, as marked on your plan.', 'Lift controls and machinery, as marked on the plan.'],
-  ['The tall block from your façade picture.', 'The tall block from the façade picture.'],
-]) scene = once(scene, from, to);
-JSON.parse(scene);
+for (const [from, to] of house.scene) scene = once(scene, from, to);
+forVisitors(JSON.stringify(JSON.parse(scene).rooms), 'scene.json');
 writeFileSync(resolve(OUT, 'scene.json'), scene);
 
 let html = readFileSync(resolve(src, 'index.html'), 'utf8');
@@ -48,7 +83,7 @@ const cut = (re, to) => {
   html = html.replace(re, () => to);
 };
 
-const url = `${SITE.url}/house/`;
+const url = `${SITE.url}/${project.demo.path}`;
 const title = `${project.title}: walk through the house in 3D · ${SITE.author}`;
 const about = `${project.summary}`;
 cut(/<title>.*?<\/title>\n<meta name="claude:search"[^>]*>\n/s, `<title>${esc(title)}</title>
@@ -75,12 +110,11 @@ body[data-ui=walk] .home,body[data-ui=over] .home{display:none}
 `);
 swap('<script src="house.js"></script>', `<a class="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${esc(SITE.author)}</a>
 <script src="house.js"></script>`);
-swap('  <h3>How this follows your plans</h3>', `  <p>A project by <a href="../">${esc(SITE.author)}</a>. <a href="../work/${project.slug}/">Read how it was made</a>.</p>
+swap(`  <h3>${house.heading}</h3>`, `  <p>A project by <a href="../">${esc(SITE.author)}</a>. <a href="../work/${project.slug}/">Read how it was made</a> or <a href="../${other.demo.path}">walk through ${slug === 'arunodaya' ? 'the second design' : 'the first design'}</a>.</p>
   <h3>How this follows the plans</h3>`);
-swap('inside the 7.5 × 8 ft space you marked', 'inside the 7.5 × 8 ft space marked on the plan');
-swap('as the three arched windows in your façade picture', 'as three arched windows, as in the façade picture');
+for (const [from, to] of house.page) swap(from, to);
 swap('Please check before you build', 'To check before building');
 swap('need approval from BBMP or your local authority', 'need approval from the local authority');
-if (/\byour?\b/i.test(html.slice(html.indexOf('How this follows the plans'), html.indexOf('Real-world objects')))) throw new Error('A note to the owner is still in index.html');
+forVisitors(html.slice(html.indexOf('How this follows the plans'), html.indexOf('Real-world objects')), 'index.html');
 writeFileSync(resolve(OUT, 'index.html'), html);
-console.log(`public/house/: ${readdirSync(OUT).length} files`);
+console.log(`public/${project.demo.path}: ${readdirSync(OUT).length} files`);

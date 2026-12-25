@@ -486,6 +486,7 @@ function buildCaseStudyHtml(project, index) {
   if (!isTodo(project.repoUrl)) {
     links.push(`<a class="cta-ghost" href="${esc(project.repoUrl)}" target="_blank" rel="noopener noreferrer">View the code</a>`);
   }
+  if (project.related) links.push(`<a class="cta-ghost" href="${base}work/${esc(project.related.slug)}/">${esc(project.related.label)}</a>`);
 
   // A film replaces the still cover; src/sections/film.ts plays it while it is in view.
   const cover = project.film
@@ -656,7 +657,7 @@ function buildUniverseHtml() {
       </div>
       <div class="uni-list"></div>
       <p class="mono uni-controls-hint">Drag to look around · scroll to zoom · click a planet</p>
-      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0. Io: NASA/JPL-Caltech</p>
+      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0. Io and Europa: NASA/JPL-Caltech</p>
     </aside>
 
     <section class="uni-brief" aria-label="Selected project">
@@ -683,8 +684,8 @@ function buildProgressionHtml() {
       num: '01',
       title: 'Websites & Interactive UI',
       stack: ['TypeScript', 'Vite', 'Astro', 'GSAP', 'Lenis', 'Three.js', 'Shadow DOM'],
-      projects: ['cabmitra', 'arunodaya', 'motion-index', 'byte'],
-      note: 'Production booking sites, a house you can walk through in 3D, 254-specimen motion systems, and WebGL experiences.',
+      projects: ['cabmitra', 'arunodaya', 'arunodaya-2', 'motion-index', 'byte'],
+      note: 'Production booking sites, two houses you can walk through in 3D, 254-specimen motion systems, and WebGL experiences.',
     },
     {
       num: '02',
