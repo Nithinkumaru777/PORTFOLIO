@@ -54,6 +54,7 @@ Two designs of Arunodaya Residence on the same plot. `public/house/` is the firs
 
 Nothing of this loads before a visitor opens a house; the home page and the case studies load none of it.
 
+- **Source code:** [`houses/arunodaya/`](houses/arunodaya/) and [`houses/arunodaya-2/`](houses/arunodaya-2/), each with its own README, `npm start` and `npm test`.
 - **Bring in a new build:** `node scripts/import-house.mjs <folder with the built walk-through> [arunodaya | arunodaya-2]`. It adds this site's share details, the typeface and the way back to the portfolio, and rewords notes that were written to the owner of the plans.
 - **Pictures and film:** `public/video/<slug>*` and `public/shots/<slug>-*`, taken from the walk-throughs themselves. The card poster and hover clip are composed with `node scripts/capture-projects.mjs compose <slug>`.
 - **Objects and textures** in them are openly licensed. The credits are on each page, under Settings.

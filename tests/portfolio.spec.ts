@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { PROJECTS, SERVICES, SITE } from '../src/content.ts';
 
@@ -313,7 +314,9 @@ test.describe('Arunodaya: the houses you can walk through', () => {
       await page.goto(`/work/${h.slug}/`, { waitUntil: 'networkidle' });
       await expect(page.locator('.cs-hero .cta')).toHaveText(h.label);
       await expect(page.locator('.cs-hero .cta')).toHaveAttribute('href', `../../${h.folder}/`);
-      await expect(page.locator('.cs-hero .cta-ghost')).toHaveAttribute('href', `../../work/${h.other}/`);
+      await expect(page.locator('.cs-hero .cta-ghost', { hasText: 'design' })).toHaveAttribute('href', `../../work/${h.other}/`);
+      await expect(page.locator('.cs-hero .cta-ghost', { hasText: 'View the code' })).toHaveAttribute('href', new RegExp(`/houses/${h.slug}$`));
+      expect(existsSync(`houses/${h.slug}/README.md`)).toBe(true);
     }
   });
 

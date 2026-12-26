@@ -1,0 +1,2 @@
+// where a hinged, folding or sliding part is when it is t open (0..1)
+export function pose(d, t) { const x = d.m[12], z = d.m[14]; if (d.kind === 'door') return { px: x, pz: z, rot: d.open * t, tx: 0, tz: 0 }; if (d.kind === 'slide') return { px: x, pz: z, rot: 0, tx: d.by[0] * t, tz: d.by[2] * t }; if (d.kind === 'fold') { const a = 1.42 * t, c = Math.cos(a), s = Math.sin(a), odd = d.k & 1, z0 = z - d.d * d.k * d.w; return { px: x, pz: z, rot: (odd ? 1 : -1) * d.d * a, tx: odd ? -d.w * s : 0, tz: z0 + d.d * d.k * d.w * c - z }; } return null; }
