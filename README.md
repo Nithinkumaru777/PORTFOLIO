@@ -4,6 +4,7 @@ Personal portfolio website for **Nithin Kumar U** (college student and freelance
 
 - **Live URL (GitHub Pages):** https://nithinkumaru777.github.io/PORTFOLIO/
 - **Play BYTE: ONE SHOT directly:** https://nithinkumaru777.github.io/PORTFOLIO/play/ (or `/?play`)
+- **Walk through the Arunodaya house directly:** https://nithinkumaru777.github.io/PORTFOLIO/house/ (first design) and https://nithinkumaru777.github.io/PORTFOLIO/house-2/ (2.0)
 - **Repository:** https://github.com/Nithinkumaru777/PORTFOLIO
 
 ---
@@ -14,7 +15,7 @@ Requires Node 20+ (tested on Node 24).
 
 ```bash
 npm install
-npm run gen:pages    # generates index.html, 9 case studies, /play, /now, 404, sitemap.xml, robots.txt
+npm run gen:pages    # generates index.html, 11 case studies, /play, /now, 404, sitemap.xml, robots.txt
 npm run dev          # http://localhost:5173
 npm run build        # production multi-page build in dist/
 npm run preview      # serve dist/ at http://127.0.0.1:4173
@@ -34,10 +35,52 @@ All copy, links, contact config, projects, "Things I make for fun", services, pr
    - Update `SITE` for email, WhatsApp URL, Formspree/Web3Forms `contactEndpoint`, and `motionIndexUrl`.
    - Add a new entry to `PROJECTS` (with unique `slug`, `id`, `title`, `tagline`, `stack`, `chapters`, etc.).
 2. (Optional) Add `public/video/<slug>.jpg` plus `<slug>.mp4` / `<slug>.webm` hover preview clips (or run `npm run gen:previews`).
+   Optional fields: `latest: true` puts a project beside the hero (one project only), `span: 12` gives it a full row, `demo` adds a button to something on this site, `film` replaces the still cover of its case study, `related` links two projects that belong together.
 3. Regenerate static HTML pages and rebuild:
    ```bash
    npm run gen:pages && npm run build
    ```
+
+---
+
+## The walk-through houses (`/house/` and `/house-2/`)
+
+Two designs of Arunodaya Residence on the same plot. `public/house/` is the first, `public/house-2/` is 2.0. Each is a finished build: a 3D walk-through with its own page, script and data files. Vite copies them as they are.
+
+| Design | Folder | Size | A visitor loads (daytime) |
+|---|---|---|---|
+| Arunodaya Residence | `public/house/` | 55 MB | about 45 MB on a computer, 29 MB on a phone |
+| Arunodaya Residence 2.0 | `public/house-2/` | 60 MB | about 49 MB on a computer, 33 MB on a phone |
+
+Nothing of this loads before a visitor opens a house; the home page and the case studies load none of it.
+
+- **Bring in a new build:** `node scripts/import-house.mjs <folder with the built walk-through> [arunodaya | arunodaya-2]`. It adds this site's share details, the typeface and the way back to the portfolio, and rewords notes that were written to the owner of the plans.
+- **Pictures and film:** `public/video/<slug>*` and `public/shots/<slug>-*`, taken from the walk-throughs themselves. The card poster and hover clip are composed with `node scripts/capture-projects.mjs compose <slug>`.
+- **Objects and textures** in them are openly licensed. The credits are on each page, under Settings.
+
+---
+
+## Audit issues → what changed
+
+Issue numbers refer to [AUDIT.md](AUDIT.md) §3. "Tested" means a check in `tests/portfolio.spec.ts`.
+
+| # | Issue | What changed | Status |
+|---|---|---|---|
+| 1 | 3D showcase was the hero; no name or hire button on a phone's first screen | Text-first hero: name, one-line offer, "See my work" / "Start a project", latest real project beside it. The 3D canvas no longer loads on the home page. | Done, tested at 390px |
+| 2 | Generic poster template everywhere | Real captured UI per project; case studies show the key screens with captions and a source line; per-project OG images (`npm run gen:og`). | Done |
+| 3 | Universe planets look like a diagram | Real planet maps (Solar System Scope, CC BY 4.0, credited on the page), lit only by the sun so each planet has a day and night side; Earth clouds, Saturn's rings, Milky Way sky, axial tilts; selecting a planet glides the camera to its sunlit side. Home hero and top bar link to it ("Explore my work in 3D" / "3D view"). | Done, tested |
+| 4 | Eight controls in the top bar | Top bar is Work · About · Play, Jump to (⌘K), theme, "Start a project". Speed, pause, reduce motion and motion credits are palette commands. | Done, tested |
+| 5 | Contact ~11 screens deep, no About | Timeline and Motion Lab removed; About added; contact is the sixth section, fun projects after it. | Done |
+| 6 | Lab-notebook jargon | Copy rewritten in plain first person in `src/content.ts` and the generator; "View source" buttons removed. | Done |
+| 7 | Cold blue-black dark theme | Override removed; dark theme is the warm DESIGN.md palette; `theme-color` is `#14120e`. | Done |
+| 8 | Placeholder email, WhatsApp and form endpoint | Placeholders are never rendered; with no endpoint the form opens a pre-filled email. Real values still needed in `SITE`. | Partly done, tested |
+| 9 | Broken Motion Index link and `/portfolio` URLs | `SITE.url` uses `/PORTFOLIO`; Motion Index links go to its case study until it is deployed. | Done |
+| 10 | CabMitra promised a dashboard and driver app | Copy claims the website only; the dashboard/app line is a TODO and is not published. | Done |
+| 11 | Rotating word overlap | Rotating word removed. | Done |
+| 12 | `/work/nexus-optimize/` overflowed at 390px | No case study overflows at 390px. | Done, tested |
+| 14 | Slow loads | The home page no longer boots a 3D canvas; case-study screens lazy-load. Not re-measured with Lighthouse. | Not measured |
+
+Text in `src/content.ts` after a `TODO` marker is never published (tested on every case study and solo view).
 
 ---
 
@@ -97,10 +140,12 @@ All **52 captures** (13 pages × 2 themes × 2 viewports: `1440px` and `390px`, 
 
 ## Deploy
 
-- **GitHub Pages (Live):** Published from `gh-pages` branch to https://nithinkumaru777.github.io/PORTFOLIO/.
-- **GitHub Actions workflow:** Saved at `scripts/deploy-workflow.yml` (local OAuth token does not include the `workflow` scope to push `.github/workflows/` directly). To enable auto-deploy on push to `main`:
-  1. Copy `scripts/deploy-workflow.yml` into `.github/workflows/deploy.yml` in the GitHub UI (or after `gh auth refresh -s workflow`).
-  2. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- **Live:** https://nithinkumaru777.github.io/PORTFOLIO/ (GitHub Pages, served from the `gh-pages` branch). Linked from the GitHub profile README.
+- **Publish a new version (current method):** `npm run gen:pages && npm run build`, then replace the contents of the `gh-pages` branch with `dist/` plus an empty `.nojekyll`, commit and push. Pages rebuilds in about a minute.
+- **Auto-deploy on every push to `main` (optional upgrade):** the workflow is ready at `scripts/deploy-workflow.yml`. The local GitHub token lacks the `workflow` scope needed to push it, so:
+  1. Run `gh auth refresh -s workflow` once (opens a browser to approve).
+  2. Copy `scripts/deploy-workflow.yml` to `.github/workflows/deploy.yml`, commit and push.
+  3. In GitHub: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 - **Vercel:** `vercel.json` is configured with `cleanUrls: true` and immutable asset caching; import `Nithinkumaru777/PORTFOLIO` in Vercel for instant deploys.
 
 ---

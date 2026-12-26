@@ -3,22 +3,18 @@ import { motionIndexLink } from './paths';
 
 /**
  * Motion credits ("uses ANIM-xxx") system adapted from Motion Index.
- * - Hovering or focusing any [data-uses] element for 500ms reveals a clickable ink tag
- *   linking to that animation in the Motion Index catalogue.
- * - Turning on "Show motion credits" in the top bar shows all tags at once.
+ * Turning on "Toggle motion credits" in the ⌘K palette pins a tag on every [data-uses] element,
+ * linking to that animation in the Motion Index catalogue. Off by default; there is no hover tag,
+ * because a tag popping up over hovered text read as a glitch.
  */
 export function initMotionCredits() {
   const layer = document.createElement('div');
   layer.className = 'uses-layer';
   document.body.append(layer);
 
-  let hoverTimer = 0;
-  let activeHoverEl: HTMLElement | null = null;
-  let hoverChip: HTMLAnchorElement | null = null;
-
-  const makeChip = (el: HTMLElement, animId: string, pinned: boolean) => {
+  const makeChip = (el: HTMLElement, animId: string) => {
     const a = document.createElement('a');
-    a.className = pinned ? 'uses-chip is-pinned' : 'uses-chip is-hover';
+    a.className = 'uses-chip is-pinned';
     a.href = motionIndexLink(animId);
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -35,69 +31,26 @@ export function initMotionCredits() {
   const renderAll = () => {
     layer.innerHTML = '';
     if (!runtime.credits) return;
-    const nodes = [...document.querySelectorAll<HTMLElement>('[data-uses]')];
     const frag = document.createDocumentFragment();
-    for (const el of nodes) {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-uses]')) {
       const id = el.dataset.uses;
       if (!id) continue;
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) continue;
-      frag.append(makeChip(el, id, true));
+      frag.append(makeChip(el, id));
     }
     layer.append(frag);
   };
 
-  const clearHover = () => {
-    clearTimeout(hoverTimer);
-    activeHoverEl = null;
-    hoverChip?.remove();
-    hoverChip = null;
-  };
-
-  const showHover = (el: HTMLElement) => {
-    if (runtime.credits) return;
-    const id = el.dataset.uses;
-    if (!id) return;
-    if (activeHoverEl === el) return;
-    clearHover();
-    activeHoverEl = el;
-    hoverTimer = window.setTimeout(() => {
-      if (!activeHoverEl || runtime.credits) return;
-      hoverChip = makeChip(activeHoverEl, id, false);
-      layer.append(hoverChip);
-    }, 500);
-  };
-
-  document.addEventListener('pointerover', (e) => {
-    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-uses]');
-    if (target) showHover(target);
-    else if (!(e.target as HTMLElement | null)?.closest('.uses-chip')) clearHover();
-  });
-
-  document.addEventListener('focusin', (e) => {
-    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-uses]');
-    if (target) showHover(target);
-  });
-
-  document.addEventListener('focusout', (e) => {
-    const next = e.relatedTarget as HTMLElement | null;
-    if (!next?.closest('.uses-chip')) clearHover();
-  });
-
   let raf = 0;
-  const reposition = () => {
+  window.addEventListener('resize', () => {
     if (!runtime.credits) return;
     raf ||= requestAnimationFrame(() => {
       raf = 0;
       renderAll();
     });
-  };
-
-  window.addEventListener('resize', reposition, { passive: true });
-  runtime.on('credits', () => {
-    clearHover();
-    renderAll();
-  });
+  }, { passive: true });
+  runtime.on('credits', renderAll);
 
   if (runtime.credits) {
     requestAnimationFrame(renderAll);

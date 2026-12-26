@@ -35,7 +35,10 @@ export function initHero() {
   // Mark pre-painted hero chars as settled after initial CSS rise so hover font-variation feels crisp
   const h1 = hero.querySelector<HTMLElement>('.hns-name');
   if (h1) {
-    window.setTimeout(() => h1.classList.add('is-painted'), 1400);
+    const settle = () => window.setTimeout(() => h1.classList.add('is-painted'), 1400);
+    // While the opening animation plays, the letters are paused behind it; start the clock when it ends.
+    if (document.documentElement.dataset.intro) addEventListener('intro:done', settle, { once: true });
+    else settle();
   }
 
   // ANIM-047: Magnetic pull on hero CTA buttons
