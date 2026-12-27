@@ -3,30 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nexus Optimize &amp; Mod — Case study · Nithin Kumar U</title>
-  <meta name="description" content="A Windows desktop utility for tuning game performance profiles and managing game mods cleanly.">
+  <title>Nexus Optimize &amp; Mod: case study · Nithin Kumar U</title>
+  <meta name="description" content="One Windows app for PC gamers: performance tuning, FPS benchmarks, config snapshots and a mod manager that can find the mod that crashes your game.">
   <meta name="author" content="Nithin Kumar U">
-  <meta name="theme-color" content="#0d0e14">
-  <link rel="canonical" href="https://nithinkumaru777.github.io/portfolio/work/nexus-optimize/">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/work/nexus-optimize/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="../../video/nexus-optimize.jpg" fetchpriority="high">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nexus Optimize &amp; Mod — Case study · Nithin Kumar U">
-  <meta property="og:description" content="A Windows desktop utility for tuning game performance profiles and managing game mods cleanly.">
-  <meta property="og:url" content="https://nithinkumaru777.github.io/portfolio/work/nexus-optimize/">
-  <meta property="og:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta property="og:title" content="Nexus Optimize &amp; Mod: case study · Nithin Kumar U">
+  <meta property="og:description" content="One Windows app for PC gamers: performance tuning, FPS benchmarks, config snapshots and a mod manager that can find the mod that crashes your game.">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/work/nexus-optimize/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/nexus-optimize.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nexus Optimize &amp; Mod — Case study · Nithin Kumar U">
-  <meta name="twitter:description" content="A Windows desktop utility for tuning game performance profiles and managing game mods cleanly.">
-  <meta name="twitter:image" content="https://nithinkumaru777.github.io/portfolio/img/og-home.png">
+  <meta name="twitter:title" content="Nexus Optimize &amp; Mod: case study · Nithin Kumar U">
+  <meta name="twitter:description" content="One Windows app for PC gamers: performance tuning, FPS benchmarks, config snapshots and a mod manager that can find the mod that crashes your game.">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/nexus-optimize.jpg">
   
   <script>
     try {
       var t = localStorage.getItem('nk:theme') || 'dark';
       document.documentElement.dataset.theme = t;
       var m = document.querySelector('meta[name=theme-color]');
-      if (m) m.setAttribute('content', t === 'dark' ? '#0d0e14' : '#f4efe6');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
     } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
   </script>
   <script type="module" src="/src/boot.ts"></script>
 </head>
@@ -39,81 +51,61 @@
       <div class="cs-hero-inner">
         <a class="cs-back mono" href="../../#work">← All work</a>
         <div class="cs-meta mono">
-          <span class="cs-id">WORK-06</span>
-          <span>Personal</span>
+          <span class="cs-id">Personal</span>
           <span>Desktop engineering</span>
           <span>2026</span>
-          <span>Open source</span>
         </div>
         <h1 class="xd-title">Nexus Optimize &amp; Mod</h1>
-        <p class="cs-summary">A Windows desktop utility for tuning game performance profiles and managing game mods cleanly.</p>
-        <div class="hero-cta" style="margin-top:4px"><a class="cta-ghost" href="https://github.com/Nithinkumaru777/NexusOptimize" target="_blank" rel="noopener noreferrer">View GitHub repo</a></div>
-        <figure class="cs-cover xd-cover" data-uses="ANIM-134">
-          <img src="../../video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod cover preview" width="800" height="500" fetchpriority="high">
+        <p class="cs-summary">One Windows app for PC gamers: performance tuning, FPS benchmarks, config snapshots and a mod manager that can find the mod that crashes your game.</p>
+        <div class="hero-cta" style="margin-top:4px"><a class="cta" href="https://github.com/Nithinkumaru777/NexusOptimize/releases/latest" target="_blank" rel="noopener noreferrer">Visit the live site</a><a class="cta-ghost" href="https://github.com/Nithinkumaru777/NexusOptimize" target="_blank" rel="noopener noreferrer">View the code</a></div>
+        <figure class="cs-cover xd-cover" data-uses="ANIM-134" style="--pj-bg:#080a12">
+          <img src="../../video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod cover" width="800" height="500" fetchpriority="high">
         </figure>
       </div>
     </header>
 
     <section class="sec">
       <div class="sec-inner">
-        <div class="css-story" data-uses="ANIM-242">
-          <div class="css-pin">
-            
-      <div class="css-frame is-on">
-        <img src="../../video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod — Problem" width="800" height="500" loading="eager" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod — What I built" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod — Screens &amp; stack" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-      <div class="css-frame">
-        <img src="../../video/nexus-optimize.jpg" alt="Nexus Optimize &amp; Mod — Result" width="800" height="500" loading="lazy" decoding="async">
-      </div>
-            <div class="css-bar">
-              <span class="css-count">1 / 4</span>
-              <span class="css-caption">Fragmented PC tuning</span>
-            </div>
-          </div>
-          <ol class="css-steps">
-      <li class="is-on" data-caption="Fragmented PC tuning">
-        <span class="mono" style="color:var(--accent-ink)">01 · Fragmented PC tuning</span>
-        <h2>Problem</h2>
-        <p>Manual Windows tweaks and loose mod files are tedious to maintain and easy to misconfigure.</p>
-      </li>
-      <li class="" data-caption="Optimizer &amp; mod manager">
-        <span class="mono" style="color:var(--accent-ink)">02 · Optimizer &amp; mod manager</span>
-        <h2>What I built</h2>
-        <p>A unified desktop interface for applying reversible performance profiles and managing mod packages.</p>
-      </li>
-      <li class="" data-caption="Windows desktop workflow">
-        <span class="mono" style="color:var(--accent-ink)">03 · Windows desktop workflow</span>
-        <h2>Screens &amp; stack</h2>
-        <p>Preview coming — TODO: add desktop screenshots of Nexus Optimize &amp; Mod v2.0.</p>
-      </li>
-      <li class="" data-caption="Public v2.0 release">
-        <span class="mono" style="color:var(--accent-ink)">04 · Public v2.0 release</span>
-        <h2>Result</h2>
-        <p>Published at github.com/Nithinkumaru777/NexusOptimize.</p>
-      </li></ol>
+        <div class="cs-story">
+          <div><h2 class="mono">The problem</h2><p>PC tweaks live in scattered .ini files and forum posts, and loose mod folders break after every patch.</p></div>
+          <div><h2 class="mono">My role</h2><p>I designed and built the Electron interface and the Python backend, and shipped the Windows installer.</p></div>
+          <div><h2 class="mono">What I built</h2><ul><li>Benchmark lab using PresentMon frame times, including 1% lows.</li><li>Config time machine: snapshots and one-click rollback of game .ini files.</li><li>Mod bisect: switches halves of your mod list on and off to find the crashing mod.</li><li>Background-app throttling while a game runs, plus rolling save backups.</li></ul></div>
+          <div><h2 class="mono">Result</h2><p>v2.0 released on GitHub with a Windows installer.</p></div>
         </div>
+        <div class="cs-shots">
+          <figure class="cs-shot">
+            <img src="../../shots/nexus-optimize-1.webp" alt="Nexus Optimize &amp; Mod: System Resources: memory, video memory, CPU and the top processes" loading="lazy" decoding="async">
+            <figcaption>System Resources: memory, video memory, CPU and the top processes</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/nexus-optimize-2.webp" alt="Nexus Optimize &amp; Mod: Benchmark Lab: record runs and compare them side by side" loading="lazy" decoding="async">
+            <figcaption>Benchmark Lab: record runs and compare them side by side</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/nexus-optimize-3.webp" alt="Nexus Optimize &amp; Mod: Optimizer: Autopilot, power plan, Process Assassin and manual fixes" loading="lazy" decoding="async">
+            <figcaption>Optimizer: Autopilot, power plan, Process Assassin and manual fixes</figcaption>
+          </figure>
+          <figure class="cs-shot is-mobile">
+            <img src="../../shots/nexus-optimize-mobile.webp" alt="Nexus Optimize &amp; Mod: On a phone" loading="lazy" decoding="async">
+            <figcaption>On a phone</figcaption>
+          </figure></div>
+        <p class="cs-source mono">Captured from the app's real Electron interface running without its Python backend, so gauges and lists show no live data.</p>
 
         <dl class="cs-facts">
           <div><dt class="mono">Role</dt><dd>Desktop engineering</dd></div>
-          <div><dt class="mono">Stack</dt><dd>Windows · Desktop App · System Tuning · Mod Manager</dd></div>
-          <div><dt class="mono">Result</dt><dd>Released v2.0 publicly on GitHub.</dd></div>
-          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=nexus-optimize">Open solo view</a></dd></div>
+          <div><dt class="mono">Stack</dt><dd>Electron · Python · FastAPI · SQLite · PresentMon</dd></div>
+          <div><dt class="mono">Year</dt><dd>2026</dd></div>
+          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=nexus-optimize">One-page view</a></dd></div>
         </dl>
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-inner">
-        <a class="cs-next" href="../../work/cipherguard/">
+        <a class="cs-next" href="../../work/motion-index/">
           <div>
-            <p class="mono" style="color:var(--accent-ink)">Next project · WORK-07</p>
-            <strong>CipherGuard</strong>
+            <p class="mono" style="color:var(--accent-ink)">Next project · Personal</p>
+            <strong>Motion Index</strong>
           </div>
           <span class="mono">Open case study →</span>
         </a>
@@ -124,8 +116,7 @@
   
   <footer class="site-footer" data-uses="ANIM-247">
     <div class="fkn-top">
-      <p class="mono">Vol. 01 · Bengaluru, India · Crafted with Motion Index</p>
-      <button type="button" class="src-btn" data-view-source="footer">View source</button>
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
     </div>
     <div class="fkn-band" aria-hidden="true">
       <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
@@ -136,7 +127,7 @@
         <a href="../../universe/">Universe</a>
         <a href="../../progression/">Progression</a>
         <a href="../../#work">Work</a>
-        <a href="../../#fun">For fun</a>
+        <a href="../../#about">About</a>
         <a href="../../play/">Play</a>
         <a href="../../now/">Now</a>
         <a href="../../#contact">Contact</a>

@@ -48,7 +48,7 @@ export function renderByte(opts: { t: ByteTheme; mood: ByteMood; wave?: boolean;
   const st = `stroke="${ink}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
   const glee = mood === 'excited';
 
-  const feet = `<rect x="-31" y="-11" width="24" height="13" rx="6.5" fill="${t.shade}" ${st}/><rect x="7" y="-11" width="24" height="13" rx="6.5" fill="${t.shade}" ${st}/>`;
+  const feet = `<rect class="${p}-footL" x="-31" y="-11" width="24" height="13" rx="6.5" fill="${t.shade}" ${st}/><rect class="${p}-footR" x="7" y="-11" width="24" height="13" rx="6.5" fill="${t.shade}" ${st}/>`;
   const arm = (side: 'L' | 'R') =>
     `<g class="${p}-arm${side}"><rect x="${side === 'L' ? -69 : 51}" y="-68" width="18" height="34" rx="9" fill="${t.shell}" ${st}/></g>`;
   const body =

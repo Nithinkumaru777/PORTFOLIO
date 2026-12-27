@@ -17,13 +17,16 @@ export function initFooter() {
   let lastX: number | null = null;
   let visible = false;
   let raf = 0;
+  let loop = 0;
+  new ResizeObserver(() => { loop = 0; }).observe(track);
 
   const frame = () => {
     raf = 0;
     if (!visible || runtime.reduced) return;
     raf = requestAnimationFrame(frame);
     if (runtime.paused) return;
-    const loop = track.scrollWidth / 2;
+    // Measured once (and on resize), not every frame: reading scrollWidth right after writing a transform forces a layout.
+    if (!loop) loop = track.scrollWidth / 2;
     if (!loop) return;
     velocity += (CRUISE + push - velocity) * 0.08;
     push *= 0.9;
