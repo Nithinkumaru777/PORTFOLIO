@@ -42,6 +42,9 @@ export const TARGETS = {
   // into .capture/<slug>/ (desktop.png, mobile.png, screen-1..8.png, raw.webm, clip-start.txt) before `compose`.
   arunodaya: { url: 'http://127.0.0.1:4173/house/', bar: 'nithinkumaru777.github.io/PORTFOLIO/house', bg: '#2a1b14', fg: '#f0b45c' },
   'arunodaya-2': { url: 'http://127.0.0.1:4173/house-2/', bar: 'nithinkumaru777.github.io/PORTFOLIO/house-2', bg: '#10262b', fg: '#f3c98b' },
+  // CANDY is a Windows program without a phone version, so its own panel (panel.png, see-through) stands where the phone is.
+  // Filmed outside this repo; desktop.png, panel.png, screen-1..7.png, raw.webm and clip-start.txt are put into .capture/candy/.
+  candy: { url: '', bar: 'CANDY on Windows', bg: '#2a0b17', fg: '#ffb52e', panel: true },
   byte: { url: 'https://github.com/Nithinkumaru777', bar: 'github.com/Nithinkumaru777', bg: '#0d1117', fg: '#d29a5a' },
 };
 
@@ -136,7 +139,7 @@ function frameSvg(t, k, hole) {
     <rect x="${bx + 110 * k}" y="${by + 10 * k}" width="${bw - 220 * k}" height="${bar - 20 * k}" rx="${(bar - 20 * k) / 2}" fill="#2a261f"/>
     <text x="${bx + bw / 2}" y="${by + bar / 2 + 5 * k}" font-family="Consolas, monospace" font-size="${14 * k}" fill="#c2b9a8" text-anchor="middle">${escXml(t.bar)}</text>
   </g>
-  <rect x="${px - bez}" y="${py - bez}" width="${pw + 2 * bez}" height="${ph + 2 * bez}" rx="${r + bez}" fill="#17140f"/>
+  ${t.panel ? '' : `<rect x="${px - bez}" y="${py - bez}" width="${pw + 2 * bez}" height="${ph + 2 * bez}" rx="${r + bez}" fill="#17140f"/>`}
   </svg>`;
 }
 
@@ -144,6 +147,12 @@ async function phoneScreen(dir, k) {
   const pw = Math.round(300 * k), ph = Math.round(650 * k), r = Math.round(46 * k);
   const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}"><rect width="${pw}" height="${ph}" rx="${r}"/></svg>`);
   return sharp(resolve(dir, 'mobile.png')).resize(pw, ph, { fit: 'cover', position: 'top' }).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+}
+
+/** What stands beside the desktop frame: the phone's screen, or the program's own panel. */
+async function beside(dir, t, k) {
+  if (!t.panel) return { input: await phoneScreen(dir, k), left: Math.round(1210 * k), top: Math.round(250 * k) };
+  return { input: await sharp(resolve(dir, 'panel.png')).resize(Math.round(400 * k)).png().toBuffer(), left: Math.round(1170 * k), top: Math.round(196 * k) };
 }
 
 async function compose(slug, t) {
@@ -154,21 +163,21 @@ async function compose(slug, t) {
   const desk = await sharp(resolve(dir, 'desktop.png')).resize(1140, 713).toBuffer();
   // sharp resizes before compositing within one pipeline, so composite first, then resize in a second pass.
   const full = await sharp(Buffer.from(frameSvg(t, k, false)))
-    .composite([{ input: desk, left: 90, top: 164 }, { input: await phoneScreen(dir, k), left: 1210, top: 250 }])
+    .composite([{ input: desk, left: 90, top: 164 }, await beside(dir, t, k)])
     .png().toBuffer();
   await sharp(full).resize(1280, 800).jpeg({ quality: 78, mozjpeg: true }).toFile(resolve(VIDEO, `${slug}.jpg`));
 
   for (const f of readdirSync(dir).filter((x) => x.startsWith('screen-'))) {
     await sharp(resolve(dir, f)).resize(1440).webp({ quality: 74 }).toFile(resolve(SHOTS, `${slug}-${f.match(/\d+/)[0]}.webp`));
   }
-  await sharp(resolve(dir, 'mobile.png')).resize(390).webp({ quality: 74 }).toFile(resolve(SHOTS, `${slug}-mobile.webp`));
+  if (!t.panel) await sharp(resolve(dir, 'mobile.png')).resize(390).webp({ quality: 74 }).toFile(resolve(SHOTS, `${slug}-mobile.webp`));
 
   // Hover clip at 800×500: real scroll recording inside the same frame.
   if (!existsSync(resolve(dir, 'raw.webm'))) return;
   const s = 0.5;
   const framePng = resolve(dir, 'frame-half.png');
   await sharp(Buffer.from(frameSvg(t, s, true)))
-    .composite([{ input: await phoneScreen(dir, s), left: 605, top: 125 }])
+    .composite([await beside(dir, t, s)])
     .png().toFile(framePng);
   const startFile = resolve(dir, 'clip-start.txt');
   if (!existsSync(startFile)) throw new Error(`${slug}: no clip-start.txt; re-run capture first`);

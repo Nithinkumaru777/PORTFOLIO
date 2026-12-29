@@ -1273,9 +1273,10 @@ mi-topbar .tb-cta { height: 36px; padding: 0 16px; font-size: 13.5px; white-spac
   transition: opacity var(--t-ui) var(--ease-out);
 }
 .cs-cover.is-film.is-playing video { opacity: 1; }
+/* On the left: CANDY itself sits in the bottom right corner of its film. */
 .cs-film-btn {
   position: absolute;
-  right: 12px;
+  left: 12px;
   bottom: 12px;
   min-height: 40px;
   padding: 0 14px;

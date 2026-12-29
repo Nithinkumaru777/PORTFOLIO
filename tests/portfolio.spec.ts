@@ -292,12 +292,44 @@ const HOUSES = [
   { slug: 'arunodaya-2', folder: 'house-2', label: 'Walk through Arunodaya 2.0', other: 'arunodaya' },
 ];
 
-test.describe('Arunodaya: the houses you can walk through', () => {
-  test('home shows 2.0 as the latest project, beside the first house, each with its own way in', async ({ page }) => {
-    expect(PROJECTS.filter((p) => p.latest).map((p) => p.slug), 'exactly one project is the latest').toEqual(['arunodaya-2']);
+test.describe('CANDY: the assistant on his PC', () => {
+  test('home shows it as the latest project, on a full row of its own', async ({ page }) => {
+    expect(PROJECTS.filter((p) => p.latest).map((p) => p.slug), 'exactly one project is the latest').toEqual(['candy']);
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.locator('.hero-feature')).toHaveAttribute('href', './work/arunodaya-2/');
-    await expect(page.locator('.hero-feature')).toContainText('Arunodaya Residence 2.0');
+    await expect(page.locator('.hero-feature')).toHaveAttribute('href', './work/candy/');
+    await expect(page.locator('.hero-feature')).toContainText('CANDY');
+    const card = (await page.locator('.pgv-card[data-slug="candy"]').boundingBox())!;
+    const grid = (await page.locator('.pgv-grid').boundingBox())!;
+    expect(card.width, 'the card takes the whole row').toBeGreaterThan(grid.width - 4);
+  });
+
+  test('its case study plays the film and shows every screen', async ({ page }) => {
+    const missing: string[] = [];
+    page.on('response', (r) => { if (r.status() >= 400) missing.push(r.url()); });
+    await page.goto('/work/candy/', { waitUntil: 'networkidle' });
+    await page.locator('.cs-cover').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.locator('.cs-cover video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.3);
+    const shots = page.locator('.cs-shot img');
+    await expect(shots).toHaveCount(7);
+    for (const img of await shots.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth), await img.getAttribute('src') ?? '').toBe(1440);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  test('a link to the code only shows once the repo is public', async ({ page }) => {
+    const project = PROJECTS.find((p) => p.slug === 'candy')!;
+    await page.goto('/work/candy/', { waitUntil: 'networkidle' });
+    const code = page.locator('.cs-hero a', { hasText: 'View the code' });
+    if (project.repoUrl!.startsWith('TODO')) await expect(code).toHaveCount(0);
+    else await expect(code).toHaveAttribute('href', project.repoUrl!);
+  });
+});
+
+test.describe('Arunodaya: the houses you can walk through', () => {
+  test('home shows 2.0 beside the first house, each with its own way in', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
     const boxes = [];
     for (const h of HOUSES) {
       const card = page.locator(`.pgv-card[data-slug="${h.slug}"]`);
@@ -437,6 +469,17 @@ test.describe('Byte companion (chat)', () => {
     await expect(await askByte(page, 'Does he use React?')).toContainText('Yes, he works with React');
     await expect(await askByte(page, 'how do I hire him')).toContainText('taking new projects');
     await expect(await askByte(page, 'qwzx plorf')).toContainText('not in my memory');
+  });
+
+  test('knows CANDY, by its name and by what it is', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.locator('.bb-btn').click();
+    await expect(lastReply(page)).toContainText('What would you like to know');
+    for (const q of ['tell me about candy', 'what is this voice assistant?', 'did he build a jarvis?']) {
+      const reply = await askByte(page, q);
+      await expect(reply, q).toContainText('works a Windows PC');
+      await expect(reply.locator('a', { hasText: 'Open CANDY' }), q).toHaveAttribute('href', /work\/candy\/$/);
+    }
   });
 
   test('the two designs of the house are not mixed up', async ({ page }) => {

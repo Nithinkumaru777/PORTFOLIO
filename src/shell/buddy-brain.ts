@@ -25,6 +25,7 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 const ALIASES: Record<string, string[]> = {
   cabmitra: ['cabmitra', 'cab mitra', 'driver mitra', 'taxi website', 'taxi site'],
   'zygo-cabs': ['zygo'],
+  candy: ['candy', 'pc assistant', 'voice assistant', 'desktop assistant', 'ai assistant', 'jarvis'],
   arunodaya: ['arunodaya', 'first house', 'first design', 'first arunodaya'],
   // A question about "the house" is answered with the newest design; its reply links to the first one.
   'arunodaya-2': ['arunodaya 2.0', 'second house', 'second design', 'new house', '2.0', 'home theatre', 'home theater', 'house', 'houses', '3d house', 'vastu', 'duplex', 'floor plan', 'floor plans', 'walk through', 'walkthrough'],

@@ -657,7 +657,7 @@ function buildUniverseHtml() {
       </div>
       <div class="uni-list"></div>
       <p class="mono uni-controls-hint">Drag to look around · scroll to zoom · click a planet</p>
-      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0. Io and Europa: NASA/JPL-Caltech</p>
+      <p class="mono uni-credit">Planet maps: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope</a>, CC BY 4.0. Io and Europa: NASA/JPL-Caltech. Pluto: NASA</p>
     </aside>
 
     <section class="uni-brief" aria-label="Selected project">
@@ -698,8 +698,8 @@ function buildProgressionHtml() {
       num: '03',
       title: 'AI, Systems & Security',
       stack: ['Python', 'AI / ML', 'IPsec / IKEv2', 'Packet Analysis', 'Windows Desktop'],
-      projects: ['saakh', 'cipherguard', 'nexus-optimize'],
-      note: 'Explainable loan-risk models, passive VPN crypto-posture auditing (SIH 2026), and Windows utilities.',
+      projects: ['candy', 'saakh', 'cipherguard', 'nexus-optimize'],
+      note: 'An assistant that works a whole Windows PC, explainable loan-risk models, passive VPN crypto-posture auditing (SIH 2026), and Windows utilities.',
     },
     {
       num: '04',

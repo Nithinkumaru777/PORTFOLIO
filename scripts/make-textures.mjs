@@ -3,7 +3,8 @@
 // Usage: node scripts/make-textures.mjs <folder with downloaded 2k_*.jpg/png/tif>
 //        node scripts/make-textures.mjs --io <Jupiter - Io (A).jpg>
 //        node scripts/make-textures.mjs --europa <Jupiter - Europa.jpg>
-// Io and Europa come from NASA 3D Resources ("Images and Textures/Jupiter - Io (A)" and "Jupiter - Europa", free of copyright, NASA/JPL-Caltech).
+//        node scripts/make-textures.mjs --pluto <Pluto.tif>
+// Io, Europa and Pluto come from NASA 3D Resources ("Images and Textures/Jupiter - Io (A)", "Jupiter - Europa" and "Pluto", free of copyright).
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
@@ -53,7 +54,15 @@ async function makeEuropa(file) {
   }
   console.log('europa written to', OUT);
 }
-const moon = { '--io': makeIo, '--europa': makeEuropa }[src];
+/** NASA's map of Pluto is small (720 x 360), so it is only made larger, with nothing added. */
+async function makePluto(file) {
+  for (const [size, width] of [['2k', 1440], ['1k', 1024]]) {
+    mkdirSync(resolve(OUT, size), { recursive: true });
+    await sharp(file).removeAlpha().resize({ width, height: width / 2, fit: 'fill', kernel: 'lanczos3' }).webp({ quality: 80 }).toFile(resolve(OUT, size, 'pluto.webp'));
+  }
+  console.log('pluto written to', OUT);
+}
+const moon = { '--io': makeIo, '--europa': makeEuropa, '--pluto': makePluto }[src];
 if (moon) {
   await moon(process.argv[3]);
   process.exit(0);

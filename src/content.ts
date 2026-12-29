@@ -35,7 +35,7 @@ export const HERO = {
   secondaryCta: { label: 'Start a project', href: '#contact' },
 } as const;
 
-export type PlanetKind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'io' | 'europa';
+export type PlanetKind = 'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'moon' | 'io' | 'europa' | 'pluto';
 
 export interface Project {
   id: string;
@@ -150,6 +150,49 @@ export const PROJECTS: Project[] = [
     quip: 'Three apps, one trip. I tried to ride all three at once. My wheels are imaginary.',
   },
   {
+    id: 'WORK-12',
+    slug: 'candy',
+    title: 'CANDY',
+    tagline: 'The assistant on my own PC. I say what I want, in English or Kannada, and it does the clicking.',
+    category: 'Personal',
+    role: 'Idea, direction and testing',
+    year: '2026',
+    status: 'Runs on my PC',
+    stack: ['Python', 'Qt Quick', 'Claude Agent SDK', 'Speech recognition', 'Computer vision'],
+    span: 12,
+    latest: true,
+    hasRealPreview: true,
+    accent: { bg: '#2a0b17', fg: '#ffb52e' },
+    planet: 'pluto',
+    poster: 'video/candy.jpg',
+    videoMp4: 'video/candy.mp4',
+    videoWebm: 'video/candy.webm',
+    film: { poster: 'video/candy-film.jpg', mp4: 'video/candy-film.mp4', webm: 'video/candy-film.webm' },
+    screens: [
+      'It works in the same windows I do. The small burst shows where it has just clicked',
+      'What I ask for, it does without asking back. Paying is the exception: that needs my click',
+      'Several brains. When one is used up, the next goes on in the middle of the task',
+      'Exam mode quizzes me in silence. Gaming mode works behind the game and reports afterwards',
+      'Plans and reminders, by the clock or when a file arrives',
+      'For a big job I pick the brain, and helpers work side by side',
+      'It listens and answers in English and Kannada',
+    ].map((caption, i) => ({ src: `shots/candy-${i + 1}.webp`, caption })),
+    source: 'Captured from CANDY itself, following a script. The hotel site, the names and the prices are made up.',
+    repoUrl: 'TODO: https://github.com/Nithinkumaru777/candy, once the repo is public',
+    summary: 'CANDY is a voice assistant that works a Windows PC the way a person does. It looks at the screen, clicks, types, browses, runs coding jobs, keeps plans and plays single-player games.',
+    problem: 'Voice assistants answer questions, but the work stays with me. AI chats can plan the work, but they sit in a browser tab and cannot touch the rest of my PC. And I wanted to speak Kannada to it.',
+    myRole: 'The idea, the rules and the testing are mine. I ran it on my own PC, sent back everything that annoyed me, and directed the build with AI coding tools, version by version.',
+    built: [
+      'Eyes and hands: it reads the screen, clicks, types and has its own hidden browser. When I take the mouse, it waits.',
+      'Ears and a voice that run on the PC itself, in English and Kannada. The sound of my voice never leaves it.',
+      'Several brains: Claude, Gemini, Antigravity, another API key, or a small model on my own graphics card.',
+      'Exam mode, gaming mode, plans, lecture notes as a PDF, jobs from my phone, and routines it learns by watching me once.',
+      'Updates that ask first and say what is new and why. The old version stays, in case the new one fails.',
+    ],
+    result: 'It runs on my own PC. 2,055 automatic tests check the current version, and every update was tried on the older versions before I got it.',
+    quip: 'A talking sweet that does his clicking. I am not jealous. I have an antenna.',
+  },
+  {
     id: 'WORK-10',
     slug: 'arunodaya',
     title: 'Arunodaya Residence',
@@ -205,7 +248,6 @@ export const PROJECTS: Project[] = [
     status: 'Live walk-through',
     stack: ['Three.js', 'WebGL', 'Baked lighting', '3D walk-through', 'Floor plans'],
     span: 6,
-    latest: true,
     hasRealPreview: true,
     accent: { bg: '#10262b', fg: '#f3c98b' },
     planet: 'europa',
@@ -472,7 +514,7 @@ export interface ServiceItem {
 export const SERVICES: ServiceItem[] = [
   { id: 'SVC-01', iconKey: 'code', title: 'Websites', description: 'Fast business and booking sites that load on a cheap phone and turn visits into calls and enquiries.', proof: 'Driver Mitra Taxi' },
   { id: 'SVC-02', iconKey: 'chart', title: 'Dashboards and admin panels', description: 'Internal tools for dispatch, payments, reporting and follow-ups, so your team stops living in spreadsheets.', proof: 'Zygo Cabs, Meeting Action Log' },
-  { id: 'SVC-03', iconKey: 'sparkles', title: 'AI tools', description: 'Practical AI on your own data: scoring, classification and assistants that explain their answers.', proof: 'Saakh, CipherGuard' },
+  { id: 'SVC-03', iconKey: 'sparkles', title: 'AI tools', description: 'Practical AI on your own data: scoring, classification and assistants that explain their answers.', proof: 'Saakh, CipherGuard, CANDY' },
   { id: 'SVC-04', iconKey: 'phone', title: 'Apps', description: 'Customer and staff apps for Android, the web and Windows desktop that hold up on everyday hardware.', proof: 'Zygo Cabs, Nexus Optimize' },
   { id: 'SVC-05', iconKey: 'video', title: 'Ad films and creatives', description: 'Short commercial films, reels and social creatives cut to stop the scroll and say the offer clearly.', proof: 'Bluebirds Holidays' },
   { id: 'SVC-06', iconKey: 'house', title: '3D house walk-throughs', description: 'For builders and families: your floor plans as a house you can walk through in the browser before it is built.', proof: 'Arunodaya Residence, Arunodaya Residence 2.0' },
@@ -533,7 +575,7 @@ export const NOW_PAGE = {
   intro: 'What I\'m focused on this month across client work, college and side projects.',
   blocks: [
     { label: 'Client work', title: 'Websites, dashboards and ad films', body: 'Shipping booking flows, internal dashboards and short commercial films for Bengaluru businesses.' },
-    { label: 'Side projects', title: 'Motion Index and this portfolio', body: 'Adding to my 254-animation library and rebuilding this site\'s 3D universe with real planet maps.' },
+    { label: 'Side projects', title: 'CANDY, the assistant on my PC', body: 'Teaching it to do more by itself, in English and Kannada. Next to it I keep adding to my 254-animation library.' },
     { label: 'College and hackathons', title: 'Coursework and SIH 2026', body: 'Computer science coursework, CipherGuard for Smart India Hackathon 2026, and applied AI projects.' },
     { label: 'Availability', title: 'Open for new projects', body: 'Taking on websites, dashboards, AI tools, apps and ad film packages. Use the contact form or WhatsApp.' },
   ],
@@ -594,6 +636,7 @@ export const BUDDY = {
     'Tip: press Ctrl K (⌘K on Mac) to jump anywhere.',
     'Tip: the 3D view uses real planet maps. Every planet is a project.',
     'Tip: two of these projects are whole houses. Walk in and try the lift.',
+    'Tip: CANDY is an assistant that does his clicking. There is a film of it.',
     'Tip: I star in a game at /play. I am the hero. Obviously.',
   ],
   chat: {

@@ -15,7 +15,7 @@ Requires Node 20+ (tested on Node 24).
 
 ```bash
 npm install
-npm run gen:pages    # generates index.html, 11 case studies, /play, /now, 404, sitemap.xml, robots.txt
+npm run gen:pages    # generates index.html, 12 case studies, /play, /now, 404, sitemap.xml, robots.txt
 npm run dev          # http://localhost:5173
 npm run build        # production multi-page build in dist/
 npm run preview      # serve dist/ at http://127.0.0.1:4173
@@ -40,6 +40,12 @@ All copy, links, contact config, projects, "Things I make for fun", services, pr
    ```bash
    npm run gen:pages && npm run build
    ```
+
+---
+
+## CANDY
+
+The case study `/work/candy/` shows the assistant's real interface following a script: `public/video/candy-film.*` (20 seconds), `public/video/candy.*` (card) and `public/shots/candy-*.webp`. The hotel site, names and prices in it are made up. Its code is not public yet. Once it is, put the address into `repoUrl` in `src/content.ts`, and the case study shows "View the code".
 
 ---
 
