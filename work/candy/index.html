@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-base="../../" data-page="case-study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CANDY: case study · Nithin Kumar U</title>
+  <meta name="description" content="CANDY is a voice assistant that works a Windows PC the way a person does. It looks at the screen, clicks, types, browses, runs coding jobs, keeps plans and plays single-player games.">
+  <meta name="author" content="Nithin Kumar U">
+  <meta name="theme-color" content="#14120e">
+  <link rel="canonical" href="https://nithinkumaru777.github.io/PORTFOLIO/work/candy/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4efe6'/%3E%3Ccircle cx='9' cy='13' r='6.5' fill='none' stroke='%2317140f' stroke-width='1.2'/%3E%3Ccircle cx='17' cy='13' r='6.5' fill='%23e8481f'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="../../video/candy-film.jpg" fetchpriority="high">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CANDY: case study · Nithin Kumar U">
+  <meta property="og:description" content="CANDY is a voice assistant that works a Windows PC the way a person does. It looks at the screen, clicks, types, browses, runs coding jobs, keeps plans and plays single-player games.">
+  <meta property="og:url" content="https://nithinkumaru777.github.io/PORTFOLIO/work/candy/">
+  <meta property="og:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/candy.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CANDY: case study · Nithin Kumar U">
+  <meta name="twitter:description" content="CANDY is a voice assistant that works a Windows PC the way a person does. It looks at the screen, clicks, types, browses, runs coding jobs, keeps plans and plays single-player games.">
+  <meta name="twitter:image" content="https://nithinkumaru777.github.io/PORTFOLIO/img/og/candy.jpg">
+  
+  <script>
+    try {
+      var t = localStorage.getItem('nk:theme') || 'dark';
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name=theme-color]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#14120e' : '#f4efe6');
+    } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <script>
+    // Opening animation: once per session, decided before first paint (src/shell/intro.ts plays it).
+    // ?intro forces it; automated browsers and ?solo links skip it; reduced motion gets the calm version.
+    try {
+      var q = new URLSearchParams(location.search);
+      var red = localStorage.getItem('nk:reduced');
+      var calm = red === '1' || (red === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (q.has('intro') || (!navigator.webdriver && !q.has('solo') && !sessionStorage.getItem('nk:intro'))) {
+        document.documentElement.dataset.intro = calm ? 'calm' : 'full';
+      }
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="../../assets/boot-DykE8ou7.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/boot-kYhwyvzh.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to case study</a>
+  <mi-topbar></mi-topbar>
+
+  <main id="main" tabindex="-1">
+    <header class="cs-hero">
+      <div class="cs-hero-inner">
+        <a class="cs-back mono" href="../../#work">← All work</a>
+        <div class="cs-meta mono">
+          <span class="cs-id">Personal</span>
+          <span>Idea, direction and testing</span>
+          <span>2026</span>
+        </div>
+        <h1 class="xd-title">CANDY</h1>
+        <p class="cs-summary">CANDY is a voice assistant that works a Windows PC the way a person does. It looks at the screen, clicks, types, browses, runs coding jobs, keeps plans and plays single-player games.</p>
+        
+        <figure class="cs-cover xd-cover is-film" data-uses="ANIM-134" style="--pj-bg:#2a0b17">
+          <img src="../../video/candy-film.jpg" alt="CANDY: The assistant on my own PC. I say what I want, in English or Kannada, and it does the clicking." width="1280" height="720" fetchpriority="high">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="../../video/candy-film.webm" type="video/webm"><source src="../../video/candy-film.mp4" type="video/mp4"></video>
+          <button type="button" class="cs-film-btn">Play film</button>
+        </figure>
+      </div>
+    </header>
+
+    <section class="sec">
+      <div class="sec-inner">
+        <div class="cs-story">
+          <div><h2 class="mono">The problem</h2><p>Voice assistants answer questions, but the work stays with me. AI chats can plan the work, but they sit in a browser tab and cannot touch the rest of my PC. And I wanted to speak Kannada to it.</p></div>
+          <div><h2 class="mono">My role</h2><p>The idea, the rules and the testing are mine. I ran it on my own PC, sent back everything that annoyed me, and directed the build with AI coding tools, version by version.</p></div>
+          <div><h2 class="mono">What I built</h2><ul><li>Eyes and hands: it reads the screen, clicks, types and has its own hidden browser. When I take the mouse, it waits.</li><li>Ears and a voice that run on the PC itself, in English and Kannada. The sound of my voice never leaves it.</li><li>Several brains: Claude, Gemini, Antigravity, another API key, or a small model on my own graphics card.</li><li>Exam mode, gaming mode, plans, lecture notes as a PDF, jobs from my phone, and routines it learns by watching me once.</li><li>Updates that ask first and say what is new and why. The old version stays, in case the new one fails.</li></ul></div>
+          <div><h2 class="mono">Result</h2><p>It runs on my own PC. 2,055 automatic tests check the current version, and every update was tried on the older versions before I got it.</p></div>
+        </div>
+        <div class="cs-shots">
+          <figure class="cs-shot">
+            <img src="../../shots/candy-1.webp" alt="CANDY: It works in the same windows I do. The small burst shows where it has just clicked" loading="lazy" decoding="async">
+            <figcaption>It works in the same windows I do. The small burst shows where it has just clicked</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/candy-2.webp" alt="CANDY: What I ask for, it does without asking back. Paying is the exception: that needs my click" loading="lazy" decoding="async">
+            <figcaption>What I ask for, it does without asking back. Paying is the exception: that needs my click</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/candy-3.webp" alt="CANDY: Several brains. When one is used up, the next goes on in the middle of the task" loading="lazy" decoding="async">
+            <figcaption>Several brains. When one is used up, the next goes on in the middle of the task</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/candy-4.webp" alt="CANDY: Exam mode quizzes me in silence. Gaming mode works behind the game and reports afterwards" loading="lazy" decoding="async">
+            <figcaption>Exam mode quizzes me in silence. Gaming mode works behind the game and reports afterwards</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/candy-5.webp" alt="CANDY: Plans and reminders, by the clock or when a file arrives" loading="lazy" decoding="async">
+            <figcaption>Plans and reminders, by the clock or when a file arrives</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/candy-6.webp" alt="CANDY: For a big job I pick the brain, and helpers work side by side" loading="lazy" decoding="async">
+            <figcaption>For a big job I pick the brain, and helpers work side by side</figcaption>
+          </figure>
+          <figure class="cs-shot">
+            <img src="../../shots/candy-7.webp" alt="CANDY: It listens and answers in English and Kannada" loading="lazy" decoding="async">
+            <figcaption>It listens and answers in English and Kannada</figcaption>
+          </figure></div>
+        <p class="cs-source mono">Captured from CANDY itself, following a script. The hotel site, the names and the prices are made up.</p>
+
+        <dl class="cs-facts">
+          <div><dt class="mono">Role</dt><dd>Idea, direction and testing</dd></div>
+          <div><dt class="mono">Stack</dt><dd>Python · Qt Quick · Claude Agent SDK · Speech recognition · Computer vision</dd></div>
+          <div><dt class="mono">Year</dt><dd>2026</dd></div>
+          <div><dt class="mono">Share</dt><dd><a class="link" href="../../?solo=candy">One-page view</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-inner">
+        <a class="cs-next" href="../../work/arunodaya/">
+          <div>
+            <p class="mono" style="color:var(--accent-ink)">Next project · Personal</p>
+            <strong>Arunodaya Residence</strong>
+          </div>
+          <span class="mono">Open case study →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer" data-uses="ANIM-247">
+    <div class="fkn-top">
+      <p class="mono">Vol. 02 · Bengaluru, India · Crafted with Motion Index</p>
+    </div>
+    <div class="fkn-band" aria-hidden="true">
+      <div class="fkn-track"><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span><span>Nithin Kumar U</span></div>
+    </div>
+    <div class="fkn-row">
+      <p>© 2026 Nithin Kumar U, Bengaluru</p>
+      <nav aria-label="Footer">
+        <a href="../../universe/">Universe</a>
+        <a href="../../progression/">Progression</a>
+        <a href="../../#work">Work</a>
+        <a href="../../#about">About</a>
+        <a href="../../play/">Play</a>
+        <a href="../../now/">Now</a>
+        <a href="../../#contact">Contact</a>
+        <a href="https://github.com/Nithinkumaru777" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
